@@ -4112,6 +4112,18 @@ Suffix will be the group name.</source>
         <translation>已從 %1 載入規則</translation>
     </message>
     <message>
+        <source>Saved rule to %1</source>
+        <translation>規則已儲存到 %1</translation>
+    </message>
+    <message>
+        <source>Error: cannot write %1</source>
+        <translation>錯誤：無法寫入 %1</translation>
+    </message>
+    <message>
+        <source>Error: no file selected</source>
+        <translation>錯誤：未選擇檔案</translation>
+    </message>
+    <message>
         <source>Error: %1</source>
         <translation>錯誤：%1</translation>
     </message>

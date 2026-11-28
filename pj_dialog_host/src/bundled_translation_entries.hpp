@@ -615,6 +615,7 @@ constexpr DisplayEntry kDisplayEntries[] = {
     {"72451818597141644d69ae581c5d241c2b42aa111e811ec173a50e963eca687d", "saveButton", "text", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Export")},
     {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "AnomalyDetectorDialog", "windowTitle", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Anomaly Detector")},
     {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Pick a source series (or drag & drop one), pick a function, then Apply.")},
+    {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Error: no file selected")},
     {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Error: unknown exception")},
     {"72451818597141644d69ae581c5d241c2b42aa111e811ec173a50e963eca687d", "tableWidget", "headerText", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Topic")},
     {"72451818597141644d69ae581c5d241c2b42aa111e811ec173a50e963eca687d", "tableWidget", "placeholderText", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Drag and Drop series from the left panel")},
@@ -710,5 +711,7 @@ constexpr TemplateEntry kTemplateEntries[] = {
     {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", "\\ARule error: ([\\s\\S]*)\\z", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Rule error: %1")},
     {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", "\\AError: cannot read ([\\s\\S]*)\\z", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Error: cannot read %1")},
     {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", "\\ALoaded rule from ([\\s\\S]*)\\z", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Loaded rule from %1")},
+    {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", "\\ASaved rule to ([\\s\\S]*)\\z", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Saved rule to %1")},
+    {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", "\\AError: cannot write ([\\s\\S]*)\\z", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Error: cannot write %1")},
     {"ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1", "status_label", "text", "\\AError: ([\\s\\S]*)\\z", QT_TRANSLATE_NOOP("PJ::BundledPlugins", "Error: %1")},
 };

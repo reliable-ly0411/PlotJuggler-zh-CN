@@ -4317,6 +4317,13 @@
       "scope": "ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1",
       "widget": "status_label",
       "property": "text",
+      "source": "Error: no file selected",
+      "translation": "错误：未选择文件"
+    },
+    {
+      "scope": "ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1",
+      "widget": "status_label",
+      "property": "text",
       "source": "Error: unknown exception",
       "translation": "错误：未知异常"
     },
@@ -5011,6 +5018,22 @@
       "source": "Loaded rule from %1",
       "translation": "已从 %1 加载规则",
       "pattern": "\\ALoaded rule from ([\\s\\S]*)\\z"
+    },
+    {
+      "scope": "ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1",
+      "widget": "status_label",
+      "property": "text",
+      "source": "Saved rule to %1",
+      "translation": "规则已保存到 %1",
+      "pattern": "\\ASaved rule to ([\\s\\S]*)\\z"
+    },
+    {
+      "scope": "ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1",
+      "widget": "status_label",
+      "property": "text",
+      "source": "Error: cannot write %1",
+      "translation": "错误：无法写入 %1",
+      "pattern": "\\AError: cannot write ([\\s\\S]*)\\z"
     },
     {
       "scope": "ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1",
