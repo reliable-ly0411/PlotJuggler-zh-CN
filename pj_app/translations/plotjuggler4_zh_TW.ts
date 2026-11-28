@@ -4019,6 +4019,102 @@ Suffix will be the group name.</source>
         <source>Export data</source>
         <translation>匯出資料</translation>
     </message>
+    <message>
+        <source>No series loaded</source>
+        <translation>尚未載入序列</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop a series here, or pick one from the list</source>
+        <translation>將序列拖曳至此，或從清單選取</translation>
+    </message>
+    <message>
+        <source>Pick a source series, or drag &amp; drop one from the Datasets tree</source>
+        <translation>請選取來源序列，或從資料集樹拖入</translation>
+    </message>
+    <message>
+        <source>Save detection rule</source>
+        <translation>儲存偵測規則</translation>
+    </message>
+    <message>
+        <source>Load detection rule</source>
+        <translation>載入偵測規則</translation>
+    </message>
+    <message>
+        <source>-- No function --</source>
+        <translation>-- 不選函式 --</translation>
+    </message>
+    <message>
+        <source>Showcase (all markers)</source>
+        <translation>範例（所有標記）</translation>
+    </message>
+    <message>
+        <source>Severity colors (lines)</source>
+        <translation>嚴重程度配色（線）</translation>
+    </message>
+    <message>
+        <source>Threshold (line)</source>
+        <translation>閾值（線）</translation>
+    </message>
+    <message>
+        <source>Out of range (region)</source>
+        <translation>超出範圍（區間）</translation>
+    </message>
+    <message>
+        <source>Spike (point)</source>
+        <translation>尖峰（點）</translation>
+    </message>
+    <message>
+        <source>Incoherent point</source>
+        <translation>不一致點</translation>
+    </message>
+    <message>
+        <source>Flatline (region)</source>
+        <translation>平直段（區間）</translation>
+    </message>
+    <message>
+        <source>Rate of change (line)</source>
+        <translation>變化率（線）</translation>
+    </message>
+    <message>
+        <source>Limit lines (horizontal)</source>
+        <translation>限值線（水平）</translation>
+    </message>
+    <message>
+        <source>Limit band</source>
+        <translation>限值帶</translation>
+    </message>
+    <message>
+        <source>Spectral band power (vibration)</source>
+        <translation>頻帶功率（振動）</translation>
+    </message>
+    <message>
+        <source>Boolean flag (edges)</source>
+        <translation>布林旗標（邊緣）</translation>
+    </message>
+    <message>
+        <source>No series match "%1"</source>
+        <translation>沒有序列符合「%1」</translation>
+    </message>
+    <message>
+        <source>Source '%1' is not available in the loaded datasets.</source>
+        <translation>已載入的資料集中找不到來源「%1」。</translation>
+    </message>
+    <message>
+        <source>Rule error: %1</source>
+        <translation>規則錯誤：%1</translation>
+    </message>
+    <message>
+        <source>Error: cannot read %1</source>
+        <translation>錯誤：無法讀取 %1</translation>
+    </message>
+    <message>
+        <source>Loaded rule from %1</source>
+        <translation>已從 %1 載入規則</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>錯誤：%1</translation>
+    </message>
 </context>
 <context>
     <name>PJ::CalendarWidget</name>
