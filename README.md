@@ -23,7 +23,7 @@ Debian bookworm/trixie amd64 DEB，共七个软件包；不同发行版的 DEB �
 对应[原生、GUI 与成品验收](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/actions/runs/43577802686)已完成并通过，
 该记录只适用于 rc.17 固定产品及原包，不代表后续源码自动通过。
 繁体启动图仍回退英文，150%/200% 缩放、小窗口及 IFW 全面汉化为有限支持。
-截至 2026-11-25，官方最新正式版为 [4.2.0](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.0)；
+若要试用 4.x 中文版，请见 [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2)；[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)对应的[`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev)尚未发包。
 本分支仍为 Qt5 3.x，不与 Qt6/PJ4 SDK 插件混用。
 
 - [汉化分支命名、开发流程与发布规则](docs/BRANCHING.zh-CN.md)
