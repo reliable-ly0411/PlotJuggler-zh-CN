@@ -6,19 +6,18 @@
 
 ## 已发布版本与开发源码
 
-| 范围 | 如何判断 |
+| 版本 | 当前状态 |
 | --- | --- |
-| 4.x 中文正式版（Latest） | [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1)；Windows x64 安装器/便携包，Linux x86_64 AppImage/amd64 DEB |
-| 4.x 中文预发布 | [4.1.1-zh.1.rc.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.1-zh.1.rc.1)；四种原生包，不替换 Latest；以试用说明及平台验收为准 |
-| 稳定维护线 | `zh-CN-4.x`；默认分支，源码晋级不等于安装包发布 |
-| 开发集成线 | `zh-CN-4.x-dev`；工具链、源码基线和测试记录与已发布包分别核对 |
-| 独立维护的 3.x | [3.18.1-rc.17 预发布](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17)；`zh-CN` / `zh-CN-dev` 使用 Qt5，`main-3.x` 为上游镜像 |
-| 4.x 上游镜像 | `main`，不混入汉化改动 |
+| [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) | 中文正式版（Latest） |
+| [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) | 最新中文预发布，提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；不替换 Latest |
+| `4.2.1-zh.1.dev.1` | [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 基于[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)；尚未发布安装包 |
+| [3.18.1-rc.17](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) | 独立的 Qt5／3.x 中文预发布，两代插件不能混用 |
 
-新包的系统兼容性、插件和实际回归范围以该包的验收与 Release 说明为准。
-[4.1.0+zh.1 正式包记录](RELEASE-4.1.0+zh.1.md)、[4.1.1 中文预发布记录](RELEASE-4.1.1-zh.1.rc.1.md)和[历史定向验证](VALIDATION-4X-20261113.md)各有独立范围，不用旧包验收替代新包验收。稳定源码分支也不等同于 GitHub 的 Latest。
-[上游 #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459)跟踪独立的上游汉化 PR，不等同于本仓开发线或发布状态。
-参见[分支规范](../BRANCHING.zh-CN.md)和[发布规范](../../RELEASING.md)。
+[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 是提交给官方仓库的界面汉化：基于 4.2.1 的单提交，[本仓全量 CI](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/actions/runs/46268795261/attempts/2)已通过，上游 CI 待维护者批准，尚未合并。它不包含本仓的 ArduPilot BIN 插件或安装包。
+
+默认分支 `zh-CN-4.x` 为稳定维护源码。构建版本以该分支的 [versions.env](../../versions.env) 为准。各发布包的兼容性和验收以对应 Release 为准。
+
+[分支规范](../BRANCHING.zh-CN.md) · [发布规范](../../RELEASING.md)
 
 ## 上游与移植边界
 

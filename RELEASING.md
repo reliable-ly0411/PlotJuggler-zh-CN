@@ -1,5 +1,9 @@
 # 发布与分支规范
 
+## 当前发布入口
+
+正式版仍为 [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest)。[4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) 是基于官方 4.2.0 标签的中文预发布，不改 Latest；实际下载、原包验收和 SHA-256 见对应 Release。[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)已同步到 [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev)，尚无对应中文安装包。[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 的源码验收是另一条线，不作为汉化发行包验收。
+
 ## 版本与来源
 
 - 发布版本遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/)。先定义 API、宿主/SDK ABI、命令或文件格式的兼容性边界，再决定主、次、修订版本递增。

@@ -1,21 +1,18 @@
 # PlotJuggler 中文版 · 非官方 4.x 分支
 
-用于交互分析时序信号、飞控日志和多模态数据。基于 [PlotJuggler 官方项目](https://github.com/PlotJuggler/PlotJuggler)（[官方网站](https://plotjuggler.io/)），提供简体中文、繁體中文（台灣）和 English，并在原生包中提供独立的 ArduPilot DataFlash BIN 加载插件。
+非官方中文发行，适合分析时序信号、飞控日志和多模态数据。基于[官方 PlotJuggler](https://github.com/PlotJuggler/PlotJuggler)，提供简体中文、繁體中文（台灣）和 English，原生包附 ArduPilot DataFlash BIN 加载插件。
 
-| 你要做什么 | 去哪里 |
+| 版本 | 当前状态 |
 | --- | --- |
-| 下载中文正式版或查看预发布 | [Releases](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases) · [安装说明](#下载与安装中文版) |
-| 查 4.x 稳定源码 | [`zh-CN-4.x`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x)，默认分支；分支更新不等于安装包发布 |
-| 跟踪开发与上游 | [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) · [`main` 上游镜像](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/main) |
-| 下载或维护 Qt5 的 3.x 版本 | [3.18.1-rc.17 预发布](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) · [`zh-CN`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN) 稳定维护 · [`zh-CN-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-dev) 开发；与 4.x 分开 |
-| 报告问题 | [Issues](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues) |
+| [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) | 中文正式版（Latest） |
+| [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) | 最新中文预发布，提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；不替换 Latest |
+| `4.2.1-zh.1.dev.1` | [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 基于[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)；尚未发布安装包 |
+| [3.18.1-rc.17](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) | 独立的 Qt5／3.x 中文预发布，两代插件不能混用 |
 
-新配置默认简体中文；在首选项切换后，下次启动生效。界面语言不改变数值或数据解析规则。覆盖范围、插件和构建限制见[中文与多语言说明](docs/localization/README.zh-CN.md)。
+[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 是提交给官方仓库的界面汉化：基于 4.2.1 的单提交，[本仓全量 CI](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/actions/runs/46268795261/attempts/2)已通过，上游 CI 待维护者批准，尚未合并。它不包含本仓的 ArduPilot BIN 插件或安装包。
 
-Unofficial Chinese localization of PlotJuggler, with Simplified Chinese,
-Traditional Chinese (Taiwan), English, and a separate ArduPilot DataFlash BIN
-loader in native packages. Use the [fork releases](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
-for localized downloads; upstream builds and test artifacts are separate.
+
+默认分支 [`zh-CN-4.x`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x) 是稳定维护源码；[`main`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/main) 仅镜像上游。新配置默认简体中文，在首选项切换后重启生效。[中文与多语言说明](docs/localization/README.zh-CN.md) · [反馈问题](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues)。
 
 ## 上游功能概览 / Upstream capabilities
 
@@ -94,11 +91,11 @@ Need a custom integration? Build a loader, streamer, parser or toolbox with the
 
 ## 下载与安装中文版
 
-下载已发布的安装包，请打开 [4.1.0+zh.1 中文版发布页](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1)，
-阅读已知限制并核对同页的 `SHA256SUMS.txt`。完整历史见[本仓库 Releases](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)。
-正式版和预发布在同一个 Releases 页面列出。需要可靠版本时选择 Latest；预发布只面向试用，未发布的 Actions 工件不是 Release。
+- 日常用：下载 [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) 正式版。
+- 想试用 4.2.0：下载 [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2)。本候选提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；Linux 验收使用 Ubuntu 22.04 和 24.04，Windows 安装器未签名。不提供 macOS、ARM 或 WebAssembly 中文包。
+- 4.2.1 目前只有[开发源码](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev)，没有中文 Release。其他版本见[全部发布](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)。
 
-如需试用，见 [4.1.1-zh.1.rc.1 中文预发布](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.1-zh.1.rc.1)：提供 Windows x64 安装器/便携包和 Linux x86_64 AppImage/amd64 DEB。Linux 原包在 Ubuntu 22.04 和 24.04 验收；Windows 安装器未签名。它不替换 Latest，也不代表上游有官方 4.1.1 发行。各文件及验收边界见该发布页。
+安装前备份布局与配置，下载后用对应发布页的 `SHA256SUMS.txt` 校验。
 
 | 系统 | 4.1.0+zh.1 下载文件 | 安装方式 |
 | --- | --- | --- |
