@@ -51,14 +51,15 @@ def inspect(exe, mode, marker, root, extra=()):
     cache = root / ("cache-" + mode)
     cache.mkdir()
     env = capture.acceptance_environment(dict(os.environ, TMP=str(root), TEMP=str(root)))
-    args = [str(exe), "--lang", "zh_CN", "--cache-path", str(cache), "--script",
+    args = [str(exe), "--verbose", "--cache-path", str(cache), "--lang", "zh_CN", "--script",
             str(HERE / (mode + ".qs")), *extra]
     with log.open("wb") as out, subprocess.Popen(args, cwd=root, stdout=out, stderr=subprocess.STDOUT, env=env) as proc:
         try:
             deadline = time.monotonic() + 75
             while marker.encode("ascii") not in log.read_bytes():
                 if time.monotonic() > deadline or proc.poll() is not None:
-                    raise RuntimeError(f"{mode} did not reach its expected real wizard page")
+                    raise RuntimeError(f"{mode} did not reach its expected real wizard page "
+                                       f"(process exit: {proc.poll()!r}, log bytes: {log.stat().st_size})")
                 time.sleep(0.5)
             shot = capture.capture_windows_gui(proc, exe, screenshot)
             f, d = shot["frame"], shot["desktop"]
