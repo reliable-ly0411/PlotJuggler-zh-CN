@@ -1,0 +1,58 @@
+name: Linux originals clean acceptance via Ubuntu HTTPS (no build)
+on:
+  push:
+    branches: ['zh-CN-4.x-qa/linux-original-https']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  linux-originals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        tags: ['22.04', '24.04']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 48ae239d4a60865757359deb2c597c16a4d75943
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46234852946
+          github-token: ${{ github.token }}
+          name: zh4-candidate-Linux
+          path: pkg
+      - name: Exact originals; only change the ephemeral container APT transport
+        env:
+          DISTRO_TAG: ${{ matrix.tags }}
+        run: |
+          mkdir -p reports
+          printf '%s  %s\n' \
+            'b648dae20cdc94bc401226e7a0226c016e7b45cf487249e8a95f45afb0472fe6' 'pkg/PlotJuggler-4.2.0-zh.1.rc.2-x86_64-zh-CN.AppImage' \
+            'f1a281edd5c18ff3e76aaab80ef2d1d761658410ef80f516c4a0d7b1904d7f4e' 'pkg/plotjuggler4_4.2.0~zh.1~rc.2-1_amd64-zh-CN.deb' | sha256sum -c -
+          source versions.env
+          docker run --rm -i \
+            -e EXPECTED_SOURCE_SHA=48ae239d4a60865757359deb2c597c16a4d75943 \
+            -e EXPECTED_VERSION="$PJ_APP_VERSION" \
+            -v "$PWD:/src:ro" -v "$PWD/pkg:/pkg:ro" -v "$PWD/reports:/reports" \
+            -v /etc/ssl/certs/ca-certificates.crt:/run/ubuntu-test-ca.pem:ro \
+            "ubuntu:$DISTRO_TAG" bash -se <<'BASH'
+          for entry in /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+            if [ -f "$entry" ]; then
+              sed -i -e 's@http://archive\.ubuntu\.com/ubuntu@https://archive.ubuntu.com/ubuntu@g' \
+                     -e 's@http://security\.ubuntu\.com/ubuntu@https://security.ubuntu.com/ubuntu@g' "$entry"
+            fi
+          done
+          printf '%s\n' 'Acquire::https::CaInfo "/run/ubuntu-test-ca.pem";' 'Acquire::Retries "2";' > /etc/apt/apt.conf.d/99-qa-transport
+          exec bash /src/packaging/localization/verify_linux.sh
+          BASH
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-originals-https-${{ matrix.tags }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 7
