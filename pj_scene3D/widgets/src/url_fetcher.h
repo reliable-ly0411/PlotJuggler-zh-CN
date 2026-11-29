@@ -48,8 +48,8 @@ enum class RemoteFetch : quint8 {
 //  - Native http(s) GETs are disk-cached (QNetworkDiskCache, set up in the constructor): a fresh entry is served
 //    without the network, and a previously fetched entry is served from cache when the origin is unreachable, so a
 //    model fetched in a prior session renders offline. Local-file reads bypass the cache. The directory is
-//    <AppData>/models, overridable via PJ_MODEL_CACHE_DIR. In WASM the browser owns HTTP caching and enforces CORS;
-//    the Qt disk-cache backend is absent.
+//    <AppData>/models, overridable via PJ_MODEL_CACHE_DIR unless --profile-dir fixes it inside the profile.
+//    In WASM the browser owns HTTP caching and enforces CORS; the Qt disk-cache backend is absent.
 //  - The response is aborted once it exceeds kMaxFetchBytes, checked against the declared Content-Length when the
 //    headers arrive and against the buffered byte count as the body streams in. An aborted response is not committed
 //    to the cache (a later fetch re-hits the network).

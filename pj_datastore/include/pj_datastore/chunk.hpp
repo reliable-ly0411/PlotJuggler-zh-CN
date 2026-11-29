@@ -232,6 +232,12 @@ class TopicChunkBuilder {
   }
 
  private:
+  friend class DataWriter;
+
+  /// Seal only finished rows, retaining the active row and its unset columns.
+  /// Used by DataWriter when flushing between beginRow() and finishRow().
+  [[nodiscard]] TopicChunk sealCompletedRows();
+
   // Not an overload of the public constructor: a braced column list would fit both.
   TopicChunkBuilder(
       TopicId topic_id, SchemaId schema_id, uint32_t max_rows,

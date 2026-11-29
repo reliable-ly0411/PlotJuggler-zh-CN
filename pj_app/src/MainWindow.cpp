@@ -1,7 +1,8 @@
+#include <pj_widgets/BundledPluginText.h>
+
+#include <pj_plugins/host_qt/bundled_translations.hpp>
 // Copyright 2026 Davide Faconti
 // SPDX-License-Identifier: MPL-2.0
-
-#include "MainWindow.h"
 
 #include <qwt_plot_curve.h>
 #include <qwt_text.h>
@@ -14,10 +15,13 @@
 #include <QCloseEvent>
 #include <QColor>
 #include <QCoreApplication>
-#include <QDesktopServices>
 #include <QDragEnterEvent>
+#include <QDragMoveEvent>
 #include <QDropEvent>
 #include <QMimeData>
+
+#include "MainWindow.h"
+#include "pj_widgets/ExternalUrl.h"
 #if QT_CONFIG(process)
 #include <QProcess>
 #endif
@@ -445,8 +449,8 @@ constexpr int kIngestProgressResolution = 1000;
 // Per section of the recent popup (Layouts and Files are capped independently).
 constexpr int kMaxRecentEntries = 8;
 constexpr auto kRecentLayoutsKey = "Layout/recent";
-constexpr auto kLayoutFilter = "PlotJuggler 4 Layout (*.pj4.xml)";
-// The filter pattern must match layout_xml::kLayoutExtension.
+constexpr auto kLayoutFilter = QT_TRANSLATE_NOOP("PJ::MainWindow", "PlotJuggler 4 Layout (*.pj4.xml)");
+// Extension itself is the single source of truth in LayoutXml::kLayoutExtension.
 constexpr int kMaxUndoStates = 100;
 constexpr qint64 kUndoCoalesceMs = 100;
 constexpr auto kIconSizeKey = "ui/icon_size";
@@ -926,10 +930,12 @@ MainWindow::MainWindow(QString extensions_dir, QWidget* parent)
   help_menu->addAction(tr("Check for Updates..."), this, &MainWindow::onCheckForUpdates)
       ->setObjectName(u"actionCheckForUpdates"_s);
 #endif
-  help_menu->addAction(
-      tr("Documentation"), this, []() { QDesktopServices::openUrl(QUrl(u"https://plotjuggler.io"_s)); });
-  help_menu->addAction(tr("Report an Issue"), this, []() {
-    QDesktopServices::openUrl(QUrl(u"https://github.com/PlotJuggler/PlotJuggler/issues"_s));
+  help_menu->addAction(tr("Documentation"), this, []() { openExternalUrl(QUrl(u"https://plotjuggler.io"_s)); });
+  help_menu->addAction(tr("Report a Localization Issue"), this, []() {
+    openExternalUrl(QUrl(u"https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues"_s));
+  });
+  help_menu->addAction(tr("Report an Upstream Issue"), this, []() {
+    openExternalUrl(QUrl(u"https://github.com/PlotJuggler/PlotJuggler/issues"_s));
   });
   help_menu->addSeparator();
   installed_extensions_menu_ = help_menu->addMenu(tr("Installed Extensions"));
@@ -1177,7 +1183,15 @@ MainWindow::MainWindow(QString extensions_dir, QWidget* parent)
       session_->sessionManager(), *new SeriesProgressController(this), *ui_->curveListPanel, /*context=*/this);
   ui_->curveListPanel->setOwnerResolver([this](const QString& plugin_id) {
     const ExtensionCatalogService& extensions = session_->extensionCatalog();
-    return CurveListPanel::OwnerInfo{extensions.toolboxDisplayName(plugin_id), extensions.toolboxBadge(plugin_id)};
+    QString name = extensions.toolboxDisplayName(plugin_id);
+    QString badge = extensions.toolboxBadge(plugin_id);
+    if (const LoadedToolbox* toolbox = extensions.findToolbox(plugin_id)) {
+      name = bundledPluginText(plugin_id, QString::fromStdString(toolbox->version), name);
+      if (toolbox->badge.empty()) {
+        badge = name;
+      }
+    }
+    return CurveListPanel::OwnerInfo{name, badge};
   });
   ui_->curveListPanel->setDisplayTimeResolver([this](DatasetId dataset_id, Timestamp raw_ns) {
     return displayTimeForSource({static_cast<uint32_t>(dataset_id)}, raw_ns);
@@ -3775,7 +3789,7 @@ void MainWindow::startUsageReporting(const QString& installation, bool may_repor
   counters.configure(
       QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + u"/usage_counters.json"_s,
       QCoreApplication::applicationVersion());
-  if (!QSettings().value(kUsageStatsKey, true).toBool()) {
+  if (!QSettings().value(kUsageStatsKey, false).toBool()) {
     counters.setEnabled(false);  // deletes a file a concurrent instance wrote back after the opt-out
     return;
   }
@@ -3829,24 +3843,35 @@ void MainWindow::resizeEvent(QResizeEvent* event) {
   }
 }
 
-// Copy, never the proposed Move: a source may delete a file whose move was accepted.
+// Copy must be offered: Qt falls back to Move if asked to select an unavailable Copy.
 void MainWindow::dragEnterEvent(QDragEnterEvent* event) {
-  if (event->mimeData() != nullptr && !FileLoader::droppedFilePaths(*event->mimeData()).isEmpty()) {
-    event->setDropAction(Qt::CopyAction);
-    event->accept();
+  if (!event->possibleActions().testFlag(Qt::CopyAction) || event->mimeData() == nullptr ||
+      FileLoader::droppedFilePaths(*event->mimeData()).isEmpty()) {
+    event->ignore();
+    return;
   }
+  event->setDropAction(Qt::CopyAction);
+  event->accept();
 }
 
 void MainWindow::dragMoveEvent(QDragMoveEvent* event) {
-  if (event->mimeData() != nullptr && event->mimeData()->hasUrls()) {
-    event->setDropAction(Qt::CopyAction);
-    event->accept();
+  if (!event->possibleActions().testFlag(Qt::CopyAction) || event->mimeData() == nullptr ||
+      FileLoader::droppedFilePaths(*event->mimeData()).isEmpty()) {
+    event->ignore();
+    return;
   }
+  event->setDropAction(Qt::CopyAction);
+  event->accept();
 }
 
 void MainWindow::dropEvent(QDropEvent* event) {
+  if (!event->possibleActions().testFlag(Qt::CopyAction) || event->mimeData() == nullptr) {
+    event->ignore();
+    return;
+  }
   const QStringList paths = FileLoader::droppedFilePaths(*event->mimeData());
   if (paths.isEmpty()) {
+    event->ignore();
     return;
   }
   event->setDropAction(Qt::CopyAction);
@@ -4569,9 +4594,11 @@ void MainWindow::emitDiagnostic(DiagnosticLevel level, const char* source, const
 }
 
 void MainWindow::refreshStreamingCombo() {
-  QStringList names;
+  QList<QPair<QString, QString>> names;
   for (const auto* ds : session_->extensionCatalog().streamSources()) {
-    names << QString::fromStdString(ds->name);
+    const QString canonical = QString::fromStdString(ds->name);
+    names.push_back(
+        {canonical, bundledPluginText(QString::fromStdString(ds->id), QString::fromStdString(ds->version), canonical)});
   }
   ui_->leftPanel->setStreamingSources(names);
 }
@@ -5115,7 +5142,9 @@ void MainWindow::onRebuildExtensionsMenu() {
   bool added_any = false;
   const auto append_plugins = [&]<typename Plugin>(const std::vector<Plugin>& plugins) {
     for (const auto& plugin : plugins) {
-      const QString name = QString::fromStdString(plugin.name);
+      const QString name = bundledPluginText(
+          QString::fromStdString(plugin.id), QString::fromStdString(plugin.version),
+          QString::fromStdString(plugin.name));
       const QString version = QString::fromStdString(plugin.version);
       const QString label = version.isEmpty() ? name : u"%1 (%2)"_s.arg(name, version);
       QAction* action = menu->addAction(label);
@@ -5233,11 +5262,15 @@ void MainWindow::onRebuildToolboxMenu() {
     }
 
     const QString id = QString::fromStdString(toolbox.id);
-    const QString name = toolbox.name.empty() ? id : QString::fromStdString(toolbox.name);
+    const QString name =
+        toolbox.name.empty()
+            ? id
+            : bundledPluginText(id, QString::fromStdString(toolbox.version), QString::fromStdString(toolbox.name));
     QAction* action = menu->addAction(name);
     if (manifest.is_object()) {
       if (auto desc = manifest.find("description"); desc != manifest.end() && desc->is_string()) {
-        action->setToolTip(QString::fromStdString(desc->get<std::string>()));
+        action->setToolTip(bundledPluginText(
+            id, QString::fromStdString(toolbox.version), QString::fromStdString(desc->get<std::string>())));
       }
     }
     connect(action, &QAction::triggered, this, [this, id]() { launchToolbox(id); });
@@ -5306,6 +5339,7 @@ void MainWindow::loadLayoutDocument(
   if (interactive) {
     usageCounters().count(UsageFeature::kLayoutLoad);  // the user's own load: an automated --layout run is not a use
   }
+  layout_xml::migrateLegacyLogWidgets(doc);
 #ifdef PJ_WITH_SCENE3D
   // Robot resources may be named relative to the layout file: anchor them before anything restores from the
   // document; a downloaded layout's are relative to its URL. Text with neither anchors nothing, so only its absolute
@@ -5750,6 +5784,7 @@ void MainWindow::loadLayoutFromBytes(const QByteArray& bytes, const QString& bro
     finishBrowserLayoutLoad(browser_name, false, u"parse"_s);
     return;
   }
+  layout_xml::migrateLegacyLogWidgets(doc);
 #ifdef PJ_WITH_SCENE3D
   // An upload has no location, so only its absolute robot-resource references resolve.
   if (QString resource_error; !pj::scene3d::resolveLayoutResourceUrls(doc, layout_url, &resource_error)) {
@@ -6079,8 +6114,8 @@ void MainWindow::beginBrowserSourceReplay(
         }
         if (ambiguous || matching_identity.isEmpty()) {
           showBrowserLayoutWarning(
-              self, self->tr("Load source-bound layout"),
-              self->tr("The currently open browser data does not uniquely match every saved source."));
+              self, MainWindow::tr("Load source-bound layout"),
+              MainWindow::tr("The currently open browser data does not uniquely match every saved source."));
           const QString layout_name = active.layout_name;
           self->finishBrowserLayoutLoad(layout_name, false, u"current-source-shape"_s);
           return;
@@ -7075,7 +7110,18 @@ void MainWindow::enableAutoplay() {
 bool MainWindow::applyBrowserRestoredLayout(
     QDomDocument doc, const QString& browser_name, const LayoutTimelinePlan& stream_tracks,
     const std::vector<DatasetId>& compared) {
-  if (session_->catalogModel().datasets().empty() && stream_tracks.empty()) {
+  // Logs and Custom Widgets can defer a topic binding until a source arrives.
+  bool may_defer = false;
+  const auto areas = doc.elementsByTagName(u"DockArea"_s);
+  for (int i = 0; i < areas.size(); ++i) {
+    const auto payload = areas.at(i).firstChildElement();
+    if (payload.nextSiblingElement().isNull() &&
+        (payload.tagName() == u"CustomWidget"_s || payload.tagName() == u"log"_s)) {
+      may_defer = true;
+      break;
+    }
+  }
+  if (session_->catalogModel().datasets().empty() && stream_tracks.empty() && !may_defer) {
     showBrowserLayoutWarning(
         this, tr("Load Layout"), tr("No data is loaded. Open a data source before applying this layout."));
     return false;
@@ -8193,7 +8239,11 @@ void MainWindow::reportDeleteRefusal(const CustomTopicDeleteRefusal& refusal) {
   using Reason = CustomTopicDeleteRefusal::Reason;
   const QString user_id = QString::fromStdString(refusal.user_id);
   const auto owner_name = [this, &refusal]() {
-    return session_->extensionCatalog().toolboxDisplayName(QString::fromStdString(refusal.owner_plugin));
+    const auto& extensions = session_->extensionCatalog();
+    const QString id = QString::fromStdString(refusal.owner_plugin);
+    const QString name = extensions.toolboxDisplayName(id);
+    const LoadedToolbox* toolbox = extensions.findToolbox(id);
+    return toolbox == nullptr ? name : bundledPluginText(id, QString::fromStdString(toolbox->version), name);
   };
   switch (refusal.reason) {
     case Reason::kGone:
@@ -9763,13 +9813,16 @@ void MainWindow::buildGlobalToolbar() {
     return btn;
   };
 
-  // Global view toggles, persisted to QSettings; applying_state_ no-ops them during a restore.
-  button_link_ = add_button("buttonLink", ":/resources/svg/link.svg", "Link X axis");
-  button_zoom_out_ = add_button("buttonZoomOut", ":/resources/svg/zoom_max.svg", "Zoom Out All");
-  button_grid_ = add_button("buttonActivateGrid", ":/resources/svg/grid.svg", "Show/Hide the grid");
+  // "Chart" group — global plot view toggles. Each button is checkable
+  // and wires a slot that updates the matching member flag, persists to
+  // QSettings, and calls forEachPlot. applying_state_ no-ops the slot
+  // during bulk reload (xmlLoadState / undo / redo).
+  button_link_ = add_button("buttonLink", ":/resources/svg/link.svg", QT_TR_NOOP("Link X axis"));
+  button_zoom_out_ = add_button("buttonZoomOut", ":/resources/svg/zoom_max.svg", QT_TR_NOOP("Zoom Out All"));
+  button_grid_ = add_button("buttonActivateGrid", ":/resources/svg/grid.svg", QT_TR_NOOP("Show/Hide the grid"));
   button_time_tracker_ = add_button(
       "buttonTimeTracker", ":/resources/svg/line_tracker.svg",
-      "Cycle TimeTracker display: line only / line + value / line + value + name");
+      QT_TR_NOOP("Cycle TimeTracker display: line only / line + value / line + value + name"));
   updateTimeTrackerIcon();
   connect(button_time_tracker_, &QToolButton::clicked, this, &MainWindow::onTimeTrackerButtonClicked);
 
@@ -9782,8 +9835,9 @@ void MainWindow::buildGlobalToolbar() {
       legendCornerIcon(legend_status_ == LegendStatus::kHidden ? previous_legend_corner_ : legend_status_).toLatin1();
   button_legend_ = add_button(
       "buttonLegendPosition", initial_icon.constData(),
-      "Legend position — left-click walks TR → TL → BL → BR, then unchecks at TR before the next "
-      "cycle. Right-click toggles show/hide at the current corner.");
+      QT_TR_NOOP(
+          "Legend position — left-click walks TR → TL → BL → BR, then unchecks at TR before the next "
+          "cycle. Right-click toggles show/hide at the current corner."));
   button_legend_->setCheckable(true);
   button_legend_->setChecked(legend_status_ != LegendStatus::kHidden);
   connect(button_legend_, &QToolButton::clicked, this, &MainWindow::onLegendButtonClicked);
@@ -9797,12 +9851,15 @@ void MainWindow::buildGlobalToolbar() {
     }
   });
 
-  button_show_point_ = add_button("buttonShowpoint", ":/resources/svg/show_point.svg", "Show point in plot");
-  button_ratio_ = add_button("buttonRatio", ":/resources/svg/ratio.svg", "Keep aspect ratio of XY plots (1:1)");
-  button_dots_ = add_button("buttonDots", ":/resources/svg/scatter_plot.svg", "Show data point markers on curves");
+  button_show_point_ =
+      add_button("buttonShowpoint", ":/resources/svg/show_point.svg", QT_TR_NOOP("Show point in plot"));
+  button_ratio_ =
+      add_button("buttonRatio", ":/resources/svg/ratio.svg", QT_TR_NOOP("Keep aspect ratio of XY plots (1:1)"));
+  button_dots_ =
+      add_button("buttonDots", ":/resources/svg/scatter_plot.svg", QT_TR_NOOP("Show data point markers on curves"));
   button_reference_point_ = add_button(
       "buttonReferencePoint", ":/resources/svg/reference_line.svg",
-      "Drop a blue reference line at the playback position; values render as delta from there");
+      QT_TR_NOOP("Drop a blue reference line at the playback position; values render as delta from there"));
   auto make_checkable = [](QToolButton* btn, bool initial_checked) {
     btn->setCheckable(true);
     btn->setChecked(initial_checked);
@@ -9915,24 +9972,25 @@ void MainWindow::buildTimelineAlignRail() {
 
   QToolButton* align_left = add_button(
       "buttonAlignStarts", ":/resources/svg/align_horizontal_left.svg",
-      "Align sources: line every source's start up at the earliest start");
+      QT_TR_NOOP("Align sources: line every source's start up at the earliest start"));
 
   QToolButton* align_right = add_button(
       "buttonAlignEnds", ":/resources/svg/align_horizontal_right.svg",
-      "Align sources: line every source's end up at the latest end");
+      QT_TR_NOOP("Align sources: line every source's end up at the latest end"));
 
   QToolButton* zoom_fit =
-      add_button("buttonTimelineFit", ":/resources/svg/zoom_horizontal.svg", "Zoom out to fit all sources");
+      add_button("buttonTimelineFit", ":/resources/svg/zoom_horizontal.svg", QT_TR_NOOP("Zoom out to fit all sources"));
 
   QToolButton* snap_toggle = add_button(
-      "buttonTimelineSnap", ":/resources/svg/transition_push.svg", "Snap to neighbouring dataset edges while dragging");
+      "buttonTimelineSnap", ":/resources/svg/transition_push.svg",
+      QT_TR_NOOP("Snap to neighbouring dataset edges while dragging"));
   snap_toggle->setCheckable(true);
   snap_toggle->setChecked(true);
 
   // The reset button sits at the bottom of the rail.
   outer->addStretch(1);
   QToolButton* reset_all =
-      add_button("buttonTimelineReset", ":/resources/svg/restart_alt.svg", "Reset all timeline changes");
+      add_button("buttonTimelineReset", ":/resources/svg/restart_alt.svg", QT_TR_NOOP("Reset all timeline changes"));
 
   if (source_timeline_controller_ != nullptr) {
     connect(align_left, &QToolButton::clicked, source_timeline_controller_, &SourceTimelineController::alignStarts);
@@ -10015,10 +10073,10 @@ void MainWindow::buildLocalToolbar() {
   curve_width_header_ = build_section(
       tr("Curve Width"), u"widgetLabelCurveWidth"_s,
       {
-          {"globalWidth1_0", ":/resources/svg/line_width_1_0.svg", "Line width 1.0", on_width(1.0)},
-          {"globalWidth1_5", ":/resources/svg/line_width_1_5.svg", "Line width 1.5", on_width(1.5)},
-          {"globalWidth2_0", ":/resources/svg/line_width_2_0.svg", "Line width 2.0", on_width(2.0)},
-          {"globalWidth3_0", ":/resources/svg/line_width_3_0.svg", "Line width 3.0", on_width(3.0)},
+          {"globalWidth1_0", ":/resources/svg/line_width_1_0.svg", QT_TR_NOOP("Line width 1.0"), on_width(1.0)},
+          {"globalWidth1_5", ":/resources/svg/line_width_1_5.svg", QT_TR_NOOP("Line width 1.5"), on_width(1.5)},
+          {"globalWidth2_0", ":/resources/svg/line_width_2_0.svg", QT_TR_NOOP("Line width 2.0"), on_width(2.0)},
+          {"globalWidth3_0", ":/resources/svg/line_width_3_0.svg", QT_TR_NOOP("Line width 3.0"), on_width(3.0)},
       });
 
   // The id is the LineWidth index; bindEditorToPlot resyncs the checked button to the active plot.
@@ -10044,17 +10102,17 @@ void MainWindow::buildLocalToolbar() {
   curve_style_header_ = build_section(
       tr("Curve Style"), u"widgetLabelCurveStyle"_s,
       {
-          {"globalStyleLines", ":/resources/svg/style_lines.svg", "Lines",
+          {"globalStyleLines", ":/resources/svg/style_lines.svg", QT_TR_NOOP("Lines"),
            on_style(static_cast<int>(PlotWidgetBase::kLines))},
-          {"globalStyleDots", ":/resources/svg/style_dots.svg", "Dots",
+          {"globalStyleDots", ":/resources/svg/style_dots.svg", QT_TR_NOOP("Dots"),
            on_style(static_cast<int>(PlotWidgetBase::kDots))},
-          {"globalStyleLinesAndDots", ":/resources/svg/style_lines_and_dots.svg", "Lines and Dots",
+          {"globalStyleLinesAndDots", ":/resources/svg/style_lines_and_dots.svg", QT_TR_NOOP("Lines and Dots"),
            on_style(static_cast<int>(PlotWidgetBase::kLinesAndDots))},
-          {"globalStyleSticks", ":/resources/svg/style_sticks.svg", "Sticks",
+          {"globalStyleSticks", ":/resources/svg/style_sticks.svg", QT_TR_NOOP("Sticks"),
            on_style(static_cast<int>(PlotWidgetBase::kSticks))},
-          {"globalStyleSteps", ":/resources/svg/style_steps.svg", "Steps (pre)",
+          {"globalStyleSteps", ":/resources/svg/style_steps.svg", QT_TR_NOOP("Steps (pre)"),
            on_style(static_cast<int>(PlotWidgetBase::kSteps))},
-          {"globalStyleStepsInverted", ":/resources/svg/style_steps_inverted.svg", "Steps (post)",
+          {"globalStyleStepsInverted", ":/resources/svg/style_steps_inverted.svg", QT_TR_NOOP("Steps (post)"),
            on_style(static_cast<int>(PlotWidgetBase::kStepsInverted))},
       });
 
@@ -10509,11 +10567,14 @@ std::shared_ptr<ToolboxPanelSession> MainWindow::buildToolboxPanelSession(
     Q_UNUSED(plugin_id_std);
 #endif
   };
-  callbacks.on_message = [this, source](PJ_toolbox_message_level_t level, std::string message) {
+  callbacks.on_message = [this, source, plugin_id, version = QString::fromStdString(toolbox.version)](
+                             PJ_toolbox_message_level_t level, std::string message) {
     if (diagnostic_history_ == nullptr) {
       return;
     }
-    diagnostic_history_->record(toolboxDiagnosticLevel(level), source, u"toolbox"_s, QString::fromStdString(message));
+    diagnostic_history_->record(
+        toolboxDiagnosticLevel(level), source, u"toolbox"_s,
+        bundledPluginMessage(plugin_id, version, QString::fromStdString(message)));
   };
 
   // GUI thread (the host marshals). Lifecycle bookkeeping is SessionManager's; these keep the presentation. Weak:
@@ -10958,7 +11019,7 @@ void MainWindow::launchToolbox(
   // The presenter owns the session, and so the plugin, from here. The chrome hooks look it up by id: a click queued
   // across a teardown must find nothing, not a dangling presenter.
   WrappedToolboxPanel wrapped = wrapToolboxPanel(
-      panel, source,
+      panel, bundledPluginText(plugin_id, QString::fromStdString(toolbox->version), source),
       ToolboxChromeHooks{
           .on_close = [this,
                        plugin_id]() { withToolbox(plugin_id, [](ToolboxPresenter& shown) { shown.requestClose(); }); },
@@ -10977,7 +11038,9 @@ void MainWindow::launchToolbox(
                      .engine = engine,
                      .session = session,
                      .host = session->host.get(),
-                     .title = pin_tab_name.isEmpty() ? source : pin_tab_name,
+                     .title = pin_tab_name.isEmpty()
+                                  ? bundledPluginText(plugin_id, QString::fromStdString(toolbox->version), source)
+                                  : pin_tab_name,
                      // The presenter owns `session`, so its raw pointer outlives this closure.
                      .save_config = [session = session.get()]() -> QString {
                        std::string config_json;

@@ -3,6 +3,7 @@
 
 #include "pj_runtime/HttpGet.h"
 
+#include <QCoreApplication>
 #include <QMetaObject>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -121,7 +122,10 @@ CancelFetch fetchBytesWithLimit(
   const CancelFetch cancel = [cancelled]() { *cancelled = true; };
   if (!isHttpUrl(url)) {
     QTimer::singleShot(0, context, [url, deliver = std::move(deliver)]() {
-      deliver({.final_url = url, .error = u"only http(s) URLs can be fetched: %1"_s.arg(url.toString())});
+      deliver({.bytes = {},
+               .final_url = url,
+               .error = QCoreApplication::translate("PJ::HttpGet", "only http(s) URLs can be fetched: %1")
+                            .arg(url.toString())});
     });
     return cancel;
   }
@@ -155,7 +159,7 @@ CancelFetch fetchBytesWithLimit(
       [max_bytes, redirect_refused, deliver = std::move(deliver)](QNetworkReply& finished, bool limit_exceeded) {
         // A private copy built on this thread: reply->url() may share data Qt's HTTP thread allocated, and
         // ThreadSanitizer cannot see Qt's (uninstrumented) hand-off, so the eventual free would be reported as a race.
-        FetchedBytes fetched{.final_url = finished.url(), .limit_exceeded = limit_exceeded};
+        FetchedBytes fetched{.bytes = {}, .final_url = finished.url(), .error = {}, .limit_exceeded = limit_exceeded};
         fetched.final_url.detach();
         if (*redirect_refused) {
           fetched.error = u"the server redirected to another origin, which this download may not follow"_s;
@@ -205,7 +209,7 @@ CancelFetch fetchBytesWithLimit(
 }
 
 QString downloadLimitMessage(qint64 max_bytes) {
-  return u"download exceeds the %1 MiB limit"_s.arg(max_bytes / (1024 * 1024));
+  return QCoreApplication::translate("PJ::HttpGet", "download exceeds the %1 MiB limit").arg(max_bytes / (1024 * 1024));
 }
 
 }  // namespace PJ
