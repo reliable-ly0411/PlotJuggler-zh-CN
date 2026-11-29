@@ -15,8 +15,8 @@ sys.path.insert(0, str(HERE.parent))
 import verify_package as capture
 
 ORIGINALS = {
-    ".exe": (147776129, "6cc1ad69e205dde291c8414eee1db358c3902b7ad532aab1f6c30a7f906da65e"),
-    ".zip": (162552263, "c522abccc9d8f937ecac98ee0837936959580bebd56cd5fa3709ca713bed99e9"),
+    ".exe": (147767829, "bebd76d8a87c2dd1d06f55a7480dea34b1202a84f2b20f09cfd779c428b5434c"),
+    ".zip": (162552235, "280f03c77edfd56e8689af121cb2f7763af988f19a32d6a9e06a7ba4ddade5c0"),
 }
 EVIDENCE = Path("ifw-receipts").resolve()
 
