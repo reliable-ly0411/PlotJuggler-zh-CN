@@ -7445,6 +7445,106 @@ for example when the stream is already rectified.</source>
         <source>Shows EasyNavigation NavMap maps (navmap_ros_interfaces/msg/NavMap), the triangle-mesh navigation maps, in the 3D scene with their per-cell layers, and applies the NavMapLayer updates published beside them.</source>
         <translation>在三维场景中显示 EasyNavigation NavMap 三角网格导航地图（navmap_ros_interfaces/msg/NavMap）及其各单元图层，并应用随附发布的 NavMapLayer 更新。</translation>
     </message>
+    <message>
+        <source>Ardupilot BIN Loader</source>
+        <translation>ArduPilot BIN 加载器</translation>
+    </message>
+    <message>
+        <source>Data loader for Ardupilot BIN files. Flight log format for Ardupilot.</source>
+        <translation>加载 ArduPilot 的 BIN 飞行日志。</translation>
+    </message>
+    <message>
+        <source>ArduPilot BIN (Contributed)</source>
+        <translation>ArduPilot BIN（社区贡献）</translation>
+    </message>
+    <message>
+        <source>ArduPilot DataFlash BIN logs: numeric fields, sensor instances, units, parameters and message timelines. Preview release for PlotJuggler 4 (SDK 0.34.1); Linux x86_64 requires Ubuntu 22.04 or newer.</source>
+        <translation>读取 ArduPilot DataFlash BIN 日志中的数值字段、传感器实例、单位、参数和消息时间线。此为 PlotJuggler 4 预览版插件（SDK 0.34.1）；Linux x86_64 需要 Ubuntu 22.04 或更新版本。</translation>
+    </message>
+    <message>
+        <source>Decodes Apache Arrow IPC data, which carries its own schema, into plottable series. Needed by sources that deliver Arrow data, such as the Mosaico Cloud Server.</source>
+        <translation>将自带架构定义的 Apache Arrow IPC 数据解码为可绘制的序列。Mosaico 云服务器等提供 Arrow 数据的数据源需要此解析器。</translation>
+    </message>
+    <message>
+        <source>Basic Widgets</source>
+        <translation>基础控件</translation>
+    </message>
+    <message>
+        <source>Gauge, numeric indicator, traffic light and value table dock widgets for live values.</source>
+        <translation>用于显示实时数值的可停靠控件，包括仪表、数值指示器、信号灯和值表。</translation>
+    </message>
+    <message>
+        <source>Decodes data recorded or streamed with the DataTamer logging library into plottable series.</source>
+        <translation>将 DataTamer 日志库记录或传输的数据解码为可绘制的序列。</translation>
+    </message>
+    <message>
+        <source>Stream live ROS data from a Foxglove WebSocket server, such as foxglove_bridge running on your robot (the same server Foxglove Studio connects to).</source>
+        <translation>通过 Foxglove WebSocket 服务器接收实时 ROS 数据。例如，连接机器人上的 foxglove_bridge，使用与 Foxglove Studio 相同的服务器。</translation>
+    </message>
+    <message>
+        <source>Open LeRobot datasets (v2.x and v3.0) by choosing the dataset's meta/info.json, then pick which episodes to load. The numeric series (state, action, ...) are plotted and each camera's video plays on the same timeline.</source>
+        <translation>选择数据集的 meta/info.json 打开 LeRobot 数据集（v2.x 和 v3.0），再选择要加载的回合。状态、动作等数值序列与各相机视频在同一时间线上显示。</translation>
+    </message>
+    <message>
+        <source>Open .mp4 video files and play them in sync with your plots. When a file records its creation time, the video is placed at that wall-clock time; several files can be opened at once.</source>
+        <translation>打开 .mp4 视频并与图表同步播放。若文件记录了创建时间，视频会对齐到对应的实际时刻。可同时打开多个文件。</translation>
+    </message>
+    <message>
+        <source>3D Loader (PLY/PCD/LAS)</source>
+        <translation>3D 加载器（PLY/PCD/LAS）</translation>
+    </message>
+    <message>
+        <source>Open static 3D files: .pcd files, LiDAR .las files and vertex-only .ply files load as point clouds, .ply files with faces load as meshes. Each file is a single snapshot, not a time series.</source>
+        <translation>打开静态 3D 文件：.pcd、LiDAR .las 和仅含顶点的 .ply 加载为点云，含面的 .ply 加载为网格。每个文件是一个快照，不是时间序列。</translation>
+    </message>
+    <message>
+        <source>Decodes Protocol Buffers messages into plottable fields. Standard Foxglove message types (point clouds, images and compressed video, image annotations, scene entities, transforms, poses, camera calibration, voxel grids and grids) are shown in the 2D image and 3D scene views.</source>
+        <translation>将 Protocol Buffers 消息解码为可绘图的字段。标准 Foxglove 消息，包括点云、图像和压缩视频、图像标注、场景实体、坐标变换、位姿、相机标定、体素网格和栅格，可在二维图像和三维场景中查看。</translation>
+    </message>
+    <message>
+        <source>Decodes ROS 1 and ROS 2 messages, with definitions in .msg or IDL form, into plottable fields. Common sensor and visualization messages (images, point clouds, occupancy grids, grid maps, TF, markers, and yolo_msgs detections as image annotations) are shown in the 2D image and 3D scene views.</source>
+        <translation>按 .msg 或 IDL 定义将 ROS 1 和 ROS 2 消息解码为可绘图的字段。常见的传感器和可视化消息（图像、点云、占用栅格、栅格地图、TF、标记及作为图像标注的 yolo_msgs 检测结果）可在二维图像和三维场景中查看。</translation>
+    </message>
+    <message>
+        <source>SEGGER RTT (Contributed)</source>
+        <translation>SEGGER RTT（社区贡献）</translation>
+    </message>
+    <message>
+        <source>Live binary telemetry from a microcontroller over SEGGER RTT (J-Link), decoded with a JSON data map.</source>
+        <translation>通过 SEGGER RTT（J-Link）从微控制器接收实时二进制遥测数据，并使用 JSON 数据映射解码。</translation>
+    </message>
+    <message>
+        <source>Marker Editor</source>
+        <translation>标记编辑器</translation>
+    </message>
+    <message>
+        <source>Write Lua rules that draw markers on your plots: shade regions (for example, color the background by a series' value), flag moments, draw value bands.</source>
+        <translation>编写 Lua 规则在图表上绘制标记：给区间着色（例如按序列的值改变背景色）、标出时刻或绘制数值带。</translation>
+    </message>
+    <message>
+        <source>We suggest using PlotJuggler's MCP server from Claude Code or Codex instead (github.com/PlotJuggler/plotjuggler-agent). A chat assistant inside PlotJuggler: ask about your topics, signals and objects (point clouds, images, scene entities), get their statistics, ask how to do something in PlotJuggler, and have it create its own derived series and objects, markers, plot tabs and 2D/3D scene views. It uses the Claude Code or Codex command-line tool already installed and signed in on your machine; the plugin stores no API keys. Linux, macOS and Windows.</source>
+        <translation>建议改用 Claude Code 或 Codex 连接 PlotJuggler 的 MCP 服务器（github.com/PlotJuggler/plotjuggler-agent）。此插件在 PlotJuggler 内提供聊天助手：可查询数据主题、信号和对象（点云、图像、场景实体）及其统计信息，询问操作方法，或让助手创建派生序列和对象、标记、图表标签页及二维/三维场景。插件使用本机已安装并登录的 Claude Code 或 Codex 命令行工具，不保存 API 密钥。支持 Linux、macOS 和 Windows。</translation>
+    </message>
+    <message>
+        <source>Plot the frequency spectrum (FFT amplitude) of numeric time series.</source>
+        <translation>绘制数值时间序列的频谱（FFT 幅值）。</translation>
+    </message>
+    <message>
+        <source>Browse Mosaico cloud servers and import their data: filter by metadata with Lua expressions, choose a time range, and stream several topics at once. Install the Arrow IPC Parser alongside it to decode scalar topics.</source>
+        <translation>浏览 Mosaico 云服务器并导入数据：用 Lua 表达式按元数据筛选、选定时间范围，然后同时传输多个主题。搭配 Arrow IPC 解析器可解码标量主题。</translation>
+    </message>
+    <message>
+        <source>Create derived time series and 2D/3D objects from series and object topics with Luau or Python functions: drop the inputs, write the function, preview the result and create it. The successor of the Custom Series editor of PJ3.</source>
+        <translation>使用 Luau 或 Python 函数，从序列和对象主题创建派生时间序列与二维/三维对象。拖入输入、编写函数，预览结果后即可创建。它接替了 PJ3 的自定义序列编辑器。</translation>
+    </message>
+    <message>
+        <source>Watch live H.264 camera video from a WebRTC (WHEP) server such as mediamtx, go2rtc, LiveKit or Cloudflare Stream, next to your plots. Each camera reconnects on its own, and the cameras on a mediamtx server can be discovered automatically.</source>
+        <translation>在图表旁观看来自 WebRTC（WHEP）服务器的实时 H.264 相机视频，支持 mediamtx、go2rtc、LiveKit 或 Cloudflare Stream 等服务器。各相机可独立重连，并可自动发现 mediamtx 上的相机。</translation>
+    </message>
+    <message>
+        <source>Subscribe to a ZeroMQ publisher and plot the incoming data live.</source>
+        <translation>订阅 ZeroMQ 发布端并实时绘制收到的数据。</translation>
+    </message>
 </context>
 <context>
     <name>PJ::MarketplaceDiagnostics</name>

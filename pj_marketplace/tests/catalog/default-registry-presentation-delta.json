@@ -1,0 +1,155 @@
+{
+  "upstream_registry_commit": "0c532a3d2504408484ab9879f135d90345b29e58",
+  "entries": [
+    {
+      "id": "ardupilot-bin-loader",
+      "version": "1.2.0",
+      "field": "name",
+      "source": "Ardupilot BIN Loader"
+    },
+    {
+      "id": "ardupilot-bin-loader",
+      "version": "1.2.0",
+      "field": "description",
+      "source": "Data loader for Ardupilot BIN files. Flight log format for Ardupilot."
+    },
+    {
+      "id": "ardupilot-dataflash",
+      "version": "1.2.0-pj4.rc.1",
+      "field": "name",
+      "source": "ArduPilot BIN (Contributed)"
+    },
+    {
+      "id": "ardupilot-dataflash",
+      "version": "1.2.0-pj4.rc.1",
+      "field": "description",
+      "source": "ArduPilot DataFlash BIN logs: numeric fields, sensor instances, units, parameters and message timelines. Preview release for PlotJuggler 4 (SDK 0.34.1); Linux x86_64 requires Ubuntu 22.04 or newer."
+    },
+    {
+      "id": "arrow-parser",
+      "version": "1.0.2",
+      "field": "description",
+      "source": "Decodes Apache Arrow IPC data, which carries its own schema, into plottable series. Needed by sources that deliver Arrow data, such as the Mosaico Cloud Server."
+    },
+    {
+      "id": "basic-widgets",
+      "version": "1.0.1",
+      "field": "name",
+      "source": "Basic Widgets"
+    },
+    {
+      "id": "basic-widgets",
+      "version": "1.0.1",
+      "field": "description",
+      "source": "Gauge, numeric indicator, traffic light and value table dock widgets for live values."
+    },
+    {
+      "id": "data-tamer-parser",
+      "version": "0.10.1",
+      "field": "description",
+      "source": "Decodes data recorded or streamed with the DataTamer logging library into plottable series."
+    },
+    {
+      "id": "foxglove-bridge",
+      "version": "1.4.0",
+      "field": "description",
+      "source": "Stream live ROS data from a Foxglove WebSocket server, such as foxglove_bridge running on your robot (the same server Foxglove Studio connects to)."
+    },
+    {
+      "id": "lerobot-loader",
+      "version": "1.0.5",
+      "field": "description",
+      "source": "Open LeRobot datasets (v2.x and v3.0) by choosing the dataset's meta/info.json, then pick which episodes to load. The numeric series (state, action, ...) are plotted and each camera's video plays on the same timeline."
+    },
+    {
+      "id": "mp4-loader",
+      "version": "0.10.2",
+      "field": "description",
+      "source": "Open .mp4 video files and play them in sync with your plots. When a file records its creation time, the video is placed at that wall-clock time; several files can be opened at once."
+    },
+    {
+      "id": "pointcloud-3d-loader",
+      "version": "1.2.1",
+      "field": "name",
+      "source": "3D Loader (PLY/PCD/LAS)"
+    },
+    {
+      "id": "pointcloud-3d-loader",
+      "version": "1.2.1",
+      "field": "description",
+      "source": "Open static 3D files: .pcd files, LiDAR .las files and vertex-only .ply files load as point clouds, .ply files with faces load as meshes. Each file is a single snapshot, not a time series."
+    },
+    {
+      "id": "protobuf-parser",
+      "version": "1.3.2",
+      "field": "description",
+      "source": "Decodes Protocol Buffers messages into plottable fields. Standard Foxglove message types (point clouds, images and compressed video, image annotations, scene entities, transforms, poses, camera calibration, voxel grids and grids) are shown in the 2D image and 3D scene views."
+    },
+    {
+      "id": "ros-parser",
+      "version": "1.5.0",
+      "field": "description",
+      "source": "Decodes ROS 1 and ROS 2 messages, with definitions in .msg or IDL form, into plottable fields. Common sensor and visualization messages (images, point clouds, occupancy grids, grid maps, TF, markers, and yolo_msgs detections as image annotations) are shown in the 2D image and 3D scene views."
+    },
+    {
+      "id": "segger-rtt-streamer",
+      "version": "0.2.1",
+      "field": "name",
+      "source": "SEGGER RTT (Contributed)"
+    },
+    {
+      "id": "segger-rtt-streamer",
+      "version": "0.2.1",
+      "field": "description",
+      "source": "Live binary telemetry from a microcontroller over SEGGER RTT (J-Link), decoded with a JSON data map."
+    },
+    {
+      "id": "toolbox-anomaly-detector",
+      "version": "0.3.3",
+      "field": "name",
+      "source": "Marker Editor"
+    },
+    {
+      "id": "toolbox-anomaly-detector",
+      "version": "0.3.3",
+      "field": "description",
+      "source": "Write Lua rules that draw markers on your plots: shade regions (for example, color the background by a series' value), flag moments, draw value bands."
+    },
+    {
+      "id": "toolbox-assistant-agent",
+      "version": "0.5.3",
+      "field": "description",
+      "source": "We suggest using PlotJuggler's MCP server from Claude Code or Codex instead (github.com/PlotJuggler/plotjuggler-agent). A chat assistant inside PlotJuggler: ask about your topics, signals and objects (point clouds, images, scene entities), get their statistics, ask how to do something in PlotJuggler, and have it create its own derived series and objects, markers, plot tabs and 2D/3D scene views. It uses the Claude Code or Codex command-line tool already installed and signed in on your machine; the plugin stores no API keys. Linux, macOS and Windows."
+    },
+    {
+      "id": "toolbox-fft",
+      "version": "1.1.0",
+      "field": "description",
+      "source": "Plot the frequency spectrum (FFT amplitude) of numeric time series."
+    },
+    {
+      "id": "toolbox-mosaico",
+      "version": "1.3.2",
+      "field": "description",
+      "source": "Browse Mosaico cloud servers and import their data: filter by metadata with Lua expressions, choose a time range, and stream several topics at once. Install the Arrow IPC Parser alongside it to decode scalar topics."
+    },
+    {
+      "id": "toolbox-transform-editor",
+      "version": "1.3.1",
+      "field": "description",
+      "source": "Create derived time series and 2D/3D objects from series and object topics with Luau or Python functions: drop the inputs, write the function, preview the result and create it. The successor of the Custom Series editor of PJ3."
+    },
+    {
+      "id": "webrtc-client",
+      "version": "1.0.5",
+      "field": "description",
+      "source": "Watch live H.264 camera video from a WebRTC (WHEP) server such as mediamtx, go2rtc, LiveKit or Cloudflare Stream, next to your plots. Each camera reconnects on its own, and the cameras on a mediamtx server can be discovered automatically."
+    },
+    {
+      "id": "zmq-subscriber",
+      "version": "0.9.6",
+      "field": "description",
+      "source": "Subscribe to a ZeroMQ publisher and plot the incoming data live."
+    }
+  ]
+}
