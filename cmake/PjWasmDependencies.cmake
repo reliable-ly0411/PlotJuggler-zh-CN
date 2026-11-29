@@ -105,14 +105,19 @@ endif()
 
 # The official plugins' sources and their wasm.cmake files (PjWasmOfficialPlugins.cmake): a
 # source-only tarball, fetched whatever plugins are enabled.
-# Pin the reviewed upstream commit by immutable archive and hash so PJ4 consumes the official
-# sources without a local patch layer.
+# Pin the reviewed upstream commit by immutable archive and hash. It contains
+# CSV #397 / Log #391 upstream; verify the adopted bytes without reapplying patches.
+# The newer upstream 4.2.1 archive removes widget_log; keep this fork pin
+# until its replacement is validated under the localized browser contract.
+set(_pj_official_plugins_commit ec172a436b801e00d23d5e66de00741e659b4efa)
 FetchContent_Declare(pj_official_plugins
-    URL https://codeload.github.com/PlotJuggler/pj-official-plugins/tar.gz/9361d66302c6adab5b033d3b1e13d11b75d1eb3e
-    URL_HASH SHA256=0baa30de5d555fd865214f288be1749bda049c603bcf9ebd37b847f9b155165f
+    URL https://codeload.github.com/PlotJuggler/pj-official-plugins/tar.gz/${_pj_official_plugins_commit}
+    URL_HASH SHA256=28f740c36f313c6fbb9e435a9984b29644964c879e2f54b5be3e73420296b557
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     SOURCE_SUBDIR _pj_source_only_no_cmakelists)
 FetchContent_MakeAvailable(pj_official_plugins)
+include("${CMAKE_CURRENT_LIST_DIR}/PjOfficialPluginCompatibility.cmake")
+pj_verify_official_plugin_compatibility("${pj_official_plugins_SOURCE_DIR}" "${_pj_official_plugins_commit}")
 set(PJ_OFFICIAL_PLUGINS_SOURCE_DIR "${pj_official_plugins_SOURCE_DIR}" CACHE INTERNAL "")
 
 if(PJ_WASM_WITH_PROTOBUF)
@@ -167,8 +172,8 @@ endif()
 if(PJ_WASM_WITH_ULOG)
     # data_load_ulog's pinned PX4 ULog reader (its CPM pin).
     FetchContent_Declare(ulog_cpp
-        URL https://github.com/PX4/ulog_cpp/archive/refs/tags/v1.1.0.zip
-        URL_HASH SHA256=723a2ad92ba39403eef3a7a3c476543cdae7c0b2f293bc074f658e6e393cdcda
+        URL https://github.com/PX4/ulog_cpp/archive/refs/tags/v1.0.1.zip
+        URL_HASH SHA256=bb556d4c515f12707be816061c6ca7c0a8125917a0c4911ef1770ed9e1a85cb0
         DOWNLOAD_EXTRACT_TIMESTAMP TRUE
         SYSTEM)
     FetchContent_MakeAvailable(ulog_cpp)

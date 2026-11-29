@@ -19,6 +19,14 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# This isolated WASM comparison changes optimization only; no feature or resource switches.
+if(EMSCRIPTEN AND CMAKE_BUILD_TYPE STREQUAL "Release")
+    set(CMAKE_C_FLAGS_RELEASE "-Oz -DNDEBUG" CACHE STRING "WASM size experiment C flags" FORCE)
+    set(CMAKE_CXX_FLAGS_RELEASE "-Oz -DNDEBUG" CACHE STRING "WASM size experiment C++ flags" FORCE)
+    set(CMAKE_EXE_LINKER_FLAGS_RELEASE "-Oz" CACHE STRING "WASM size experiment executable linker flags" FORCE)
+endif()
+
 # MainWindow.cpp exceeds MSVC's default object section limit (C1128), at least
 # when built with embedded (/Z7) debug info.
 add_compile_options($<$<CXX_COMPILER_ID:MSVC>:/bigobj>)
@@ -36,7 +44,7 @@ endif()
 
 # Packaging channel stamped into the anonymous telemetry ping. A channel token
 # (like gcc_64/msvc2022_64), not a version — deliberately NOT in versions.env.
-set(PJ_INSTALLATION "source" CACHE STRING "Packaging channel: source, appimage, deb, windows, macos, or conda")
+set(PJ_INSTALLATION "source" CACHE STRING "Packaging channel: source, appimage, deb, windows, or conda")
 
 configure_file(cmake/pj_version.h.in ${CMAKE_BINARY_DIR}/generated/pj_version.h @ONLY)
 
@@ -209,7 +217,7 @@ find_package(fmt REQUIRED)
 # Foundation (Level 0): the plotjuggler_sdk SDK (pj_base + pj_plugins), consumed
 # as the `plotjuggler_sdk/<version>` Conan package pinned in conanfile.txt
 # (recipe + binaries on the PlotJuggler JFrog remote). Build paths that do not
-# run Conan (Qt for WebAssembly, pixi) fetch the same release tag from GitHub
+# run Conan (Qt for WebAssembly, pixi) fetch the matching upstream SDK from GitHub
 # and build it in-tree; both expose plotjuggler_sdk::base / ::plugin_sdk /
 # ::plugin_host. pj_datastore (the columnar store) lives in this repo: plugins
 # reach it only through the pj_base C ABI, never by linking it.
@@ -217,14 +225,14 @@ find_package(fmt REQUIRED)
 
 file(STRINGS conanfile.txt _pj_sdk_require REGEX "^plotjuggler_sdk/")
 string(REGEX REPLACE "^plotjuggler_sdk/([0-9][0-9A-Za-z.-]*).*" "\\1" PJ_SDK_VERSION "${_pj_sdk_require}")
-set(_pj_sdk_url https://github.com/PlotJuggler/plotjuggler_sdk/archive/refs/tags/v${PJ_SDK_VERSION}.tar.gz)
+set(_pj_sdk_url https://codeload.github.com/PlotJuggler/plotjuggler_sdk/tar.gz/7f827f40f5ffece70447bbc01a0f17d6580f5e76)
 # Pin the source build to bytes, not to a tag name: a tag can be moved, and the
 # sanitizer lanes compile this tarball instead of the Conan package, so an
 # unpinned fetch would make an instrumented build unreproducible. Update this
 # hash in the same commit as any PJ_SDK_VERSION bump in conanfile.txt — a stale
 # hash aborts the download loudly, which is the intended failure mode.
 set(_pj_sdk_url_hash
-    SHA256=a1b8cf3891ad876dce8a8af6d59127c8f3299fde52c3811af00ccc51176e60e9)  # v1.2.0
+    SHA256=51569d2a21a7a52cd492a167ef80edd013282f635ed027a2a486b3075235f3bd)  # v1.2.0
 include(FetchContent)
 # Timestamps on extracted archives. DOWNLOAD_EXTRACT_TIMESTAMP is a CMake 3.24
 # keyword and the sanctioned builder image ships 3.22, where an unrecognised
@@ -462,6 +470,8 @@ add_subdirectory(pj_log)
 if(PJ4_BUILD_APP)
     add_subdirectory(pj_app)
 endif()
+
+include(cmake/PjArduPilotPlugin.cmake)
 
 # External GPL render helper (separate executable; PlotJuggler links none of it).
 # Opt-in (PJ_BUILD_RASTER_HELPER, off by default) and only when the vendored
