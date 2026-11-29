@@ -19,7 +19,8 @@ from the SDK, so it knows nothing of Qt, plugins being loaded, rendering or time
   another dataset holds it. Assigned at creation and held until `removeDataset()`, so another dataset coming or going
   never renames one, and a freed label names a later dataset, never a survivor; a relabel from the base the label was
   made from (a reload naming the dataset after its file again) keeps it. A merge source keeps its label but is listed
-  nowhere (`isMergedAway()`), and `datasetByLabel()` maps that label to the anchor holding its data. The app's tree,
+  nowhere (`isMergedAway()`), and `datasetByLabel()` maps that label to the anchor holding its data
+  (`mergeDestination()`, which the session's identity resolver uses too). The app's tree,
   the plugin catalog snapshot and every `label:topic/field` qualifier read it. Only the primary engine's labels are
   read: a staging or streaming mirror labels its datasets on its own. A label is a session name: layouts persist the
   id and `source_name`.
@@ -183,12 +184,27 @@ between.
   retired topic does. Clearing, detaching and merging keep the retired set and a reattach restores it, so the column
   stays hidden through later refills; only a committed chunk with a value in the column un-retires it. A file whose
   column is entirely null is therefore hidden after a reload, though a fresh load lists it.
+- **Field and topic metadata.** A plugin describes a field (`set_field_metadata`) or a topic (`set_topic_metadata`)
+  with a metadata document, a flat JSON object of string values; the contract is the SDK's `plugin_data_api.h`.
+  - Each writer describes only its own: a source its dataset's topics, a parser its bound topic's fields (it has no
+    topic slot), a toolbox the topics under the data sources it created. Every toolbox reads any scalar field's or
+    topic's document (`get_field_metadata`, `get_topic_metadata`).
+  - The host bridge checks the document (`checkMetadataDocument`: byte bound, flat strings) before it takes the
+    engine locks, and stores the text verbatim, so unknown keys survive; empty text or an object with no key clears.
+    The write core sets it on the live and the staging engine alike.
+  - `TopicStorage` keeps one string per field id, apart from `ColumnDescriptor` (chunks hold immutable copies of the
+    descriptors), and one per topic. `clearChunks()` leaves them alone.
+  - An in-place reload starts without documents: `detachDatasetChunks()` moves them into the snapshot and
+    `reattachDatasetChunks()` restores them on rollback. `replaceDatasetFrom()` takes the staged layout's.
+  - `CatalogModel::fieldMetadata()` / `topicMetadata()` parse them at hover time; the curve list tooltip shows the
+    `description` and `unit` keys.
 - **Merge.** `DataEngine::mergeDatasets()` and `ObjectStore::mergeDatasets()` fold source datasets into an anchor, each
   shifted by a raw delta the caller supplies; `pj_runtime` computes the deltas and owns the type-conflict policy.
   Scalar topics unite by name and columns by field path; the anchor keeps its ids and column indices, a conflicting
   field type is skipped and reported, and the rebuilt chunks are ascending and non-overlapping. Object topics with a
   shared name fuse by shifted timestamp with fresh UIDs; source-only ones move under the anchor and keep their id.
-  Sources end empty but registered.
+  Sources end empty but registered. A field's metadata document follows its column into the union by field path, the
+  anchor's first, then the first kept source's; a topic's document likewise.
 - **Merged payload stamps.** A merge moves each entry's store timestamp but never rewrites its payload, so it records
   the delta in the entry's `payload_stamp_shift`. A consumer that reads timestamps embedded in a payload (the TF
   buffer, the scene layers, the marker and script engines) adds it; a consumer of the store timestamp ignores it.
@@ -256,6 +272,24 @@ into a text column leaves the cell empty).
 topic, to be selected by time and never expanded into columns. It does not decode payloads or read topic metadata: the
 metadata JSON is kept verbatim. The one exception: registering a legacy `__markers__/<key>` name stamps the plot-marker
 metadata on it.
+
+**kLog series.** A topic whose metadata is canonical kLog (`isCanonicalLogMetadata`: `builtin_object_type` "kLog" and
+no wire `payload_encoding`) is stored as a `LogEntries` series instead of payloads: each log is decoded once at push
+(`pushOwned` and bundles decode before taking the lock; `pushLazy` is refused) into columns. Stamps, UIDs and the UID
+order are whole-series vectors; the rest lives in chunks of `LogEntries::kChunkRows` rows. The last two chunks are
+open (plain rows), so a late entry close to the newest reseals nothing; the others are sealed: narrowed source/category
+ids into one dictionary, a level column (a constant when the chunk's rows agree), and the own-stamp offsets and the
+messages in one zstd frame (level 3). A late entry inside a sealed chunk reseals that chunk only; a front eviction
+drops whole chunks and only moves the first row of a sealed one. A read of a sealed chunk decompresses it once into a
+two-chunk cache of decoded chunks per series (its own mutex, keyed by a seal generation, so a reseal never reads stale
+rows): reads of nearby rows, the table view's among them, do not decompress again. A row's UID is its stable key (a
+late entry or a front eviction moves its index, never its UID): `indicesAfterUid(newest)` gives the rows pushed after
+a reader last looked, and `indexOfUid` finds a row again. The reads below serve a log series like any other, re-serializing canonical bytes per entry; typed reads go
+through `logView()`, a `LogSeriesView` that holds the topic's shared lock for its lifetime (one view at a time, and no
+store call while it lives, or a writer waiting for the lock deadlocks the thread). Retention applies as to any topic,
+the streaming window included.
+`flushTo()`, `replaceDatasetFrom()`, the merge and detach move `LogEntries` like entries, and refuse to mix a log series
+with a payload series.
 
 **Entries** are kept in non-decreasing timestamp order. An out-of-order push is inserted at its sorted position; equal
 timestamps keep arrival order.
@@ -357,5 +391,10 @@ the Luau and Python filter classes on it ([FILTER_CLASS.md](../../pj_scripting/d
   writes and a derived series have no `finish()`: their last chunk stays unencoded until another follows it.
 - A chunk dropped whole by retention does not say how many rows it held: the rows it gained after a node last read
   it are not reported as a gap.
+- A kLog topic pushed lazily (a plugin's `push_lazy`) is refused: the store decodes logs at push, and a lazy entry has
+  no bytes yet. The plugin gets the store's error.
 - A row begun and never finished (an exception between `beginRow()` and `finishRow()`) keeps its topic's uncommitted
   rows out of every later commit, `finish()` included.
+- Field and topic metadata documents live only in memory: a recording or the source cache does not keep the ones a
+  source set, so a replayed recording shows none (a parser sets its own again on replay).
+- Object topics take no metadata document: their `metadata_json` is set once, at registration.

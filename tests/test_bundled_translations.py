@@ -52,6 +52,32 @@ class BundledTranslationTest(unittest.TestCase):
                 self.assertEqual([x.split('=', 1)[0] for x in row['source'].split(';')],
                                  [x.split('=', 1)[0] for x in row['translation'].split(';')])
 
+    def test_pinned_toolbox_panels_translate_static_and_runtime_presentation(self):
+        data = json.loads((ROOT / 'packaging/localization/bundled-ui-translations.json').read_text(encoding='utf-8'))
+        scopes = {(ui['plugin'], ui['version']): ui['sha256'] for ui in data['uis']}
+        anomaly = scopes['toolbox-anomaly-detector', '0.2.1']
+        exporter = scopes['toolbox-data-exporter', '0.114.1']
+        keys = {(r['scope'], r['widget'], r['property'], r['source']) for r in data['exact']}
+        self.assertIn((anomaly, 'status_label', 'text', 'Error: unknown exception'), keys)
+        self.assertIn((exporter, 'tableWidget', 'headerText', 'Topic'), keys)
+        self.assertIn((exporter, 'saveButton', 'pickerTitle', 'Export data'), keys)
+
+    def test_anomaly_empty_states_and_builtin_labels_are_exactly_scoped(self):
+        data = json.loads((ROOT / 'packaging/localization/bundled-ui-translations.json').read_text(encoding='utf-8'))
+        scope = next(x['sha256'] for x in data['uis'] if x['plugin'] == 'toolbox-anomaly-detector')
+        labels = [x for x in data['exact'] if x['property'] == 'listItemText']
+        self.assertEqual(len(labels), 13)
+        self.assertEqual({(x['scope'], x['widget']) for x in labels}, {(scope, 'function_list')})
+        self.assertIn('Threshold (line)', {x['source'] for x in labels})
+        exact = {(x['scope'], x['widget'], x['property'], x['source']) for x in data['exact']}
+        self.assertIn((scope, 'source_list', 'placeholderText', 'No series loaded'), exact)
+        self.assertIn((scope, 'preview_chart', 'chartPlaceholder',
+                       'Pick a source series, or drag & drop one from the Datasets tree'), exact)
+        template = next(x for x in data['templates']
+                        if x['scope'] == scope and x['source'] == 'No series match "%1"')
+        self.assertEqual(template['widget'], 'source_list')
+        self.assertIn('%1', template['translation'])
+
     def test_marketplace_display_keeps_category_identity_and_escapes_details(self):
         source = (ROOT / 'pj_marketplace/src/ui/marketplace_window.cpp').read_text(encoding='utf-8')
         self.assertIn('category_item->setData(kCategoryTokenRole, ext.category)', source)

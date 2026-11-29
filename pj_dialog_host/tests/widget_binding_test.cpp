@@ -956,6 +956,60 @@ TEST(WidgetBindingCombo, BundledTranslationPreservesCanonicalValueAndStableRefre
   QCoreApplication::removeTranslator(&translator);
 }
 
+TEST(WidgetBindingList, AnomalyLabelsKeepPluginSelectionAndUnrelatedSeriesNames) {
+  qapp();
+  class Translator : public QTranslator {
+   public:
+    bool isEmpty() const override {
+      return false;
+    }
+    QString translate(const char* context, const char* source, const char*, int) const override {
+      if (QByteArray(context) == "PJ::BundledPlugins" && QByteArray(source) == "Threshold (line)") {
+        return QStringLiteral("阈值（线）");
+      }
+      return {};
+    }
+  } translator;
+  QCoreApplication::installTranslator(&translator);
+  QWidget root;
+  const QByteArray scope("ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1");
+  auto* functions = new QListWidget(&root);
+  functions->setObjectName("function_list");
+  functions->setProperty(PJ::kBundledUiScope, scope);
+  auto* sources = new QListWidget(&root);
+  sources->setObjectName("source_list");
+  sources->setProperty(PJ::kBundledUiScope, scope);
+  PJ::WidgetData wd;
+  wd.setListItems("function_list", {"Threshold (line)", "Unrecognized builtin"});
+  wd.setSelectedItems("function_list", {"Threshold (line)"});
+  wd.setListItems("source_list", {"Threshold (line)"});
+  PJ::applyWidgetData(&root, PJ::WidgetDataView(wd.toJson()));
+  ASSERT_EQ(functions->count(), 2);
+  ASSERT_EQ(sources->count(), 1);
+  EXPECT_EQ(functions->item(0)->text(), QStringLiteral("阈值（线）"));
+  EXPECT_EQ(functions->item(1)->text(), QStringLiteral("Unrecognized builtin"));
+  EXPECT_TRUE(functions->item(0)->isSelected());
+  EXPECT_EQ(sources->item(0)->text(), QStringLiteral("Threshold (line)"));
+
+  std::string event;
+  PJ::connectWidgetSignals(&root, [&](const std::string& name, const std::string& json) {
+    if (name == "function_list") {
+      event = json;
+    }
+  });
+  functions->setCurrentRow(1);
+  functions->setCurrentRow(0);
+  EXPECT_EQ(event, PJ::WidgetEventBuilder::selectionChanged({"Threshold (line)"}));
+
+  PJ::WidgetData changed;
+  changed.setListItems("function_list", {"Threshold (line)"});
+  functions->setProperty(PJ::kBundledUiScope, QByteArray("unrelated"));
+  PJ::applyWidgetData(&root, PJ::WidgetDataView(changed.toJson()));
+  ASSERT_EQ(functions->count(), 1);
+  EXPECT_EQ(functions->item(0)->text(), QStringLiteral("Threshold (line)"));
+  QCoreApplication::removeTranslator(&translator);
+}
+
 TEST(WidgetBindingLabel, FftEmptySelectionUsesSamePayloadState) {
   qapp();
   class Translator : public QTranslator {
@@ -1948,6 +2002,59 @@ TEST(WidgetBindingListTooltip, DeletableListReservesIconWidthFromTheTooltipBudge
   QHelpEvent help(QEvent::ToolTip, QPoint(5, 5), QPoint(5, 5));
   EXPECT_TRUE(delegate->helpEvent(&help, lw, option, index))
       << "the icon reservation must be counted even though the bare text alone would fit";
+}
+
+namespace {
+void sendToolTipThroughViewport(QAbstractItemView* view, QPoint pos) {
+  QHelpEvent help(QEvent::ToolTip, pos, view->viewport()->mapToGlobal(pos));
+  QApplication::sendEvent(view->viewport(), &help);
+}
+}  // namespace
+
+// Where no cell is (below the last row, an empty view), Qt hands helpEvent indexAt(pos): an invalid index with no
+// model. QStyledItemDelegate does not clear the role data of the last cell it styled for it, so after a paint an
+// empty-area tooltip would show that cell's text.
+TEST(WidgetBindingListTooltip, EmptyAreaBelowTheRowsShowsNoTooltip) {
+  qapp();
+  QWidget root;
+  auto* layout = new QVBoxLayout(&root);
+  auto* lw = new QListWidget(&root);
+  lw->setObjectName("lst");
+  layout->addWidget(lw);
+  PJ::WidgetData wd;
+  wd.setListItems("lst", {"first", "second"});
+  PJ::applyWidgetData(&root, PJ::WidgetDataView(wd.toJson()));
+  PJ::connectWidgetSignals(&root, [](const std::string&, const std::string&) {});
+  root.resize(300, 300);
+  root.show();
+  (void)root.grab();  // paints every row through the delegate
+
+  const QPoint below_rows(10, lw->viewport()->height() - 5);
+  const QModelIndex index = lw->indexAt(below_rows);
+  ASSERT_FALSE(index.isValid());
+  const QStyleOptionViewItem option;
+  QHelpEvent help(QEvent::ToolTip, below_rows, lw->viewport()->mapToGlobal(below_rows));
+  EXPECT_FALSE(lw->itemDelegate()->helpEvent(&help, lw, option, index));
+
+  sendToolTipThroughViewport(lw, below_rows);  // the path the tooltip timer takes; a crash fails the test
+}
+
+TEST(WidgetBindingListTooltip, ToolTipOverAnEmptyTableDoesNotCrash) {
+  qapp();
+  QWidget root;
+  auto* layout = new QVBoxLayout(&root);
+  auto* tw = new QTableWidget(&root);
+  tw->setObjectName("tbl");
+  layout->addWidget(tw);
+  PJ::WidgetData wd;
+  wd.setTableHeaders("tbl", {"Topic", "Type"});
+  PJ::applyWidgetData(&root, PJ::WidgetDataView(wd.toJson()));
+  PJ::connectWidgetSignals(&root, [](const std::string&, const std::string&) {});
+  root.resize(300, 300);
+  root.show();
+
+  ASSERT_EQ(tw->rowCount(), 0);
+  sendToolTipThroughViewport(tw, tw->viewport()->rect().center());
 }
 
 // --- Row context menu (pj_context_actions) ---
