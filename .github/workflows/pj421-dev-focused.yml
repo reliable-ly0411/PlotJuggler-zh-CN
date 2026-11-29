@@ -1,0 +1,35 @@
+name: PlotJuggler 4.2.1 focused localization checks
+on:
+  push:
+    branches: ['zh-CN-4.x-qa/4-2-1-focused']
+permissions:
+  contents: read
+jobs:
+  focused-qt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 043ee0dad65e407e6c55ccff06802a3b285ee9f3
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install build tools, Qt prerequisites and pinned Qt
+        run: |
+          set -euo pipefail
+          python3 -m pip install 'cmake>=3.30,<4' 'ninja!=1.13.0' 'aqtinstall>=3.3'
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libegl1-mesa-dev libxkbcommon-dev libxcb-cursor0
+          ./scripts/install_qt6.sh
+      - name: Qt source coverage and isolated native localization regressions
+        run: |
+          set -euo pipefail
+          source versions.env
+          qt="$PWD/.qt/$PJ_QT_VERSION/gcc_64"
+          "$qt/bin/lupdate" -version
+          python3 tests/check_translations_4x.py --lupdate "$qt/bin/lupdate"
+          cmake -S pj_app/tests/i18n -B focused -G Ninja -DCMAKE_PREFIX_PATH="$qt" -DCMAKE_BUILD_TYPE=Release
+          cmake --build focused --parallel 2
+          QT_QPA_PLATFORM=offscreen ctest --test-dir focused --output-on-failure
