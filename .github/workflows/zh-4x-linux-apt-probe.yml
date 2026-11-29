@@ -1,0 +1,64 @@
+name: Linux acceptance mirror connectivity probe (no build)
+on:
+  push:
+    branches: ['zh-CN-4.x-qa/linux-apt-probe']
+permissions:
+  contents: read
+jobs:
+  apt-signed-index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: '22.04'
+            series: jammy
+          - tag: '24.04'
+            series: noble
+    steps:
+      - name: Compare networks and validate signed Ubuntu archive indexes
+        env:
+          TAG: ${{ matrix.tag }}
+          SERIES: ${{ matrix.series }}
+        run: |
+          set -euo pipefail
+          docker pull "ubuntu:$TAG"
+          mkdir -p "$RUNNER_TEMP/apt-probe"
+          cd "$RUNNER_TEMP/apt-probe"
+          chmod 0777 .
+          sources=(archive.ubuntu.com mirrors.kernel.org us.archive.ubuntu.com)
+          for source in "${sources[@]}"; do
+            for suite in "$SERIES" "$SERIES-security"; do
+              (
+                file="$source-$suite"
+                if curl --proto '=https' --fail --location --max-time 14 --silent --show-error -o "$file" "https://$source/ubuntu/dists/$suite/InRelease" &&
+                    docker run --rm --network none -v "$PWD:/indexes:ro" "ubuntu:$TAG" gpgv --keyring /usr/share/keyrings/ubuntu-archive-keyring.gpg "/indexes/$file" > "$file.host.log" 2>&1 &&
+                    grep -Fxq "Suite: $suite" "$file"; then
+                  echo "HOST SIGNED_PASS $source $suite"
+                else
+                  echo "HOST FAILED $source $suite"
+                  if [ -f "$file.host.log" ]; then tail -4 "$file.host.log"; fi
+                fi
+              ) &
+            done
+          done
+          wait
+          for network in bridge host; do
+            for source in "${sources[@]}"; do
+              (
+                log="$source.$network.log"
+                if docker run --rm --network "$network"                     -v /etc/ssl/certs/ca-certificates.crt:/run/ubuntu-test-ca.pem:ro                     "ubuntu:$TAG" bash -c '
+                    set -euo pipefail
+                    printf "deb https://%s/ubuntu %s main restricted universe multiverse\ndeb https://%s/ubuntu %s-security main restricted universe multiverse\n" "$1" "$2" "$1" "$2" >/tmp/qa.list
+                    apt-get -qq -o Dir::Etc::sourcelist=/tmp/qa.list -o Dir::Etc::sourceparts=- -o APT::Update::Error-Mode=any -o Acquire::https::CaInfo=/run/ubuntu-test-ca.pem -o Acquire::https::Timeout=10 -o Acquire::Retries=0 -o Acquire::Languages=none update
+                    ' bash "$source" "$SERIES" >"$log" 2>&1; then
+                  echo "CONTAINER SIGNED_PASS $network $source $SERIES and $SERIES-security"
+                else
+                  echo "CONTAINER FAILED $network $source"
+                  tail -8 "$log"
+                fi
+              ) &
+            done
+          done
+          wait
