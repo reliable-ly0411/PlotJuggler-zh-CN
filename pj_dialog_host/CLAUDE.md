@@ -56,6 +56,16 @@ Private links: `pj_plotting` (the full `PlotWidget` for embedded chart frames) a
   ordering and `std::stable_sort` is undefined. Code that writes cells keeps each column homogeneous.
 - The `.ui` contracts name no plugin widget: behaviour comes from properties and protocol keys.
 
+Panel refreshes reuse `WidgetDataView::raw()` for the diff's owned copy rather
+than parsing the same numeric preview payload twice. The SDK normalizes malformed
+JSON to an empty object, so that ambiguous result is separately validated before
+replacing the previous view. One-shot commands remain in the typed view while
+the diff copy strips them; rejection, identical-data and command replay semantics
+remain unchanged. A close payload skips the diff and apply without advancing the
+last-applied baseline; a declined close can apply the next ordinary payload.
+
+## What belongs here
+
 ## Public headers (`include/pj_plugins/host_qt/`)
 
 The namespace mirrors `pj_plugins`: this is its Qt-side companion. Each header's doc-comment owns the contract.
@@ -127,14 +137,36 @@ Two gtest runners on the shared gui test main (`pj_add_test_runner`, `cmake/PjTe
 - `pj_dialog_host_panel_tests`: `panel_engine_test.cpp` with `mock_panel_plugin.cpp`. A separate runner because both
   mocks define the plugin entry point `PJ_get_dialog_vtable`: never merge them.
 
-Run a runner with `./test.sh -R '^pj_dialog_host_tests\.'`.
+Run one runner with `./test.sh -R '^pj_dialog_host_tests\.'`.
+## Fixed bundled-plugin display localization
 
-## Known gaps
+`bundled_translations.hpp` implements the fork's pinned UI display boundary.
+`PjUiLoader::load` admits only exact reviewed UI hashes (CRLF normalized to LF
+for identity only); object name, property and source text must also match.
+Unknown UI bytes or dynamic values are returned unchanged. Noneditable combo
+items retain canonical text in a separate role for comparisons/events; editable
+inputs and raw data/code/table bodies are never translated by a broad matcher.
+Mixed user/internal prose is localized at its typed construction site in the
+five rebuilt source-patched plugins; Mosaico retains its official binary and
+remaining mixed English (issue #20), not by searching arbitrary plain-text bodies.
+See `packaging/localization/plugin-patches/README.md` for build provenance and
+`tests/test_bundled_translations.py` plus native Qt regressions for guards.
 
-- `PanelEngine::openPanel` stores the initial payload as `prev_raw`, so the first poll skips as identical and a
-  one-shot request in the initial widget data waits for the payload to change; `DialogEngine` keeps its memo empty
-  for that reason.
-- `PanelEngine` forwards events for the main panel and its drop filter through two inline copies of what
-  `Impl::forwardEvent` does for the sub-panel.
-- `PreviewScaleDraw` in `chart_preview_widget.cpp` duplicates `pj_plotting`'s `PlotScaleDraw`, which this target can
-  link privately.
+Official FFT 1.0.1 is also admitted by its exact reviewed UI hash, without
+rebuilding its binary. Fixed statuses and anchored templates belong only to its
+`status_label`; captured field names, numeric formatting and external error
+details are appended verbatim. `selected_value` can contain an arbitrary field
+name: its empty-state text is translated only when the same widget-data payload
+explicitly disables `btn_compute` (or during static UI loading). Missing state
+never consults a stale painted button. See
+`docs/localization/PLUGIN-FEEDBACK.zh-CN.md` at the repository root for provenance
+and the optional official-binary acceptance harness, including its integration
+limits.
+
+The same pinned FFT UI also receives a display-only layout adaptation: the
+existing status label and calculate/export buttons move into a full-width footer
+outside the chart splitter. Wrapped status text cannot consume the narrow input
+column's action height. Widget identities, bindings, enabled states, official
+plugin bytes and data semantics remain unchanged; unknown UI hashes receive no
+layout adaptation. Qt-only geometry tests and the full-shell acceptance cover
+three languages and compact sizes, including dynamic computed/exported text.
