@@ -778,7 +778,7 @@
     <message>
         <location line="+10"/>
         <source>Hide the entries after the playhead</source>
-        <translation>隱藏播放位置之後的記錄</translation>
+        <translation type="vanished">隱藏播放位置之後的記錄</translation>
     </message>
     <message>
         <location line="+81"/>
@@ -794,6 +794,11 @@
         <location line="+15"/>
         <source>Drop a log topic here</source>
         <translation>將日誌主題拖曳至此</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Show the entries after the playhead, greyed</source>
+        <translation>將播放頭之後的項目顯示為灰色</translation>
     </message>
 </context>
 <context>
@@ -4463,6 +4468,16 @@ Suffix will be the group name.</source>
         <source>View the formula (read-only)</source>
         <translation>檢視公式（唯讀）</translation>
     </message>
+    <message>
+        <location line="+98"/>
+        <source>&lt;span style=&quot;font-weight:600&quot;&gt;Description:&lt;/span&gt; %1</source>
+        <translation>&lt;span style=&quot;font-weight:600&quot;&gt;說明：&lt;/span&gt; %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>&lt;span style=&quot;font-weight:600&quot;&gt;Unit:&lt;/span&gt; %1</source>
+        <translation>&lt;span style=&quot;font-weight:600&quot;&gt;單位：&lt;/span&gt; %1</translation>
+    </message>
 </context>
 <context>
     <name>PJ::CurveTreeView</name>
@@ -6603,12 +6618,12 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+44"/>
         <source>A saved scene element was invalid; the previous workspace was restored.</source>
-        <translation>某個已儲存的場景元素無效；已還原之前的工作區。</translation>
+        <translation type="vanished">某個已儲存的場景元素無效；已還原之前的工作區。</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>A saved scene element was invalid, and the previous workspace could not be fully restored against the reloaded data. The partial layout was kept as the new undo baseline.</source>
-        <translation>某個已儲存的場景元素無效，且無法基於重新載入的資料完整還原之前的工作區。已保留部分還原的版面配置，作為新的復原基線。</translation>
+        <translation type="vanished">某個已儲存的場景元素無效，且無法基於重新載入的資料完整還原之前的工作區。已保留部分還原的版面配置，作為新的復原基線。</translation>
     </message>
     <message>
         <location line="+169"/>
@@ -7093,6 +7108,16 @@ for example when the stream is already rectified.</source>
     <message>
         <source>A layout still waiting for its data was not loaded: another layout load replaced it.</source>
         <translation>正在等候資料的版面配置未載入：已改為載入另一份版面配置。</translation>
+    </message>
+    <message>
+        <location line="+196"/>
+        <source>%1: %2</source>
+        <translation>%1：%2</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>A 2D/3D view</source>
+        <translation>2D 或 3D 檢視</translation>
     </message>
 </context>
 <context>
@@ -9315,6 +9340,11 @@ Details: %1</source>
         <source>Only depth-encoded images can be displayed in a 3D view. Use a 2D view for colour images.</source>
         <translation>3D 檢視只能顯示深度編碼影像。彩色影像請使用 2D 檢視。</translation>
     </message>
+    <message>
+        <location line="+63"/>
+        <source>a 3D view does not show object_type=&quot;%1&quot;</source>
+        <translation>3D 檢視無法顯示 object_type=&quot;%1&quot;</translation>
+    </message>
 </context>
 <context>
     <name>PJ::SceneDockWidget</name>
@@ -9338,6 +9368,26 @@ Details: %1</source>
         <location line="+9"/>
         <source>#%1</source>
         <translation>#%1</translation>
+    </message>
+    <message>
+        <location line="+197"/>
+        <source>this view cannot show it</source>
+        <translation>目前的檢視無法顯示此物件</translation>
+    </message>
+    <message>
+        <location line="+547"/>
+        <source>&lt;%1&gt; &quot;%2&quot; was skipped: %3</source>
+        <translation>已略過 &lt;%1&gt;「%2」：%3</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>it could not be restored</source>
+        <translation>無法還原此物件</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>the layout names this topic twice</source>
+        <translation>版面配置中重複引用了此主題</translation>
     </message>
 </context>
 <context>
