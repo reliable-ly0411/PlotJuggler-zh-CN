@@ -1,0 +1,33 @@
+name: Windows installer visual QA (no build)
+on:
+  push:
+    branches: ['zh-CN-4.x-qa/ifw-original-window']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: zh4-candidate-Windows
+          run-id: 46201621135
+          github-token: ${{ github.token }}
+          path: originals
+      - run: python -m pip install 'Pillow>=11,<12'
+      - run: python -X utf8 packaging/localization/ifw-visual-qa/capture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ifw-original-window-visual
+          retention-days: 7
+          path: ifw-receipts/
+          if-no-files-found: error
