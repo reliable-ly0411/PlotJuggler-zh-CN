@@ -6,31 +6,18 @@
 
 ## 已发布版本与开发源码
 
-最新正式版为 [v4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1)。下文 rc.4 描述为历史范围，不能代替正式版 Release 的实包验收记录。当前开发快照另行验收，不能复用正式版通过结论。
+| 版本 | 当前状态 |
+| --- | --- |
+| [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) | 中文正式版（Latest） |
+| [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) | 最新中文预发布，提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；不替换 Latest |
+| `4.2.1-zh.1.dev.1` | [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 基于[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)；尚未发布安装包 |
+| [3.18.1-rc.17](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) | 独立的 Qt5／3.x 中文预发布，两代插件不能混用 |
 
-| 范围 | 版本与工具链 | 语言与交付状态 |
-|---|---|---|
-| [已发布 rc.4](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.0.0-zh.1.rc.4) | `4.0.0-zh.1.rc.4`，Qt `6.11.1`，宿主 SDK `0.34.1` | 简体中文 / English；Windows x64、Linux x86_64 原生预发布包 |
-| [已发布正式版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1) | `4.1.0+zh.1`，Qt `6.12.0`，宿主 SDK `0.39.0` | 简体中文 / 繁體中文（台灣）/ English；2026-11-12 已发布；Windows 安装器/便携 ZIP、Linux AppImage/DEB |
-| 当前开发源码 | `4.2.1-zh.1.dev.1`，Qt `6.12.0`，宿主 SDK `1.2.0` | 简体中文 / 繁體中文（台灣）/ English；尚未发布或完成最终原包验收 |
+[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 是提交给官方仓库的界面汉化：基于 4.2.1 的单提交，[本仓全量 CI](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/actions/runs/46268795261/attempts/2)已通过，上游 CI 待维护者批准，尚未合并。它不包含本仓的 ArduPilot BIN 插件或安装包。
 
-`zh-CN-4.x` 为默认稳定维护线，`zh-CN-4.x-dev` 为开发集成线；“稳定线”是分支用途，
-4.1.0+zh.1 已正式发布，繁中、插件元数据和 FFT 显示修复已纳入该版；
-开发源码以官方 4.2.1 发布提交为基线。该线不发布安装包，仍保留本分支的浏览器插件锁与校验，不能据此认定已通过最终实包或浏览器验收。
-[定向原生验证记录](VALIDATION-4X-20261113.md)列出已完成与未解决项，历史原包及 Latest 保持不变。
-下载、资产校验及最终验收范围以对应 Release 为准。
+默认分支 `zh-CN-4.x` 为稳定维护源码。构建版本以该分支的 [versions.env](../../versions.env) 为准。各发布包的兼容性和验收以对应 Release 为准。
 
-2026-11-14 的 [#58](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/pull/58) / [#59](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/pull/59)
-将 18 处真实措辞差异统一，并增加回归断言。此前所称 44 处差异中，另 26 处只是复数 XML 缩进，实际显示文本相同。
-与上游 #1459 的 1,301 条共同简中译文现在一致；两边独有条目及繁体目录没有因此改变。
-该次晋级后开发/稳定源码树相同，合并提交不同；不应把 ahead/behind 数字视为功能差异。
-译文验证为 Qt 6.11.1 完整提取、上游 11 项校验及下游 28 项通过 / 1 项缺 PowerShell 跳过，
-不代替 Qt 6.12 或新成品 GUI 验收。
-
-主题变更通过保留提交的合并进入开发线，验证及发布准备完成后再晋级稳定线。
-`main` 仅镜像上游 PJ4 `main`，`main-3.x` 仅镜像上游 PJ3 `main-3.x`；3.x 两条汉化线独立维护。参见[分支规范](../BRANCHING.zh-CN.md)。
-草稿或尚未合并的 PR 不属于当前交付；请查看
-[本分支 PR 列表](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/pulls)确认最新进度。
+[分支规范](../BRANCHING.zh-CN.md) · [发布规范](../../RELEASING.md)
 
 ## 上游与移植边界
 

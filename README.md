@@ -1,23 +1,18 @@
 # PlotJuggler 中文版 · 非官方 4.x 分支
 
-基于 [PlotJuggler 官方项目](https://github.com/PlotJuggler/PlotJuggler)的非官方中文分支，
-用于时序信号、飞控日志及多模态数据的交互式分析。保留上游英文界面，新增中文界面和
-独立的 ArduPilot DataFlash BIN 加载插件。
+非官方中文发行，适合分析时序信号、飞控日志和多模态数据。基于[官方 PlotJuggler](https://github.com/PlotJuggler/PlotJuggler)，提供简体中文、繁體中文（台灣）和 English，原生包附 ArduPilot DataFlash BIN 加载插件。
 
-- **正式版：** [v4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1)，2026-11-12 发布，提供 Windows 安装器/便携包、Linux AppImage/DEB。
-  支持简体中文、繁體中文（台灣）与 English，Qt 6.12.0 / SDK 0.39.0；已验范围和限制以 Release 为准。
-- **开发源码：** `zh-CN-4.x-dev` 基于上游 4.2.1 的 `a6889a2f`，本线版本为 `4.2.1-zh.1.dev.1`。开发版未发布，源码检查不等同于成品验收。
-- **稳定维护线：** `zh-CN-4.x` 独立验收及发布，具体可下载版本以上方正式版和 Releases 页面为准。
-- **3.x 汉化计划：** 3.18.1 正在独立候选线上增加翻译修订、繁体中文和启动器，尚未发布；进度与未解决项见 [Issue #44](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues/44) 和[草稿 PR #51](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/pull/51)。它基于官方 Qt5 3.17.2，不是上游官方 3.18.1。
-- **上游镜像：** `main` / `main-3.x`，不混入汉化改动；3.x 的 `zh-CN` / `zh-CN-dev` 与 4.x 独立维护。
+| 版本 | 当前状态 |
+| --- | --- |
+| [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) | 中文正式版（Latest） |
+| [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) | 最新中文预发布，提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；不替换 Latest |
+| `4.2.1-zh.1.dev.1` | [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 基于[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)；尚未发布安装包 |
+| [3.18.1-rc.17](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) | 独立的 Qt5／3.x 中文预发布，两代插件不能混用 |
 
-新配置默认简体中文，可在首选项切换语言，下次启动生效。界面语言不改变数值或数据解析规则。
-详细覆盖和限制见[中文与多语言说明](docs/localization/README.zh-CN.md)。
+[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 是提交给官方仓库的界面汉化：基于 4.2.1 的单提交，[本仓全量 CI](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/actions/runs/46268795261/attempts/2)已通过，上游 CI 待维护者批准，尚未合并。它不包含本仓的 ArduPilot BIN 插件或安装包。
 
-This is an unofficial Chinese-language fork of PlotJuggler. The published
-4.1.0+zh.1 release supports Simplified Chinese, Traditional Chinese (Taiwan),
-and English. Development snapshots and the 3.18.1 candidate are not released
-packages. Use this fork's release page, not upstream downloads.
+
+默认分支 [`zh-CN-4.x`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x) 是稳定维护源码；[`main`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/main) 仅镜像上游。新配置默认简体中文，在首选项切换后重启生效。[中文与多语言说明](docs/localization/README.zh-CN.md) · [反馈问题](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues)。
 
 ## 上游功能概览 / Upstream capabilities
 
@@ -96,16 +91,18 @@ Need a custom integration? Build a loader, streamer, parser or toolbox with the
 
 ## 下载与安装中文版
 
-请打开 [4.1.0+zh.1 中文版发布页](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1)，
-阅读已知限制并核对同页的 `SHA256SUMS.txt`。完整历史见[本仓库 Releases](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)。
-本正式版已设为 Latest；历史预发布包保持不变。
+- 日常用：下载 [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) 正式版。
+- 想试用 4.2.0：下载 [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2)。本候选提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；Linux 验收使用 Ubuntu 22.04 和 24.04，Windows 安装器未签名。不提供 macOS、ARM 或 WebAssembly 中文包。
+- 4.2.1 目前只有[开发源码](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev)，没有中文 Release。其他版本见[全部发布](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)。
+
+安装前备份布局与配置，下载后用对应发布页的 `SHA256SUMS.txt` 校验。
 
 | 系统 | 4.1.0+zh.1 下载文件 | 安装方式 |
 | --- | --- | --- |
 | Windows x64 | `PlotJuggler-4.1.0+zh.1-Windows-x64-zh-CN.exe` | 运行离线安装器，建议使用独立目录；安装器未签名 |
 | Windows x64 便携包 | `PlotJuggler-4.1.0+zh.1-Windows-x64-portable-zh-CN.zip` | 完整解压后运行，不与旧目录混装 |
 | Linux x86_64 | `PlotJuggler-4.1.0+zh.1-x86_64-zh-CN.AppImage` | 赋予执行权限后运行 |
-| Ubuntu / Debian amd64 | `plotjuggler4_4.1.0+zh.1-1_amd64-zh-CN.deb` | 用 `sudo apt install ./下载的文件名.deb` 安装，运行 `plotjuggler4` |
+| Ubuntu 22.04 / 24.04 amd64 | `plotjuggler4_4.1.0+zh.1-1_amd64-zh-CN.deb` | 用 `sudo apt install ./下载的文件名.deb` 安装，运行 `plotjuggler4` |
 
 下列系统和插件边界描述上方 `4.1.0+zh.1` 正式包，不是当前维护源码的成品验收结论。
 

@@ -11,6 +11,7 @@
 | `zh-CN-4.x-feat/<topic>` | 独立功能 |
 | `zh-CN-4.x-fix/<issue>-<topic>` | 与 issue 对应的修复或未完成诊断 |
 | `zh-CN-4.x-ci/<topic>` / `zh-CN-4.x-docs/<topic>` | 构建、CI 或文档专项 |
+| `archive/<topic>` | 历史和恢复引用，不作为日常开发线 |
 
 两条长期线最初均指向记录的真实上游提交；初始化稳定线不表示汉化已经验收。
 主题分支通过保留提交的 merge commit 进入开发线，开发线再通过独立审阅和验证
@@ -55,3 +56,9 @@ GitHub 定时任务可能延迟，连续长期无活动时也可能被平台停�
 
 安全回归：`python3 .github/sync/test_sync_mirrors.py`。
 本地只读比较：`python3 .github/sync/sync_mirrors.py --report /tmp/upstream-mirrors.json`。
+
+## 上游投稿和临时分支
+
+[`zh-CN-4.x-feat/upstream-i18n`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-feat/upstream-i18n) 是[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 的源分支；上游 PR 开放期间保留。对外提交仅包含上游可审核的界面汉化。提交整理与日常开发线的合并是两件事。
+
+临时分支在确认没有开放 PR、运行中或排队的 CI、发布依赖后再清理。已结束的测试分支先把原提交归入 [归档分支](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/archive/closed-ci-branches-20261125)，核实可恢复，再按原提交删除。3.x 发布状态分支、长期维护线及镜像不属于临时分支。
