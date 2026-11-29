@@ -31,6 +31,19 @@ class MarketplaceCatalogTest : public QObject {
                                        << entry.value(field).toString();
       }
     }
+
+    // The runtime defaults to the live registry. Incremental presentation fixtures
+    // cover the names and descriptions that changed independently of the bundle lock.
+    QFile deltaFile(QString::fromUtf8(PJ_REGISTRY_PRESENTATION_DELTA));
+    QVERIFY(deltaFile.open(QIODevice::ReadOnly));
+    const auto delta = QJsonDocument::fromJson(deltaFile.readAll()).object().value("entries").toArray();
+    QCOMPARE(delta.size(), 25);
+    for (const auto& value : delta) {
+      const auto entry = value.toObject();
+      const auto row = (u"live/"_s + entry.value("id").toString() + u"/"_s + entry.value("field").toString()).toUtf8();
+      QTest::newRow(row.constData()) << entry.value("id").toString() << entry.value("version").toString()
+                                     << entry.value("source").toString();
+    }
   }
 
   void allRegistryMetadata() {

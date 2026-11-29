@@ -956,6 +956,60 @@ TEST(WidgetBindingCombo, BundledTranslationPreservesCanonicalValueAndStableRefre
   QCoreApplication::removeTranslator(&translator);
 }
 
+TEST(WidgetBindingList, AnomalyLabelsKeepPluginSelectionAndUnrelatedSeriesNames) {
+  qapp();
+  class Translator : public QTranslator {
+   public:
+    bool isEmpty() const override {
+      return false;
+    }
+    QString translate(const char* context, const char* source, const char*, int) const override {
+      if (QByteArray(context) == "PJ::BundledPlugins" && QByteArray(source) == "Threshold (line)") {
+        return QStringLiteral("阈值（线）");
+      }
+      return {};
+    }
+  } translator;
+  QCoreApplication::installTranslator(&translator);
+  QWidget root;
+  const QByteArray scope("ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1");
+  auto* functions = new QListWidget(&root);
+  functions->setObjectName("function_list");
+  functions->setProperty(PJ::kBundledUiScope, scope);
+  auto* sources = new QListWidget(&root);
+  sources->setObjectName("source_list");
+  sources->setProperty(PJ::kBundledUiScope, scope);
+  PJ::WidgetData wd;
+  wd.setListItems("function_list", {"Threshold (line)", "Unrecognized builtin"});
+  wd.setSelectedItems("function_list", {"Threshold (line)"});
+  wd.setListItems("source_list", {"Threshold (line)"});
+  PJ::applyWidgetData(&root, PJ::WidgetDataView(wd.toJson()));
+  ASSERT_EQ(functions->count(), 2);
+  ASSERT_EQ(sources->count(), 1);
+  EXPECT_EQ(functions->item(0)->text(), QStringLiteral("阈值（线）"));
+  EXPECT_EQ(functions->item(1)->text(), QStringLiteral("Unrecognized builtin"));
+  EXPECT_TRUE(functions->item(0)->isSelected());
+  EXPECT_EQ(sources->item(0)->text(), QStringLiteral("Threshold (line)"));
+
+  std::string event;
+  PJ::connectWidgetSignals(&root, [&](const std::string& name, const std::string& json) {
+    if (name == "function_list") {
+      event = json;
+    }
+  });
+  functions->setCurrentRow(1);
+  functions->setCurrentRow(0);
+  EXPECT_EQ(event, PJ::WidgetEventBuilder::selectionChanged({"Threshold (line)"}));
+
+  PJ::WidgetData changed;
+  changed.setListItems("function_list", {"Threshold (line)"});
+  functions->setProperty(PJ::kBundledUiScope, QByteArray("unrelated"));
+  PJ::applyWidgetData(&root, PJ::WidgetDataView(changed.toJson()));
+  ASSERT_EQ(functions->count(), 1);
+  EXPECT_EQ(functions->item(0)->text(), QStringLiteral("Threshold (line)"));
+  QCoreApplication::removeTranslator(&translator);
+}
+
 TEST(WidgetBindingLabel, FftEmptySelectionUsesSamePayloadState) {
   qapp();
   class Translator : public QTranslator {

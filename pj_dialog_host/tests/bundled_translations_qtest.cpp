@@ -322,6 +322,34 @@ class BundledTranslationsTest : public QObject {
         QStringLiteral("变换编辑器：已创建 3 条曲线。"));
     QCoreApplication::removeTranslator(&translator);
   }
+  void anomalyRuleFileStatusKeepsPathAndScope() {
+#ifdef PJ_TEST_PRODUCTION_CATALOG
+    const QByteArray scope("ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1");
+    const auto path = QStringLiteral("D:/测试/%1-rule.json");
+    const auto saved = QStringLiteral("Saved rule to ") + path;
+    const auto failed = QStringLiteral("Error: cannot write ") + path;
+    for (const auto* code : {"zh_CN", "zh_TW"}) {
+      PJ::AppLanguage language(*qApp, QString::fromLatin1(code));
+      const bool traditional = QByteArray(code) == "zh_TW";
+      QLabel label;
+      label.setProperty(PJ::kBundledUiScope, scope);
+      label.setObjectName(QStringLiteral("status_label"));
+      QCOMPARE(PJ::bundledDisplayText(&label, "text", saved),
+               (traditional ? QStringLiteral("規則已儲存到 ") : QStringLiteral("规则已保存到 ")) + path);
+      QCOMPARE(PJ::bundledDisplayText(&label, "text", failed),
+               (traditional ? QStringLiteral("錯誤：無法寫入 ") : QStringLiteral("错误：无法写入 ")) + path);
+      QCOMPARE(PJ::bundledDisplayText(&label, "text", QStringLiteral("Error: no file selected")),
+               traditional ? QStringLiteral("錯誤：未選擇檔案") : QStringLiteral("错误：未选择文件"));
+      label.setObjectName(QStringLiteral("userData"));
+      QCOMPARE(PJ::bundledDisplayText(&label, "text", saved), saved);
+      label.setObjectName(QStringLiteral("status_label"));
+      label.setProperty(PJ::kBundledUiScope, QByteArray("unknown"));
+      QCOMPARE(PJ::bundledDisplayText(&label, "text", failed), failed);
+    }
+#else
+    QSKIP("Production catalog not linked");
+#endif
+  }
   void scopedDataAndCanonicalCombo() {
     QFile file(QStringLiteral(PJ_CSV_UI_FIXTURE));
     QVERIFY(file.open(QIODevice::ReadOnly));

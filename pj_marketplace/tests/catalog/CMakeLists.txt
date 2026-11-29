@@ -17,7 +17,8 @@ set_target_properties(marketplace_catalog_test PROPERTIES AUTOMOC ON WIN32_EXECU
 target_include_directories(marketplace_catalog_test PRIVATE ../../include ../../../pj_widgets/include)
 target_link_libraries(marketplace_catalog_test PRIVATE pj_app_language Qt6::Test)
 target_compile_definitions(marketplace_catalog_test PRIVATE
-  PJ_REGISTRY_LOCK="${CMAKE_CURRENT_LIST_DIR}/../../../packaging/localization/registry-lock.json")
+  PJ_REGISTRY_LOCK="${CMAKE_CURRENT_LIST_DIR}/../../../packaging/localization/registry-lock.json"
+  PJ_REGISTRY_PRESENTATION_DELTA="${CMAKE_CURRENT_LIST_DIR}/default-registry-presentation-delta.json")
 if(MSVC)
   target_compile_options(marketplace_catalog_test PRIVATE /utf-8 /W4 /WX)
 else()
