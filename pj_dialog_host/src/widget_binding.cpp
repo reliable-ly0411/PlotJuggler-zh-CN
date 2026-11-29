@@ -225,6 +225,12 @@ std::int64_t sliderToNs(int pos, int slider_max, std::int64_t min_ns, std::int64
 constexpr int kPluginRowRole = Qt::UserRole + 1;
 
 namespace {
+constexpr int kCanonicalListTextRole = Qt::UserRole + 2;
+
+QString canonicalListText(const QListWidgetItem* item) {
+  const auto original = item->data(kCanonicalListTextRole);
+  return original.isValid() ? original.toString() : item->text();
+}
 
 // True for the variant's float/double alternatives.
 bool isFloatingValue(const NumericValue& v) {
@@ -596,7 +602,7 @@ static void syncColumnSelectorTable(QTableWidget* tw, QListWidget* list) {
   }
   std::set<QString> wanted;
   for (const QListWidgetItem* item : chosen) {
-    wanted.insert(item->text());
+    wanted.insert(canonicalListText(item));
   }
   QItemSelection selection;
   for (int c = 0; c < tw->columnCount(); ++c) {
@@ -1835,9 +1841,18 @@ static void applyToWidget(
       lw->doItemsLayout();
     }
     if (auto v = view.listItems(name)) {
+      // Only this pinned dialog supplies translatable built-in names. Avoid catalog scans for data and other lists.
+      const bool translate_rows = lw->objectName() == QLatin1String("function_list") &&
+          lw->property(kBundledUiScope).toByteArray() ==
+              "ad19cb3dfe16b3b04a3631b5afaaf1f457f8241f2212c231b7c4fb10f442bdd1";
       lw->clear();
       for (std::size_t i = 0; i < v->size(); ++i) {
-        auto* item = new QListWidgetItem(QString::fromStdString((*v)[i]));
+        const auto canonical = QString::fromStdString((*v)[i]);
+        const auto display = translate_rows ? bundledDisplayText(lw, "listItemText", canonical) : canonical;
+        auto* item = new QListWidgetItem(display);
+        if (display != canonical) {
+          item->setData(kCanonicalListTextRole, canonical);
+        }
         // The delivered index, so itemDoubleClicked reports the plugin's index even when list sorting re-orders the
         // view (listItemPluginIndex).
         item->setData(kPluginRowRole, static_cast<int>(i));
@@ -1853,7 +1868,7 @@ static void applyToWidget(
       std::set<std::string> selected(v->begin(), v->end());
       for (int i = 0; i < lw->count(); ++i) {
         auto* item = lw->item(i);
-        item->setSelected(selected.count(item->text().toStdString()) > 0);
+        item->setSelected(selected.count(canonicalListText(item).toStdString()) > 0);
       }
     }
     // Items whose text is in the disabled set are greyed out (disabled and unselectable) but stay visible; the rest are
@@ -1865,7 +1880,7 @@ static void applyToWidget(
       }
       for (int i = 0; i < lw->count(); ++i) {
         auto* item = lw->item(i);
-        setItemEnabled(item, disabled.count(item->text()) == 0);
+        setItemEnabled(item, disabled.count(canonicalListText(item)) == 0);
       }
     }
     // Empty-state overlay: a centered hint floating over the list viewport while it has no rows, hidden as items appear
@@ -2635,7 +2650,7 @@ void connectWidgetSignals(QWidget* root, WidgetEventCallback callback) {
       QObject::connect(lw, &QListWidget::itemSelectionChanged, lw, [callback, name, lw]() {
         std::vector<std::string> sel;
         for (auto* item : lw->selectedItems()) {
-          sel.push_back(item->text().toStdString());
+          sel.push_back(canonicalListText(item).toStdString());
         }
         callback(name, WidgetEventBuilder::selectionChanged(sel));
       });

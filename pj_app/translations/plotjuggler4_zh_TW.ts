@@ -894,7 +894,7 @@
     <message>
         <location line="+1"/>
         <source>Install a plugin from a local ZIP. The archive is not from the registry, so its origin cannot be verified — only that it holds a loadable plugin. Replacing an already-installed extension takes effect on the next restart, unless the archive holds exactly what is already installed, which changes nothing.</source>
-        <translation>從本機 ZIP 壓縮檔安裝外掛程式。壓縮檔並非來自擴充功能註冊表，因此無法驗證其來源，只能檢查其中的外掛程式是否能夠載入。替換已安裝的擴充功能將在下次重新啟動時生效；如果壓縮檔內容與已安裝版本完全相同，則不會發生變化。</translation>
+        <translation>從本機 ZIP 壓縮檔安裝外掛程式。壓縮檔並非來自擴充功能清單，因此無法驗證其來源，只能檢查其中的外掛程式是否能夠載入。替換已安裝的擴充功能將在下次重新啟動時生效；如果壓縮檔內容與已安裝版本完全相同，則不會發生變化。</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -1552,7 +1552,7 @@
     <message>
         <location line="+6"/>
         <source>ArduPilot DataFlash BIN logs: numeric fields, sensor instances, units, parameters and message timelines.</source>
-        <translation>ArduPilot DataFlash BIN 記錄檔：數值欄位、感測器執行個體、單位、參數及訊息時間軸。</translation>
+        <translation>ArduPilot DataFlash BIN 記錄檔：數值欄位、各感測器實例、單位、參數及訊息時間軸。</translation>
     </message>
     <message>
         <location line="-112"/>
@@ -1563,6 +1563,62 @@
         <location line="+2"/>
         <source>Compute the frequency-domain amplitude of numeric time series using FFT.</source>
         <translation>使用 FFT 計算數值時間序列的頻域振幅。</translation>
+    </message>
+    <message>
+        <source>BLF Loader</source>
+        <translation>BLF 載入器</translation>
+    </message>
+    <message>
+        <source>Data loader for Vector BLF (Binary Logging Format) CAN logs, decoded to signals via DBC.</source>
+        <translation>載入 Vector BLF（二進位記錄檔格式）CAN 記錄檔，並透過 DBC 解碼為訊號。</translation>
+    </message>
+    <message>
+        <source>candump Loader</source>
+        <translation>candump 載入器</translation>
+    </message>
+    <message>
+        <source>Data loader for Linux SocketCAN candump captures (log and screen format), decoded to signals via DBC or an ARUS-style CSV dictionary.</source>
+        <translation>載入 Linux SocketCAN candump 擷取檔案（日誌和畫面格式），透過 DBC 或 ARUS 風格的 CSV 字典將資料解碼為訊號。</translation>
+    </message>
+    <message>
+        <source>InfluxDB Line Protocol Parser</source>
+        <translation>InfluxDB 行協定解析器</translation>
+    </message>
+    <message>
+        <source>Message parser for InfluxDB line protocol, the text format Telegraf and InfluxDB clients send.</source>
+        <translation>解析 InfluxDB 行協定訊息，即 Telegraf 和 InfluxDB 用戶端傳送的文字格式。</translation>
+    </message>
+    <message>
+        <source>MF4/MDF Loader</source>
+        <translation>MF4/MDF 載入器</translation>
+    </message>
+    <message>
+        <source>Data loader for ASAM MDF / MF4 measurement files (automotive, CAN/LIN bus logging).</source>
+        <translation>載入 ASAM MDF / MF4 測量檔案（汽車及 CAN/LIN 匯流排記錄檔）。</translation>
+    </message>
+    <message>
+        <source>NavMap Parser</source>
+        <translation>NavMap 解析器</translation>
+    </message>
+    <message>
+        <source>Shows EasyNavigation NavMap maps (navmap_ros_interfaces/msg/NavMap), the triangle-mesh navigation maps, in the 3D scene with their per-cell layers, and applies the NavMapLayer updates published beside them.</source>
+        <translation>在三維場景中顯示 EasyNavigation NavMap 三角網格導航地圖（navmap_ros_interfaces/msg/NavMap）及其各單元圖層，並套用隨附發布的 NavMapLayer 更新。</translation>
+    </message>
+    <message>
+        <source>Anomaly Detector</source>
+        <translation>異常偵測器</translation>
+    </message>
+    <message>
+        <source>Write Lua anomaly rules over time series and emit plot markers (regions / events) when a rule fires.</source>
+        <translation>為時間序列編寫 Lua 異常規則，規則觸發時產生繪圖標記（區域或事件）。</translation>
+    </message>
+    <message>
+        <source>CSV/Parquet Exporter</source>
+        <translation>CSV/Parquet 匯出器</translation>
+    </message>
+    <message>
+        <source>Export selected time series to CSV or Parquet files.</source>
+        <translation>將選取的時間序列匯出為 CSV 或 Parquet 檔案。</translation>
     </message>
 </context>
 <context>
@@ -3806,6 +3862,270 @@ Message: %3</source>
         <location line="+1"/>
         <source>Exported &apos;%1&apos; with frequency_hz and amplitude columns (%2 rows)</source>
         <translation>已匯出「%1」，包含 frequency_hz 和 amplitude 欄（%2 列）</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>來源</translation>
+    </message>
+    <message>
+        <source>Filter series...</source>
+        <translation>篩選序列…</translation>
+    </message>
+    <message>
+        <source>Lua rule</source>
+        <translation>Lua 規則</translation>
+    </message>
+    <message>
+        <source>Timeseries</source>
+        <translation>時間序列</translation>
+    </message>
+    <message>
+        <source>Markers only on the selected source series.</source>
+        <translation>僅在所選來源序列上顯示標記。</translation>
+    </message>
+    <message>
+        <source>Dataset</source>
+        <translation>資料集</translation>
+    </message>
+    <message>
+        <source>Markers on every plot of the active dataset, whatever series it shows.</source>
+        <translation>目前資料集中的每張圖都會顯示標記，不受圖中序列影響。</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <translation>全域</translation>
+    </message>
+    <message>
+        <source>Markers on every plot of every loaded dataset.</source>
+        <translation>所有已載入資料集中的每張圖都會顯示標記。</translation>
+    </message>
+    <message>
+        <source>Pick a source series and a function (or write your own), then Apply.</source>
+        <translation>選擇來源序列和函式，也可自行撰寫函式，再按「套用」。</translation>
+    </message>
+    <message>
+        <source>Save rule as...</source>
+        <translation>規則另存為…</translation>
+    </message>
+    <message>
+        <source>Save the current rule (script + source) as a portable JSON file</source>
+        <translation>將目前規則（指令碼及來源）另存成可移轉的 JSON 檔案</translation>
+    </message>
+    <message>
+        <source>Load rule...</source>
+        <translation>載入規則…</translation>
+    </message>
+    <message>
+        <source>Open a rule JSON file and load it into the editor</source>
+        <translation>開啟規則 JSON 檔案並載入編輯器</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>套用</translation>
+    </message>
+    <message>
+        <source>Run the Lua rule and apply the emitted markers to the plots. Requires a source series, unless the scope is Dataset or Global.</source>
+        <translation>執行 Lua 規則並將產生的標記加到圖上。資料集或全域範圍不必選來源序列，其餘情況必須選。</translation>
+    </message>
+    <message>
+        <source>Filter...</source>
+        <translation>篩選…</translation>
+    </message>
+    <message>
+        <source>Add all the timeseries stored in PlotJuggler</source>
+        <translation>加入 PlotJuggler 中的所有時間序列</translation>
+    </message>
+    <message>
+        <source>Add all</source>
+        <translation>全部加入</translation>
+    </message>
+    <message>
+        <source>Remove selected rows</source>
+        <translation>移除選取的列</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Remove all curves from the list</source>
+        <translation>移除清單中的所有曲線</translation>
+    </message>
+    <message>
+        <source>Pull new samples from streaming topics</source>
+        <translation>從串流主題取得新的取樣點</translation>
+    </message>
+    <message>
+        <source>If enabled, one file per group (i.e. "topic" or "channel") will be created in a user provided folder
+</source>
+        <translation>啟用後，每個群組（如主題或通道）會在指定資料夾中各產生一個檔案。
+</translation>
+    </message>
+    <message>
+        <source>One file per group</source>
+        <translation>每組一個檔案</translation>
+    </message>
+    <message>
+        <source>Prefix:</source>
+        <translation>前綴：</translation>
+    </message>
+    <message>
+        <source>The prefix that will be added to the files exported.
+Suffix will be the group name.</source>
+        <translation>加入匯出檔名的前綴。
+檔名後綴為群組名稱。</translation>
+    </message>
+    <message>
+        <source>Export to CSV file</source>
+        <translation>匯出至 CSV 檔案</translation>
+    </message>
+    <message>
+        <source>Export to Arrow Parquet file</source>
+        <translation>匯出至 Arrow Parquet 檔案</translation>
+    </message>
+    <message>
+        <source>Relative</source>
+        <translation>相對時間</translation>
+    </message>
+    <message>
+        <source>Absolute</source>
+        <translation>絕對時間</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>匯出</translation>
+    </message>
+    <message>
+        <source>Anomaly Detector</source>
+        <translation>異常偵測器</translation>
+    </message>
+    <message>
+        <source>Pick a source series (or drag &amp; drop one), pick a function, then Apply.</source>
+        <translation>選擇或拖入一條來源序列，再選擇函式，然後按「套用」。</translation>
+    </message>
+    <message>
+        <source>Error: unknown exception</source>
+        <translation>錯誤：未知例外</translation>
+    </message>
+    <message>
+        <source>Drag and Drop series from the left panel</source>
+        <translation>從左側面板拖入序列</translation>
+    </message>
+    <message>
+        <source>Select export directory</source>
+        <translation>選擇匯出目錄</translation>
+    </message>
+    <message>
+        <source>Export data</source>
+        <translation>匯出資料</translation>
+    </message>
+    <message>
+        <source>No series loaded</source>
+        <translation>尚未載入序列</translation>
+    </message>
+    <message>
+        <source>Drag &amp; drop a series here, or pick one from the list</source>
+        <translation>將序列拖曳至此，或從清單選取</translation>
+    </message>
+    <message>
+        <source>Pick a source series, or drag &amp; drop one from the Datasets tree</source>
+        <translation>請選取來源序列，或從資料集樹拖入</translation>
+    </message>
+    <message>
+        <source>Save detection rule</source>
+        <translation>儲存偵測規則</translation>
+    </message>
+    <message>
+        <source>Load detection rule</source>
+        <translation>載入偵測規則</translation>
+    </message>
+    <message>
+        <source>-- No function --</source>
+        <translation>-- 不選函式 --</translation>
+    </message>
+    <message>
+        <source>Showcase (all markers)</source>
+        <translation>範例（所有標記）</translation>
+    </message>
+    <message>
+        <source>Severity colors (lines)</source>
+        <translation>嚴重程度配色（線）</translation>
+    </message>
+    <message>
+        <source>Threshold (line)</source>
+        <translation>閾值（線）</translation>
+    </message>
+    <message>
+        <source>Out of range (region)</source>
+        <translation>超出範圍（區間）</translation>
+    </message>
+    <message>
+        <source>Spike (point)</source>
+        <translation>尖峰（點）</translation>
+    </message>
+    <message>
+        <source>Incoherent point</source>
+        <translation>不一致點</translation>
+    </message>
+    <message>
+        <source>Flatline (region)</source>
+        <translation>平直段（區間）</translation>
+    </message>
+    <message>
+        <source>Rate of change (line)</source>
+        <translation>變化率（線）</translation>
+    </message>
+    <message>
+        <source>Limit lines (horizontal)</source>
+        <translation>限值線（水平）</translation>
+    </message>
+    <message>
+        <source>Limit band</source>
+        <translation>限值帶</translation>
+    </message>
+    <message>
+        <source>Spectral band power (vibration)</source>
+        <translation>頻帶功率（振動）</translation>
+    </message>
+    <message>
+        <source>Boolean flag (edges)</source>
+        <translation>布林旗標（邊緣）</translation>
+    </message>
+    <message>
+        <source>No series match "%1"</source>
+        <translation>沒有序列符合「%1」</translation>
+    </message>
+    <message>
+        <source>Source '%1' is not available in the loaded datasets.</source>
+        <translation>已載入的資料集中找不到來源「%1」。</translation>
+    </message>
+    <message>
+        <source>Rule error: %1</source>
+        <translation>規則錯誤：%1</translation>
+    </message>
+    <message>
+        <source>Error: cannot read %1</source>
+        <translation>錯誤：無法讀取 %1</translation>
+    </message>
+    <message>
+        <source>Loaded rule from %1</source>
+        <translation>已從 %1 載入規則</translation>
+    </message>
+    <message>
+        <source>Saved rule to %1</source>
+        <translation>規則已儲存到 %1</translation>
+    </message>
+    <message>
+        <source>Error: cannot write %1</source>
+        <translation>錯誤：無法寫入 %1</translation>
+    </message>
+    <message>
+        <source>Error: no file selected</source>
+        <translation>錯誤：未選擇檔案</translation>
+    </message>
+    <message>
+        <source>Error: %1</source>
+        <translation>錯誤：%1</translation>
     </message>
 </context>
 <context>
@@ -7125,6 +7445,106 @@ for example when the stream is already rectified.</source>
         <source>Shows EasyNavigation NavMap maps (navmap_ros_interfaces/msg/NavMap), the triangle-mesh navigation maps, in the 3D scene with their per-cell layers, and applies the NavMapLayer updates published beside them.</source>
         <translation>在三維場景中顯示 EasyNavigation NavMap 三角網格導航地圖（navmap_ros_interfaces/msg/NavMap）及其各單元圖層，並套用隨附發布的 NavMapLayer 更新。</translation>
     </message>
+    <message>
+        <source>Ardupilot BIN Loader</source>
+        <translation>ArduPilot BIN 載入器</translation>
+    </message>
+    <message>
+        <source>Data loader for Ardupilot BIN files. Flight log format for Ardupilot.</source>
+        <translation>載入 ArduPilot 的 BIN 飛行記錄。</translation>
+    </message>
+    <message>
+        <source>ArduPilot BIN (Contributed)</source>
+        <translation>ArduPilot BIN（社群貢獻）</translation>
+    </message>
+    <message>
+        <source>ArduPilot DataFlash BIN logs: numeric fields, sensor instances, units, parameters and message timelines. Preview release for PlotJuggler 4 (SDK 0.34.1); Linux x86_64 requires Ubuntu 22.04 or newer.</source>
+        <translation>讀取 ArduPilot DataFlash BIN 記錄中的數值欄位、各感測器實例、單位、參數和訊息時間軸。這是 PlotJuggler 4 預覽版擴充功能（SDK 0.34.1）；Linux x86_64 需要 Ubuntu 22.04 或更新版本。</translation>
+    </message>
+    <message>
+        <source>Decodes Apache Arrow IPC data, which carries its own schema, into plottable series. Needed by sources that deliver Arrow data, such as the Mosaico Cloud Server.</source>
+        <translation>將自帶結構描述的 Apache Arrow IPC 資料解碼為可繪圖的序列。Mosaico 雲端伺服器等提供 Arrow 資料的來源需要此剖析器。</translation>
+    </message>
+    <message>
+        <source>Basic Widgets</source>
+        <translation>基本元件</translation>
+    </message>
+    <message>
+        <source>Gauge, numeric indicator, traffic light and value table dock widgets for live values.</source>
+        <translation>用於顯示即時數值的可停駐元件，包括儀表、數值指示器、號誌燈和數值表。</translation>
+    </message>
+    <message>
+        <source>Decodes data recorded or streamed with the DataTamer logging library into plottable series.</source>
+        <translation>將 DataTamer 記錄函式庫記錄或串流的資料解碼為可繪圖的序列。</translation>
+    </message>
+    <message>
+        <source>Stream live ROS data from a Foxglove WebSocket server, such as foxglove_bridge running on your robot (the same server Foxglove Studio connects to).</source>
+        <translation>透過 Foxglove WebSocket 伺服器接收即時 ROS 資料。例如，連線至機器人上的 foxglove_bridge，使用與 Foxglove Studio 相同的伺服器。</translation>
+    </message>
+    <message>
+        <source>Open LeRobot datasets (v2.x and v3.0) by choosing the dataset's meta/info.json, then pick which episodes to load. The numeric series (state, action, ...) are plotted and each camera's video plays on the same timeline.</source>
+        <translation>選取資料集的 meta/info.json 開啟 LeRobot 資料集（v2.x 和 v3.0），再選取要載入的回合。狀態、動作等數值序列與各相機影片在同一時間軸上顯示。</translation>
+    </message>
+    <message>
+        <source>Open .mp4 video files and play them in sync with your plots. When a file records its creation time, the video is placed at that wall-clock time; several files can be opened at once.</source>
+        <translation>開啟 .mp4 影片並與圖表同步播放。若檔案記錄了建立時間，影片會對齊至對應的實際時間。可同時開啟多個檔案。</translation>
+    </message>
+    <message>
+        <source>3D Loader (PLY/PCD/LAS)</source>
+        <translation>3D 載入器（PLY/PCD/LAS）</translation>
+    </message>
+    <message>
+        <source>Open static 3D files: .pcd files, LiDAR .las files and vertex-only .ply files load as point clouds, .ply files with faces load as meshes. Each file is a single snapshot, not a time series.</source>
+        <translation>開啟靜態 3D 檔案：.pcd、LiDAR .las 和僅含頂點的 .ply 載入為點雲，含面的 .ply 載入為網格。每個檔案都是一個快照，不是時間序列。</translation>
+    </message>
+    <message>
+        <source>Decodes Protocol Buffers messages into plottable fields. Standard Foxglove message types (point clouds, images and compressed video, image annotations, scene entities, transforms, poses, camera calibration, voxel grids and grids) are shown in the 2D image and 3D scene views.</source>
+        <translation>將 Protocol Buffers 訊息解碼為可繪圖的欄位。標準 Foxglove 訊息，包括點雲、影像和壓縮影片、影像標註、場景實體、座標變換、姿態與位置、相機校正、體素網格和格網，可在 2D 影像和 3D 場景中檢視。</translation>
+    </message>
+    <message>
+        <source>Decodes ROS 1 and ROS 2 messages, with definitions in .msg or IDL form, into plottable fields. Common sensor and visualization messages (images, point clouds, occupancy grids, grid maps, TF, markers, and yolo_msgs detections as image annotations) are shown in the 2D image and 3D scene views.</source>
+        <translation>依 .msg 或 IDL 定義將 ROS 1 和 ROS 2 訊息解碼為可繪圖的欄位。常見的感測器和視覺化訊息（影像、點雲、佔用格網、格網地圖、TF、標記及作為影像標註的 yolo_msgs 偵測結果）可在 2D 影像和 3D 場景中檢視。</translation>
+    </message>
+    <message>
+        <source>SEGGER RTT (Contributed)</source>
+        <translation>SEGGER RTT（社群貢獻）</translation>
+    </message>
+    <message>
+        <source>Live binary telemetry from a microcontroller over SEGGER RTT (J-Link), decoded with a JSON data map.</source>
+        <translation>透過 SEGGER RTT（J-Link）從微控制器接收即時二進位遙測資料，並使用 JSON 資料對應表解碼。</translation>
+    </message>
+    <message>
+        <source>Marker Editor</source>
+        <translation>標記編輯器</translation>
+    </message>
+    <message>
+        <source>Write Lua rules that draw markers on your plots: shade regions (for example, color the background by a series' value), flag moments, draw value bands.</source>
+        <translation>撰寫 Lua 規則以在圖表上繪製標記：為區間上色（例如依序列數值改變背景色）、標示時刻或繪製數值帶。</translation>
+    </message>
+    <message>
+        <source>We suggest using PlotJuggler's MCP server from Claude Code or Codex instead (github.com/PlotJuggler/plotjuggler-agent). A chat assistant inside PlotJuggler: ask about your topics, signals and objects (point clouds, images, scene entities), get their statistics, ask how to do something in PlotJuggler, and have it create its own derived series and objects, markers, plot tabs and 2D/3D scene views. It uses the Claude Code or Codex command-line tool already installed and signed in on your machine; the plugin stores no API keys. Linux, macOS and Windows.</source>
+        <translation>建議改用 Claude Code 或 Codex 連線至 PlotJuggler 的 MCP 伺服器（github.com/PlotJuggler/plotjuggler-agent）。此外掛在 PlotJuggler 內提供聊天助理：可查詢資料主題、訊號與物件（點雲、影像、場景實體）及其統計資訊、詢問操作方法，或請助理建立衍生序列和物件、標記、圖表分頁及 2D/3D 場景。外掛使用本機已安裝且已登入的 Claude Code 或 Codex 命令列工具，不儲存 API 金鑰。支援 Linux、macOS 和 Windows。</translation>
+    </message>
+    <message>
+        <source>Plot the frequency spectrum (FFT amplitude) of numeric time series.</source>
+        <translation>繪製數值時間序列的頻譜（FFT 振幅）。</translation>
+    </message>
+    <message>
+        <source>Browse Mosaico cloud servers and import their data: filter by metadata with Lua expressions, choose a time range, and stream several topics at once. Install the Arrow IPC Parser alongside it to decode scalar topics.</source>
+        <translation>瀏覽 Mosaico 雲端伺服器並匯入資料：以 Lua 運算式依中繼資料篩選、選取時間範圍，再同時串流多個主題。搭配 Arrow IPC 剖析器可解碼純量主題。</translation>
+    </message>
+    <message>
+        <source>Create derived time series and 2D/3D objects from series and object topics with Luau or Python functions: drop the inputs, write the function, preview the result and create it. The successor of the Custom Series editor of PJ3.</source>
+        <translation>使用 Luau 或 Python 函式，從序列和物件主題建立衍生時間序列與 2D/3D 物件。拖入輸入項目、撰寫函式，預覽結果後即可建立。它接替了 PJ3 的自訂序列編輯器。</translation>
+    </message>
+    <message>
+        <source>Watch live H.264 camera video from a WebRTC (WHEP) server such as mediamtx, go2rtc, LiveKit or Cloudflare Stream, next to your plots. Each camera reconnects on its own, and the cameras on a mediamtx server can be discovered automatically.</source>
+        <translation>在圖表旁觀看來自 WebRTC（WHEP）伺服器的即時 H.264 相機影片，支援 mediamtx、go2rtc、LiveKit 或 Cloudflare Stream 等伺服器。各相機可獨立重新連線，並可自動探索 mediamtx 上的相機。</translation>
+    </message>
+    <message>
+        <source>Subscribe to a ZeroMQ publisher and plot the incoming data live.</source>
+        <translation>訂閱 ZeroMQ 發布端並即時繪製收到的資料。</translation>
+    </message>
 </context>
 <context>
     <name>PJ::MarketplaceDiagnostics</name>
@@ -7188,7 +7608,7 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+134"/>
         <source>Malformed checksum in registry (&quot;%1&quot; has no digest)</source>
-        <translation>註冊表中的檢查碼格式無效（「%1」沒有摘要）</translation>
+        <translation>擴充功能清單中的檢查碼格式無效（「%1」沒有摘要）</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -7316,12 +7736,12 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+6"/>
         <source>Embedded plugin id &quot;%1&quot; does not match registry id &quot;%2&quot;</source>
-        <translation>內嵌外掛程式 ID「%1」與註冊表 ID「%2」不一致</translation>
+        <translation>內嵌外掛程式 ID「%1」與擴充功能清單中的 ID「%2」不一致</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Embedded plugin version &quot;%1&quot; does not match registry version &quot;%2&quot;</source>
-        <translation>內嵌外掛程式版本「%1」與註冊表版本「%2」不一致</translation>
+        <translation>內嵌外掛程式版本「%1」與擴充功能清單中的版本「%2」不一致</translation>
     </message>
     <message>
         <location line="+14"/>
@@ -7332,7 +7752,7 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+13"/>
         <source>Staged install is missing registry intent</source>
-        <translation>暫存安裝缺少註冊表意圖記錄</translation>
+        <translation>暫存安裝缺少擴充功能清單安裝記錄</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -7342,17 +7762,17 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+8"/>
         <source>Staged install registry intent is invalid</source>
-        <translation>暫存安裝的註冊表意圖記錄無效</translation>
+        <translation>暫存安裝的擴充功能清單安裝記錄無效</translation>
     </message>
     <message>
         <location line="+11"/>
         <source>Staged install registry intent has unsafe id: %1</source>
-        <translation>暫存安裝的註冊表意圖記錄包含不安全的 ID：%1</translation>
+        <translation>暫存安裝的擴充功能清單安裝記錄包含不安全的 ID：%1</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Staged install registry intent has unsafe version &quot;%1&quot;</source>
-        <translation>暫存安裝的註冊表意圖記錄包含不安全的版本「%1」</translation>
+        <translation>暫存安裝的擴充功能清單安裝記錄包含不安全的版本「%1」</translation>
     </message>
     <message>
         <location line="+76"/>
@@ -7523,7 +7943,7 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+25"/>
         <source>Installed version &quot;%1&quot; is newer than registry version &quot;%2&quot;; downgrade is not allowed</source>
-        <translation>已安裝版本「%1」比註冊表版本「%2」更新；不允許降級</translation>
+        <translation>已安裝版本「%1」比擴充功能清單中的版本「%2」更新；不允許降級</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -7548,7 +7968,7 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+13"/>
         <source>Staged install directory &quot;%1&quot; does not match registry id &quot;%2&quot;</source>
-        <translation>暫存安裝目錄「%1」與註冊表 ID「%2」不一致</translation>
+        <translation>暫存安裝目錄「%1」與擴充功能清單中的 ID「%2」不一致</translation>
     </message>
     <message>
         <location line="+22"/>
@@ -7623,12 +8043,12 @@ for example when the stream is already rectified.</source>
     <message>
         <location filename="../../pj_marketplace/src/core/RegistryManager.cpp" line="+99"/>
         <source>Registry parse error: missing or empty required string field &quot;%1&quot;</source>
-        <translation>註冊表解析錯誤：缺少必需的字串欄位「%1」，或該欄位為空</translation>
+        <translation>擴充功能清單解析錯誤：缺少必需的字串欄位「%1」，或該欄位為空</translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Registry parse error: field &quot;%1&quot; must be a string</source>
-        <translation>註冊表解析錯誤：欄位「%1」必須是字串</translation>
+        <translation>擴充功能清單解析錯誤：欄位「%1」必須是字串</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -7638,12 +8058,12 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+6"/>
         <source>Registry JSON root must be an object</source>
-        <translation>註冊表 JSON 根節點必須是物件</translation>
+        <translation>擴充功能清單 JSON 根節點必須是物件</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Registry JSON missing &quot;extensions&quot; array</source>
-        <translation>註冊表 JSON 缺少「extensions」陣列</translation>
+        <translation>擴充功能清單 JSON 缺少「extensions」陣列</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -7653,7 +8073,7 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+69"/>
         <source>Registry resolution error: %1</source>
-        <translation>註冊表解析錯誤：%1</translation>
+        <translation>擴充功能清單解析錯誤：%1</translation>
     </message>
 </context>
 <context>
@@ -7735,12 +8155,12 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
     <message>
         <location line="+5"/>
         <source>Loading registry...</source>
-        <translation>正在載入註冊表…</translation>
+        <translation>正在載入擴充功能清單…</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Failed to load registry</source>
-        <translation>載入註冊表失敗</translation>
+        <translation>載入擴充功能清單失敗</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -7775,7 +8195,7 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
     <message>
         <location line="+7"/>
         <source>Registry error: %1</source>
-        <translation>註冊表錯誤：%1</translation>
+        <translation>擴充功能清單錯誤：%1</translation>
     </message>
     <message>
         <location line="+27"/>
@@ -7968,7 +8388,7 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
     <message>
         <location line="+74"/>
         <source>Installed version is newer than registry version</source>
-        <translation>已安裝的版本高於註冊表中的版本</translation>
+        <translation>已安裝的版本高於擴充功能清單中的版本</translation>
     </message>
     <message>
         <location line="+34"/>
@@ -8027,12 +8447,12 @@ Details: %1</source>
     <message>
         <location line="+4"/>
         <source>Could not load marketplace registry</source>
-        <translation>無法載入擴充功能市場註冊表</translation>
+        <translation>無法載入擴充功能清單</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>The marketplace registry could not be loaded. Only the extensions already installed on this machine are shown; new extensions and updates are unavailable until it loads correctly.</source>
-        <translation>無法載入擴充功能市場註冊表。目前僅顯示本機已安裝的擴充功能；註冊表成功載入之前，無法取得新擴充功能或更新。</translation>
+        <translation>無法載入擴充功能清單。目前僅顯示本機已安裝的擴充功能；擴充功能清單成功載入之前，無法取得新擴充功能或更新。</translation>
     </message>
     <message>
         <location line="+14"/>
@@ -8247,12 +8667,12 @@ Details: %1</source>
     <message>
         <location line="+13"/>
         <source>Zoom Out Horizontally</source>
-        <translation>水平縮小</translation>
+        <translation>水平縮放至完整範圍</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Zoom Out Vertically</source>
-        <translation>垂直縮小</translation>
+        <translation>垂直縮放至可見資料範圍</translation>
     </message>
     <message>
         <location filename="../tests/wasm_acceptance_probes.inc" line="-10"/>
@@ -9672,7 +10092,7 @@ Details: %1</source>
     <message>
         <location line="+12"/>
         <source>Marketplace registry URL:</source>
-        <translation>擴充功能市場註冊表 URL：</translation>
+        <translation>擴充功能清單 URL：</translation>
     </message>
     <message>
         <location line="+74"/>
