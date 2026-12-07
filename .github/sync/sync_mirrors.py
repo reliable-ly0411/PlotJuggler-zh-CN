@@ -107,6 +107,53 @@ def branch_sha(api, repository, branch):
     return sha
 
 
+
+def workflow_paths(files, limit):
+    # The response's file list can be capped. Missing evidence is never proof
+    # that no workflow changed. Include both sides of renames.
+    if not isinstance(files, list) or len(files) >= limit:
+        raise SyncError("Incomplete changed-file listing; require manual review")
+    paths = set()
+    for entry in files:
+        if not isinstance(entry, dict) or not isinstance(entry.get("filename"), str):
+            raise SyncError("Invalid changed-file listing")
+        for key in ("filename", "previous_filename"):
+            if key == "filename" or key in entry:
+                name = entry.get(key)
+                if not isinstance(name, str) or not name:
+                    raise SyncError("Invalid changed-file path")
+                if name.startswith(".github/workflows/"):
+                    paths.add(name)
+    return paths
+
+
+def workflow_updates(api, comparison, upstream):
+    matches = workflow_paths(comparison.get("files"), 300)
+    if matches:
+        return matches
+    # Net diff can hide a change reverted midway through the range.
+    commits = comparison.get("commits")
+    count = comparison.get("ahead_by")
+    if (
+        not isinstance(commits, list) or not isinstance(count, int)
+        or len(commits) != count or not 0 < count <= 64
+    ):
+        raise SyncError("Cannot audit every new commit within the bounded comparison; require manual review")
+    shas = [item.get("sha", "") if isinstance(item, dict) else "" for item in commits]
+    if not all(isinstance(sha, str) and SHA.fullmatch(sha) for sha in shas) or (
+        len(set(shas)) != count or shas[-1] != upstream
+    ):
+        raise SyncError("Invalid commit listing for mirror workflow check")
+    for sha in shas:
+        detail = api.request("GET", f"/repos/{UPSTREAM}/commits/{sha}?per_page=100")
+        if not isinstance(detail, dict) or detail.get("sha") != sha:
+            raise SyncError("Invalid commit details for mirror workflow check")
+        matches.update(workflow_paths(detail.get("files"), 100))
+        if matches:
+            return matches
+    return matches
+
+
 def sync_branch(api, branch, push):
     if branch not in BRANCHES:
         raise SyncError("Only main-3.x and main are upstream mirrors")
@@ -130,6 +177,11 @@ def sync_branch(api, branch, push):
         ):
             raise SyncError("Not a fast-forward: preserve local history and require review")
         result["upstream_commits"] = comparison["ahead_by"]
+        workflows = workflow_updates(api, comparison, upstream)
+        if workflows:
+            result.update(status="manual_workflow_update_required",
+                          workflow_changes=sorted(workflows), write_attempted=False)
+            return result
         if not push:
             result["status"] = "would_fast_forward"
             return result
@@ -169,6 +221,11 @@ def main():
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
+    for entry in report["branches"]:
+        if entry["status"] == "manual_workflow_update_required":
+            annotation = "::warning::" if os.environ.get("GITHUB_ACTIONS") == "true" else "Warning: "
+            print(f"{annotation}{entry['branch']} was not changed: upstream workflow files require a manual fast-forward.",
+                  file=sys.stderr)
     return int(any(item["status"] == "blocked" for item in report["branches"]))
 
 
