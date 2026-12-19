@@ -5949,13 +5949,13 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+7184"/>
+        <location line="+7187"/>
         <location line="+230"/>
         <source>Details are in the notifications.</source>
         <translation>詳細資料請查看通知。</translation>
     </message>
     <message>
-        <location line="-7380"/>
+        <location line="-7383"/>
         <location line="+38"/>
         <source>This object topic cannot be displayed (type %1).</source>
         <translation>無法顯示此物件主題（型別為 %1）。</translation>
@@ -6044,7 +6044,7 @@ for example when the stream is already rectified.</source>
         <location line="+1502"/>
         <location line="+117"/>
         <location line="+21"/>
-        <location line="+2202"/>
+        <location line="+2205"/>
         <location line="+490"/>
         <location line="+2511"/>
         <location line="+1231"/>
@@ -6052,7 +6052,7 @@ for example when the stream is already rectified.</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location line="-7998"/>
+        <location line="-8001"/>
         <source>Undo</source>
         <translation>復原</translation>
     </message>
@@ -6108,12 +6108,12 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+105"/>
-        <location line="+5603"/>
+        <location line="+5606"/>
         <source>The layout still contains an ephemeral browser path and was not downloaded.</source>
         <translation>版面配置仍包含暫時瀏覽器路徑，因此未下載。</translation>
     </message>
     <message>
-        <location line="-5467"/>
+        <location line="-5470"/>
         <source>Remove all Datasets</source>
         <translation>移除全部資料集</translation>
     </message>
@@ -6151,12 +6151,12 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+5341"/>
+        <location line="+5344"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location line="-5230"/>
+        <location line="-5233"/>
         <source>Are you sure you want to remove &apos;%1&apos; and its data?</source>
         <translation>確定要移除「%1」及其資料嗎？</translation>
     </message>
@@ -6201,7 +6201,7 @@ for example when the stream is already rectified.</source>
         <translation>所有資料集均已移除，仍在等候資料的版面配置未能載入。</translation>
     </message>
     <message>
-        <location line="+289"/>
+        <location line="+292"/>
         <source>Update with &lt;code&gt;sudo apt update &amp;amp;&amp;amp; sudo apt upgrade&lt;/code&gt;</source>
         <translation>使用以下指令更新：&lt;code&gt;sudo apt update &amp;amp;&amp;amp; sudo apt upgrade&lt;/code&gt;</translation>
     </message>
@@ -8664,7 +8664,7 @@ Details: %1</source>
         <translation>AI 代理程式要求選擇：</translation>
     </message>
     <message>
-        <location line="+1219"/>
+        <location line="+1221"/>
         <source>Load Layout</source>
         <translation>載入版面配置</translation>
     </message>
@@ -9033,7 +9033,7 @@ Details: %1</source>
 <context>
     <name>PJ::PreferencesDialog</name>
     <message>
-        <location filename="../src/PreferencesDialog.cpp" line="+108"/>
+        <location filename="../src/PreferencesDialog.cpp" line="+109"/>
         <source>Preferences</source>
         <translation>偏好設定</translation>
     </message>
@@ -9108,7 +9108,7 @@ Details: %1</source>
         <translation>UTC</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+31"/>
         <source>Choose funny images or the serious banner. Both modes support the selected language.</source>
         <translation>選擇趣圖或簡潔橫幅，兩種模式均支援所選介面語言。</translation>
     </message>
@@ -9882,12 +9882,12 @@ Details: %1</source>
 <context>
     <name>PJ::StreamingSourceManager</name>
     <message>
-        <location filename="../src/StreamingSourceManager.cpp" line="+311"/>
+        <location filename="../src/StreamingSourceManager.cpp" line="+309"/>
         <source>No stream source selected.</source>
         <translation>未選擇串流資料來源。</translation>
     </message>
     <message>
-        <location line="+190"/>
+        <location line="+191"/>
         <source>Stream plugin &apos;%1&apos; not found.</source>
         <translation>未找到串流資料外掛程式「%1」。</translation>
     </message>
@@ -9945,7 +9945,7 @@ Details: %1</source>
 <context>
     <name>PJ::TabbedPlotWidget</name>
     <message>
-        <location filename="../../pj_plotting/widget/src/TabbedPlotWidget.cpp" line="+312"/>
+        <location filename="../../pj_plotting/widget/src/TabbedPlotWidget.cpp" line="+315"/>
         <source>Toggle left panel</source>
         <translation>顯示或隱藏左側面板</translation>
     </message>
@@ -10395,7 +10395,18 @@ Details: %1</source>
         <translation>允許 AI 代理程式控制 PlotJuggler（MCP 伺服器）：</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+23"/>
+        <location line="+16"/>
+        <source>Memory that the images, point clouds and other objects of all live streams may use together. Past it, the oldest are dropped first, even inside the streaming buffer length. While streaming is paused, the data that keeps arriving may use as much again. Applies at once to running streams.</source>
+        <translation>所有即時串流的影像、點雲等物件共用此記憶體上限。超出上限時，即使仍在緩衝時間內，也會先捨棄最早的物件。暫停串流時，持續傳入的資料最多可額外占用同樣大小的記憶體。變更立即套用至執行中的串流。</translation>
+    </message>
+    <message>
+        <location line="-13"/>
+        <source>Streaming memory for images and clouds (MiB):</source>
+        <translation>影像與點雲的串流記憶體上限（MiB）：</translation>
+    </message>
+    <message>
+        <location line="+55"/>
         <source>Rescale a plot&apos;s vertical axis to fit its curves whenever a curve is added or removed (the shared time axis is left unchanged).</source>
         <translation>新增或移除曲線時，自動調整圖表縱軸以適合曲線範圍（共用時間軸保持不變）。</translation>
     </message>
@@ -10693,7 +10704,7 @@ Details: %1</source>
         <location filename="../src/FileLoader.cpp" line="-1335"/>
         <location line="+87"/>
         <location line="+7"/>
-        <location filename="../src/MainWindow.cpp" line="-7121"/>
+        <location filename="../src/MainWindow.cpp" line="-7124"/>
         <source>OK</source>
         <translation>確定</translation>
     </message>
@@ -10836,7 +10847,7 @@ Details: %1</source>
         <translation>持續時間</translation>
     </message>
     <message>
-        <location filename="../src/BrowserPersistence.cpp" line="+736"/>
+        <location filename="../src/BrowserPersistence.cpp" line="+738"/>
         <source>The layout is not a bounded, source-free browser recipe.</source>
         <translation>此版面配置不符合瀏覽器版面配置設定的要求：大小受限且不包含資料來源。</translation>
     </message>

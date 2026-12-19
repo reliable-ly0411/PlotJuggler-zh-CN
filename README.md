@@ -9,7 +9,7 @@
 | [4.2.1-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1-zh.1.rc.2) | 预发布，修复 Windows 中文路径下的 ULog 导入 | [README](README-4.2.1-zh.1.rc.2.md) · [安装](docs/localization/INSTALL-4.2.1-zh.1.rc.2.md) · [发布说明](docs/localization/RELEASE-4.2.1-zh.1.rc.2.md) |
 | [3.18.1-rc.17](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) | 独立的 Qt 5 / 3.x 中文预发布 | [3.x 维护分支](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN) |
 
-[`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 是开发线，基于[上游 4.2.2](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2)（[`96b58eb16173`](https://github.com/PlotJuggler/PlotJuggler/commit/96b58eb16173d92b4a959553870b2a9cfc40b506)）。默认分支 [`zh-CN-4.x`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x) 维护稳定版，[`main`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/main) 镜像上游源码。下载包对应各自的发布标签。
+[`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 当前为 `4.2.2-zh.2.dev.1`，已同步至[上游 `main` 的 `023325d8ded6`](https://github.com/PlotJuggler/PlotJuggler/commit/023325d8ded68731916dec9e0e25bc0080b4b5ba)。这是[上游 4.2.2](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) 之后的开发快照，尚未发布。默认分支 [`zh-CN-4.x`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x) 维护稳定版，[`main`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/main) 镜像上游源码。下载包对应各自的发布标签。
 
 ## 下载与安装中文版
 
