@@ -6,8 +6,8 @@
 
 ## 已发布版本与开发源码
 
-当前候选为 `4.2.1-zh.1.rc.1`，对应上游 [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) 和汉化标签 `v4.2.1-zh.1.rc.1`。
-[安装与使用](INSTALL.zh-CN.md) · [发布说明](RELEASE-4.2.1-zh.1.rc.1.md) · [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
+当前候选为 `4.2.1-zh.1.rc.2`，对应上游 [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) 和汉化标签 `v4.2.1-zh.1.rc.2`。
+[安装与使用](INSTALL.zh-CN.md) · [发布说明](RELEASE-4.2.1-zh.1.rc.2.md) · [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
 
 本版使用 Qt `6.12.0` 和宿主 SDK `1.2.0`。打包清单列出 Ubuntu 版的 29 个插件和 Windows 版的 27 个插件，包括 BIN `1.3.0-pj4.rc.1`、CSV `1.0.7` 和 ULog `1.1.2`。
 
@@ -54,7 +54,7 @@
 市场当前固定目录共 34 项（Windows 平台显示 33 项），未安装项目的名称、描述和分类也翻译；
 保留英文搜索和 canonical ID，未知或改变的原文保守回退。
 固定随包官方插件的面板使用精确 UI 字节哈希和控件属性匹配，菜单另按固定版本匹配；Windows CRLF 仅在身份哈希前规范化为 LF。
-5 个插件采用固定源提交的显示层补丁重建，覆盖内部文案与用户数据混排、固定导入错误等场景；Windows 使用其中 4 个，Assistant 仅随 Linux 提供。原始协议和数据保持不变。
+两端各重建 6 个锁定源码的插件。Protobuf、转换编辑器、WebRTC、MCAP 和 CSV 为两端共有。Ubuntu 另含助手插件，Windows 另含 ULog 中文路径修复。保留原有协议、数据格式和插件标识。
 Mosaico 1.3.0 保留官方原包与混合正文剩余英文，不重建其独立 SDK；例外及原因见 [#20](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues/20)。
 后装官方 FFT 1.0.1 新增精确 UI 显示映射，支持菜单、动态状态、报错及导出文案；
 已安装插件的作者、许可证、网站和仓库地址从嵌入清单传递，未收录时也可显示详情。
@@ -70,6 +70,11 @@ Windows GUI 子系统、嵌入图标和重定向 CLI 的新检查针对实际 PE
 同一系统用户下验证新原生候选包时，可显式使用
 [`--profile-dir` 独立测试目录](ISOLATED_PROFILE.zh-CN.md)，隔离应用设置、市场仓库及核心缓存。
 该选项不是插件沙箱，也不约束 IFW 安装器。
+
+## Windows ULog 中文路径修复
+
+Windows 在 ULog Loader 1.1.2 的预览和实际导入中使用原生文件路径，数据源仍传递 UTF-8。只有匹配锁定版本和官方 DLL 哈希的旧插件才符合首次自动迁移条件。自行修改或更新后的文件受保护，若要单独验证随包版本，可用 `--profile-dir` 指定全新的配置目录。
+源码、SDK 和依赖的固定版本见[插件补丁说明](../../packaging/localization/plugin-patches/README.md)。两种 Windows 包和两种 Ubuntu 包均用英文与中文路径回归验证。
 
 ## CSV 中文路径修复
 

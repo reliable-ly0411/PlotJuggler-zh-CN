@@ -171,13 +171,13 @@
   "upstream_tag": "4.2.1",
   "upstream_tag_object": "4db96ffd40ef42ea4362ae3faa2a7ab6bd65946c",
   "localization_candidate": {
-    "version": "4.2.1-zh.1.rc.1",
-    "tag": "v4.2.1-zh.1.rc.1",
+    "version": "4.2.1-zh.1.rc.2",
+    "tag": "v4.2.1-zh.1.rc.2",
     "development_base": "4c42836eb1b7c7c4ee789084947a6c8ca4bb8b59",
     "previous_upstream_tag": "4.2.0",
     "previous_upstream_commit": "bca28a7aadca75beed138bb3c2cc27184a65fea4",
     "previous_localized_release": "v4.2.0-zh.1.rc.2",
-    "deb": "4.2.1~zh.1~rc.1-1",
-    "ifw": "4.2.1.1.0.1"
+    "deb": "4.2.1~zh.1~rc.2-1",
+    "ifw": "4.2.1.1.0.2"
   }
 }

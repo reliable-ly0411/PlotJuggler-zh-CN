@@ -1,18 +1,19 @@
-# PlotJuggler 4.2.1-zh.1.rc.1 · 中文版
+# PlotJuggler 4.2.1-zh.1.rc.2 · 中文版
 
 用 PlotJuggler 分析时序数据和飞控日志。这个非官方版本提供简体中文、繁體中文（台灣）和 English，附带独立的 ArduPilot DataFlash BIN 插件。
 
-[安装与使用](docs/localization/INSTALL.zh-CN.md) · [发布说明](docs/localization/RELEASE-4.2.1-zh.1.rc.1.md) · [汉化与插件](docs/localization/README.zh-CN.md) · [3.x 中文版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) · [全部版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
+[安装与使用](docs/localization/INSTALL.zh-CN.md) · [发布说明](docs/localization/RELEASE-4.2.1-zh.1.rc.2.md) · [汉化与插件](docs/localization/README.zh-CN.md) · [3.x 中文版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) · [全部版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
 
 ## 版本与来源
 
-上游标签 [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) 对应提交 [`a6889a2ff5c0`](https://github.com/PlotJuggler/PlotJuggler/commit/a6889a2ff5c0c56b3cccb286cb1218a66829496d)。汉化候选标签 `v4.2.1-zh.1.rc.1`，应用版本 `4.2.1-zh.1.rc.1`。这是非官方中文预发布候选，保留 [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) 的 Latest 状态。
+上游标签 [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) 对应提交 [`a6889a2ff5c0`](https://github.com/PlotJuggler/PlotJuggler/commit/a6889a2ff5c0c56b3cccb286cb1218a66829496d)。汉化候选标签 `v4.2.1-zh.1.rc.2`，应用版本 `4.2.1-zh.1.rc.2`。这是非官方中文预发布候选，保留 [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) 的 Latest 状态。
 
 ## 本版改动
 
 - 上游改进了大日志的载入和索引，修复了日志面板合并、重载、回退定位以及同名话题显示问题。
 - 曲线列表可显示插件提供的字段说明与单位。同时指定数据文件与布局时，应用会复用布局中的加载器配置。
 - 简体和繁体中文统一了日志面板中“播放位置之后的记录”的提示。保留 CSV 中文路径修复与独立 BIN 加载器。
+- Windows 的 ULog Loader 1.1.2 现在能预览和导入中文目录、中文文件名下的日志。修复沿用原始数据格式和插件标识。Ubuntu 继续使用上游 ULog 插件。
 
 本版使用 Qt `6.12.0` 和宿主 SDK `1.2.0`。打包清单列出 Ubuntu 版的 29 个插件和 Windows 版的 27 个插件，包括 BIN `1.3.0-pj4.rc.1`、CSV `1.0.7` 和 ULog `1.1.2`。
 
@@ -22,10 +23,10 @@
 
 | 平台 | 格式 | 文件名 |
 | --- | --- | --- |
-| Ubuntu 24.04 x86_64 | AppImage | `PlotJuggler-4.2.1-zh.1.rc.1-x86_64-zh-CN.AppImage` |
-| Ubuntu 24.04 amd64 | DEB | `plotjuggler4_4.2.1.zh.1.rc.1-1_amd64-zh-CN.deb` |
-| Windows x64 | 便携 ZIP | `PlotJuggler-4.2.1-zh.1.rc.1-Windows-x64-portable-zh-CN.zip` |
-| Windows x64 | 离线安装器 | `PlotJuggler-4.2.1-zh.1.rc.1-Windows-x64-zh-CN.exe` |
+| Ubuntu 24.04 x86_64 | AppImage | `PlotJuggler-4.2.1-zh.1.rc.2-x86_64-zh-CN.AppImage` |
+| Ubuntu 24.04 amd64 | DEB | `plotjuggler4_4.2.1.zh.1.rc.2-1_amd64-zh-CN.deb` |
+| Windows x64 | 便携 ZIP | `PlotJuggler-4.2.1-zh.1.rc.2-Windows-x64-portable-zh-CN.zip` |
+| Windows x64 | 离线安装器 | `PlotJuggler-4.2.1-zh.1.rc.2-Windows-x64-zh-CN.exe` |
 
 下载后将文件的 SHA-256 与同一发布页的 `SHA256SUMS.txt` 逐项核对。GitHub 自动生成的源码压缩包不含子模块。
 
@@ -35,7 +36,7 @@
 
 先备份布局和配置。首次启动默认使用简体中文，可在首选项中切换至繁體中文（台灣）或 English，重启后生效。
 
-- **Ubuntu** 任选一种格式。给 AppImage 添加执行权限后直接打开，或在下载目录执行 `sudo apt install ./plotjuggler4_4.2.1.zh.1.rc.1-1_amd64-zh-CN.deb`，安装后运行 `plotjuggler4`。
+- **Ubuntu** 任选一种格式。给 AppImage 添加执行权限后直接打开，或在下载目录执行 `sudo apt install ./plotjuggler4_4.2.1.zh.1.rc.2-1_amd64-zh-CN.deb`，安装后运行 `plotjuggler4`。
 - **Windows** 将便携 ZIP 完整解压后运行 `bin\PlotJuggler4.exe`，或用未签名的离线安装器安装到独立空目录。卸载会删除整个安装目录。
 - **导入日志** 打开 CSV、ArduPilot DataFlash（`.BIN`）或 PX4 ULog（`.ulg`）文件，在左侧展开数据集，拖动数值字段到图表中。
 
@@ -47,7 +48,7 @@ Ubuntu 24.04 和 Windows 10 x64 的启动、日志导入及各格式验收结果
 
 ## 已知问题与备注
 
-- 曲线列表中的说明与单位取决于插件提供的元数据。旧插件可能不显示这些字段。
+- 曲线列表中的说明与单位取决于插件提供的元数据。旧插件可能不显示这些字段。 早期候选 `4.2.1-zh.1.rc.1` 在 Windows 打不开中文路径的 ULog，未打标签或发布。
 - Ubuntu 本地构建仅面向 24.04。ROS 2 订阅插件需要另行安装并配置 ROS 2。Windows 安装器未签名。
 - 3.x 的 Qt 5 插件不能直接加载。扩展市场更新可能替换随包插件，第三方插件的部分界面可能保留英文。
 - 本版不提供 macOS、ARM 或 WebAssembly 中文包。
