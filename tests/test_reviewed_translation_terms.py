@@ -47,6 +47,20 @@ class ReviewedTranslationTermsTest(unittest.TestCase):
                     self.assertIn(word, message.findtext('translation'))
                     self.assertNotRegex(message.findtext('translation'), '注册表|註冊表')
 
+    def test_log_toggle_names_the_same_action_before_and_after_a_click(self):
+        for locale, show, hide in [
+                ('zh_CN', '以灰色显示播放位置之后的记录', '隐藏播放位置之后的记录'),
+                ('zh_TW', '以灰色顯示播放位置之後的記錄', '隱藏播放位置之後的記錄')]:
+            path = ROOT / f'pj_app/translations/plotjuggler4_{locale}.ts'
+            messages = catalog_messages(ET.parse(path).getroot())
+            # Designer supplies the initial action. The controller owns both states.
+            for context, source, expected in [
+                    ('LogView', 'Show the entries after the playhead, greyed', show),
+                    ('PJ::LogView', 'Show the entries after the playhead, greyed', show),
+                    ('PJ::LogView', 'Hide the entries after the playhead', hide)]:
+                with self.subTest(locale=locale, context=context, source=source):
+                    self.assertEqual(messages[context, source, '', False].findtext('translation'), expected)
+
     def test_traditional_chart_zoom_actions_fit_data_ranges(self):
         catalog = ET.parse(ROOT / 'pj_app/translations/plotjuggler4_zh_TW.ts').getroot()
         messages = catalog_messages(catalog)

@@ -22,6 +22,20 @@ The display patches translate only fixed prose at its construction site:
   Lua compiler errors, source and canonical series identifiers remain unchanged.
 - WebRTC: ready/manual display columns only. Path selection/event keys stay raw.
 
+## Windows ULog paths
+
+The Windows build applies `ulog-loader.patch` to ULog Loader 1.1.2. Both the
+parameter preview and the import stream open the host's UTF-8 file name as a
+native filesystem path. The file format, topic names, plugin identity and ABI
+are unchanged. The Linux distribution retains the upstream ULog plugin.
+
+The native build checks the source tag object, peeled commit, SDK 0.34.1 and
+patch bytes. CPM verifies the SHA-256 of ulog_cpp v1.0.1, including when
+`PJ_ULOG_CPP_ARCHIVE` points at a local ZIP. The BSD-3-Clause notice is required.
+Only the exact official 1.1.2 Windows DLL is eligible for first-time migration.
+The reader suite covers missing files, binary reads, Chinese names and folders.
+Package tests verify restored finite samples on both ASCII and Unicode paths.
+
 ## CSV UTF-8 paths and runtime display
 
 `csv-loader.patch` fixes the two native file-open sites in CSV Loader 1.0.7,

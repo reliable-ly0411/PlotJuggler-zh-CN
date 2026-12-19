@@ -98,6 +98,20 @@
       ],
       "patch_sha256": "6b4d6bbb54c6ecec4c3a2b20d86a5228954db8fb1f0ffa06323f48c939324a01",
       "tag_object": "f6e50746f80b6c34450e12a443914135f07ebf3f"
+    },
+    {
+      "id": "ulog-loader",
+      "module": "data_load_ulog",
+      "version": "1.1.2",
+      "tag": "data_load_ulog/v1.1.2",
+      "commit": "ba6ee417d91a01aae778a0ec3a4443a024671123",
+      "sdk": "0.34.1",
+      "target": "ulog_source_plugin",
+      "platforms": [
+        "Windows"
+      ],
+      "patch_sha256": "02724f268537b866d2be225ed62082235ef601aeec6f34869a9c2c70b13fe185",
+      "tag_object": "ab7bf13830d27b5063df7b099e6ff940db6c36d0"
     }
   ],
   "sdk_tag_objects": {

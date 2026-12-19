@@ -2,7 +2,14 @@
 
 ## 当前发布入口
 
-正式版仍为 [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest)。[4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) 是基于官方 4.2.0 标签的中文预发布，不改 Latest；实际下载、原包验收和 SHA-256 见对应 Release。[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)已同步到 [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev)，尚无对应中文安装包。[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 的源码验收是另一条线，不作为汉化发行包验收。
+| 上游标签 | 汉化标签 | 使用说明 | 发布说明 |
+| --- | --- | --- | --- |
+| [4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) | [`v4.2.1+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1%2Bzh.1) | [README](README-4.2.1+zh.1.md) · [安装](docs/localization/INSTALL-4.2.1+zh.1.md) | [正式版说明](docs/localization/RELEASE-4.2.1+zh.1.md) |
+
+本版应用版本为 `4.2.1+zh.1`，Debian 版本为 `4.2.1+zh.1-1`，Windows IFW 组件版本为 `4.2.1.1.1.0`。发布前核对正式标签对应的源码和原包，验收结果以本版发布页为准。
+
+每版依次记录版本与来源、本版改动、下载与校验、安装与使用、测试结果、已知问题与备注。
+按版本核对上游源码与 SDK、简繁目录、插件锁和四种包名。区分本地双端定向测试与 CI 全平台验收，列出实际测试的平台、格式、日志类型与限制。未通过的候选不打标签、不上传附件。
 
 ## 版本与来源
 
@@ -109,9 +116,3 @@ IFW 使用[官方数字组件格式](https://doc.qt.io/qtinstallerframework/ifw-
 开发包及最终清单标记 `publishable=false`，清单没有发布标签（`tag=null`）；
 即使自动验收全部通过，也不能提升为 Release。默认版本映射和发布入口继续拒绝 `.dev`。
 准备发行必须另行确定真实版本、提交并重新验收该精确版本的原包。
-
-## 4.x 预发布与 Linux 构建口径
-
-- 可公开的候选使用 `4.x.y-zh.N.rc.K`，GitHub Release 标为预发布，不替换 Latest。例如 `4.1.1-zh.1.rc.1` 对应 `v4.1.1-zh.1.rc.1`、Debian `4.1.1~zh.1~rc.1-1` 和 IFW `4.1.1.1.0.1`。版本示例不代表已发布。
-- 兼容 Ubuntu 22.04 的包使用 Ubuntu 22.04 构建环境，不能复用宿主 Ubuntu 24.04 的本地 Conan 二进制缓存。最终按 Ubuntu 22.04 / 24.04 清洁环境验证 AppImage 与 DEB，核对解包后二进制的实际 glibc 需求，不仅看 DEB 的依赖声明。
-- 候选为固定提交和运行次数的原始工件。进入发布工作流前，保留该候选提交为稳定线祖先并确保文件树一致；文档变更同样会改变文件树，应另行合并，不复用已不同树的旧候选。

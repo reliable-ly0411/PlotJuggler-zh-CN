@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @unittest.skipUnless(all(shutil.which(x) for x in ('gcc', 'dpkg-deb', 'readelf', 'file')),
                      'Linux packaging tools required')
 class DebDependenciesTest(unittest.TestCase):
-    def build_fixture(self, directory, soname, version=None):
+    def build_fixture(self, directory, soname, version=None, *, options=()):
         root = Path(directory)
         app = root / 'AppDir'
         for sub in ('bin', 'lib', 'share/applications', 'share/icons/hicolor/256x256/apps',
@@ -34,7 +34,7 @@ class DebDependenciesTest(unittest.TestCase):
         subprocess.run(['gcc', '-shared', '-fPIC', str(consumer), '-L' + str(root),
                         '-l:' + soname, '-o', str(app / 'usr/lib/consumer.so')], check=True)
         return subprocess.run(['bash', str(ROOT / 'packaging/deb/build_deb.sh'),
-                               '--appdir', str(app), '--output-dir', str(root / 'out')],
+                               '--appdir', str(app), '--output-dir', str(root / 'out'), *options],
                               text=True, capture_output=True,
                               env={**os.environ, **({"PJ_VERSION": version} if version else {})})
 
@@ -55,6 +55,18 @@ class DebDependenciesTest(unittest.TestCase):
             version = subprocess.check_output(['dpkg-deb', '-f', str(package), 'Version'], text=True).strip()
             self.assertEqual(version, '4.1.0~zh.1~dev.3-1')
             self.assertEqual(package.name, 'plotjuggler4_' + version + '_amd64.deb')
+
+    def test_local_noble_package_has_a_distinct_runtime_floor(self):
+        for options, libc, cxx in [
+                ((), 'libc6 (>= 2.35)', 'libstdc++6'),
+                (('--ubuntu-24.04',), 'libc6 (>= 2.39)', 'libstdc++6 (>= 14)')]:
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as tmp:
+                result = self.build_fixture(tmp, 'libstdc++.so.6', options=options)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                package = next((Path(tmp) / 'out').glob('*.deb'))
+                field = subprocess.check_output(['dpkg-deb', '-f', str(package), 'Depends'], text=True)
+                self.assertEqual([x for x in field.strip().split(', ') if x.startswith(('libc6', 'libstdc++6'))],
+                                 [libc, cxx])
 
     def test_unknown_dependency_remains_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:

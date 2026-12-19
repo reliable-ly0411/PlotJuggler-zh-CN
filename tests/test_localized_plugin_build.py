@@ -24,7 +24,7 @@ with mock.patch.object(sys, 'path', [str(ROOT / 'packaging/localization'), *sys.
 class LocalizedPluginBuildTest(unittest.TestCase):
     def test_locked_patches_and_peeled_commits(self):
         lock = json.loads((PATCHES / 'source-lock.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(lock['plugins']), 6)
+        self.assertEqual(len(lock['plugins']), 7)
         self.assertIn('packaging/localization/plugin-patches/pj_display_language.hpp text eol=lf',
                       (ROOT / '.gitattributes').read_text(encoding='utf-8'))
         self.assertEqual(hashlib.sha256((PATCHES / 'pj_display_language.hpp').read_bytes()).hexdigest(), lock['helper_sha256'])
@@ -35,6 +35,19 @@ class LocalizedPluginBuildTest(unittest.TestCase):
             self.assertIn(item['sdk'], lock['sdk_commits'])
         self.assertEqual(lock['sdk_commits']['0.32.0'], 'e325fe38138690a79c8b4bbea28fa6b63066b75c')
         self.assertNotEqual(lock['sdk_commits']['0.32.0'], lock['sdk_tag_objects']['0.32.0'])
+
+    def test_ulog_is_rebuilt_on_windows_for_both_native_file_open_sites(self):
+        lock = json.loads((PATCHES / 'source-lock.json').read_text(encoding='utf-8'))
+        ulog, = [p for p in lock['plugins'] if p['id'] == 'ulog-loader']
+        self.assertEqual(ulog['platforms'], ['Windows'])
+        self.assertEqual(ulog['version'], '1.1.2')
+        self.assertEqual(ulog['commit'], 'ba6ee417d91a01aae778a0ec3a4443a024671123')
+        self.assertEqual(ulog['sdk'], '0.34.1')
+        self.assertEqual(ulog['target'], 'ulog_source_plugin')
+        patch = (PATCHES / 'ulog-loader.patch').read_text(encoding='utf-8')
+        self.assertEqual(patch.count('auto file = ulog_detail::openUlogFile(filepath_);'), 2)
+        self.assertIn('ULogFilePaths, Utf8BinaryOpen', patch)
+        self.assertIn('URL_HASH SHA256=bb556d4c515f12707be816061c6ca7c0a8125917a0c4911ef1770ed9e1a85cb0', patch)
 
     def test_mosaico_original_package_identity_is_preserved(self):
         lock = json.loads((PATCHES / 'source-lock.json').read_text(encoding='utf-8'))

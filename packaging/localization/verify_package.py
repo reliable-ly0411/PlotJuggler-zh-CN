@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 import shutil
 import signal
+import struct
 import subprocess
 import tempfile
 import time
@@ -205,6 +206,49 @@ def write_bin_layout(work, log):
 manifest_id="ardupilot-dataflash" filepath_mode="source"><![CDATA[{}]]></plugin></fileInfo>
 </previouslyLoaded_Datafiles></root>''', encoding='utf-8')
     return layout
+
+
+def write_ulog_layout(work, unicode_path):
+    """Embed the same timestamped sensor records in an ASCII and a Unicode path."""
+    directory = work / ('ulog-飞行 日志' if unicode_path else 'ulog-ascii')
+    directory.mkdir()
+    source = directory / ('样例.ulg' if unicode_path else 'sample.ulg')
+
+    def record(kind, payload):
+        return struct.pack('<Hc', len(payload), kind) + payload
+
+    header = b'ULog\x01\x12\x35\x01' + bytes(8) + record(b'B', bytes(40))
+    schema = record(b'F', b'sensor:uint64_t timestamp;float value;') + record(b'A', bytes(3) + b'sensor')
+    samples = b''.join(record(b'D', struct.pack('<HQf', 0, i * 1_000_000, value))
+                       for i, value in enumerate([1.5, 2.5, 4.5], 1))
+    source.write_bytes(header + schema + samples)
+    root = ET.Element('root', format='PlotJuggler', pj4_version='4', binding='source')
+    widget = ET.SubElement(root, 'tabbed_widget', parent='main_window')
+    tab = ET.SubElement(widget, 'Tab', id='ulog-tab', tab_name='ULog', containers='1')
+    area = ET.SubElement(ET.SubElement(tab, 'Container'), 'DockArea', id='ulog-area', name='ULog')
+    plot = ET.SubElement(area, 'plot', id='ulog-plot', mode='TimeSeries')
+    ET.SubElement(plot, 'curve', topic='sensor', field='value')
+    file_info = ET.SubElement(ET.SubElement(root, 'previouslyLoaded_Datafiles'),
+                              'fileInfo', filename=str(source.resolve()))
+    plugin = ET.SubElement(file_info, 'plugin', ID='ULog Loader', manifest_id='ulog-loader', filepath_mode='source')
+    plugin.text = '{}'
+    layout = directory / 'layout.pj4.xml'
+    ET.ElementTree(root).write(layout, encoding='utf-8', xml_declaration=True)
+    return layout
+
+
+def validate_ulog_plot_state(state):
+    """The timestamp origin may shift. Require both values and duration."""
+    assert state['version'] == 1, 'unsupported plot snapshot schema'
+    plots = [plot for plot in state['plots'] if plot['id'] == 'ulog-plot']
+    assert len(plots) == 1 and len(plots[0]['curves']) == 1, 'ULog plot or curve missing or duplicated'
+    curve = plots[0]['curves'][0]
+    assert (curve['topic'], curve['field']) == ('sensor', 'value') and curve['visible'] is True
+    assert curve['sample_count'] == curve['finite_sample_count'] == curve['finite_samples_in_view'] == 3
+    bounds = curve['sample_bounds']
+    assert math.isclose(bounds['x_max'] - bounds['x_min'], 2.0, abs_tol=1e-9)
+    assert math.isclose(bounds['y_min'], 1.5, abs_tol=1e-9)
+    assert math.isclose(bounds['y_max'], 4.5, abs_tol=1e-9)
 
 
 def write_csv_layout(work, unicode_path):
@@ -688,8 +732,7 @@ def verify(prefix, executable, log, output, expected_source, expected_version, c
     assert hashlib.sha256(log.read_bytes()).hexdigest() == LOG_SHA, 'unexpected real BIN fixture'
     rebuilt = record.get('localized_plugin_rebuilds', [])
     required_rebuilt = {'protobuf-parser', 'toolbox-transform-editor', 'webrtc-client', 'mcap-loader', 'csv-loader'}
-    if os.name != 'nt':
-        required_rebuilt.add('toolbox-assistant-agent')
+    required_rebuilt.add('ulog-loader' if os.name == 'nt' else 'toolbox-assistant-agent')
     assert {item['id'] for item in rebuilt} == required_rebuilt, 'missing localized plugin provenance'
     for item in rebuilt:
         assert item['kind'] == 'fork-localized-rebuild-not-upstream-binary'
@@ -770,18 +813,21 @@ def verify(prefix, executable, log, output, expected_source, expected_version, c
         args = plugin_validation_arguments(prefix, expected)
         unavailable = []
         run('plugins', args, validate_plugins=True)
-        csv_cases = [(name, *write_csv_layout(work, unicode_path))
-                     for name, unicode_path in [('ascii', False), ('unicode', True)]]
+        cases = []
+        for name, unicode_path in [('ascii', False), ('unicode', True)]:
+            csv_layout, topic = write_csv_layout(work, unicode_path)
+            cases.append((f'csv-{name}', csv_layout, validate_csv_plot_state, (topic,)))
+            cases.append((f'ulog-{name}', write_ulog_layout(work, unicode_path), validate_ulog_plot_state, ()))
         for language in ACCEPTANCE_LANGUAGES:
-            for name, csv_layout, topic in csv_cases:
-                case = f'csv-{name}-{language}'
+            for label, data_layout, validate, arguments in cases:
+                case = f'{label}-{language}'
                 diagnostics = output / f'{case}-diagnostics.json'
                 plot_state = output / f'{case}-plot-state.json'
-                text = run(case, ['--language', language, '--nosplash', '--layout', str(csv_layout),
+                text = run(case, ['--language', language, '--nosplash', '--layout', str(data_layout),
                                  '--exit-after-layout', '--exit-after-layout-timeout', '90',
                                  '--dump-diagnostics', str(diagnostics), '--dump-plot-state', str(plot_state)])
                 assert '[exit-after-layout] layout restore settled: success' in text
-                validate_csv_plot_state(json.loads(plot_state.read_text(encoding='utf-8')), topic)
+                validate(json.loads(plot_state.read_text(encoding='utf-8')), *arguments)
                 records = json.loads(diagnostics.read_text(encoding='utf-8'))['records']
                 rejected = [x for x in records if
                             (x['level'] in ['warning', 'error'] and not
@@ -824,6 +870,7 @@ def verify(prefix, executable, log, output, expected_source, expected_version, c
                'loaded_plugin_count': len(expected) - len(unavailable), 'unavailable_plugins': unavailable,
                'checks': ['embedded version', 'CJK font bytes', 'licenses', 'Python backend',
                           'bundled plugin inventory and explicit external dependency boundary', 'real BIN in Unicode path',
+                          'synthetic ULog in ASCII and Unicode paths: sensor values, duration and finite visible samples',
                           'synthetic CSV in ASCII and Unicode paths: both fields, all finite samples and visible bounds',
                           'Simplified Chinese, Traditional Chinese and English curve restoration with finite visible samples and non-default viewport']}
     (output / 'acceptance.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')

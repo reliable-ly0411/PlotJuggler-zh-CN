@@ -28,9 +28,9 @@ class HostSdkSnapshotTests(unittest.TestCase):
         self.assertEqual(pin['license'], 'Apache-2.0')
         self.assertEqual(pin['repository'], 'https://github.com/PlotJuggler/plotjuggler_sdk')
         self.assertEqual(pin['commit'], pin['upstream_release_commit'])
-        self.assertEqual(pin['version'], '1.1.0')
-        self.assertEqual(pin['host_contract_version'], '1.1.0')
-        self.assertEqual(pin['upstream_base'], 'd65923cd11ab7a822ef7b802523e2fc7b281f515')
+        self.assertEqual(pin['version'], '1.2.0')
+        self.assertEqual(pin['host_contract_version'], '1.2.0')
+        self.assertEqual(pin['upstream_base'], '7f827f40f5ffece70447bbc01a0f17d6580f5e76')
 
     def test_source_version_and_license_bytes(self):
         with tempfile.TemporaryDirectory() as temporary:

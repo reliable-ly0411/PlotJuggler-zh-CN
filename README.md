@@ -1,23 +1,40 @@
-# PlotJuggler 中文版 · 非官方 4.x 分支
+# PlotJuggler 4.2.1+zh.1 · 中文版
 
-非官方中文发行，适合分析时序信号、飞控日志和多模态数据。基于[官方 PlotJuggler](https://github.com/PlotJuggler/PlotJuggler)，提供简体中文、繁體中文（台灣）和 English，原生包附 ArduPilot DataFlash BIN 加载插件。
+本仓库的非官方中文正式版支持简体中文、繁體中文（台灣）和 English，附带独立的 ArduPilot DataFlash BIN 加载器。
 
-| 版本 | 当前状态 |
-| --- | --- |
-| [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) | 中文正式版（Latest） |
-| [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) | 最新中文预发布，提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；不替换 Latest |
-| `4.2.1-zh.1.dev.1` | [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 基于[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)；尚未发布安装包 |
-| [3.18.1-rc.17](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) | 独立的 Qt5／3.x 中文预发布，两代插件不能混用 |
+[发布页](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1%2Bzh.1) · [安装指南](docs/localization/INSTALL-4.2.1+zh.1.md) · [发布说明与验收范围](docs/localization/RELEASE-4.2.1+zh.1.md) · [全部版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
 
-[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 是提交给官方仓库的界面汉化：基于 4.2.1 的单提交，[本仓全量 CI](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/actions/runs/46268795261/attempts/2)已通过，上游 CI 待维护者批准，尚未合并。它不包含本仓的 ArduPilot BIN 插件或安装包。
+## 版本与来源
 
+上游标签 [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)（[`a6889a2ff5c0`](https://github.com/PlotJuggler/PlotJuggler/commit/a6889a2ff5c0c56b3cccb286cb1218a66829496d)），汉化标签 [`v4.2.1+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/v4.2.1%2Bzh.1)。
 
-默认分支 [`zh-CN-4.x`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x) 是稳定维护源码；[`main`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/main) 仅镜像上游。新配置默认简体中文，在首选项切换后重启生效。[中文与多语言说明](docs/localization/README.zh-CN.md) · [反馈问题](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues)。
+## 本版改动
 
-## 上游功能概览 / Upstream capabilities
+Windows 版支持预览和导入中文路径下的 ULog 日志。改进大日志加载、字段说明和布局复用。
 
-以下保留上游的功能介绍与示例。部分格式、流和工具需要单独安装兼容插件或配置外部环境；
-不表示所有功能都已随本分支的安装包提供或完成验证。截图展示上游工作区，不是中文版验收截图。
+## 下载与校验
+
+| Ubuntu 24.04 x86_64 | Windows x64 | SHA-256 |
+| --- | --- | --- |
+| [AppImage](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-x86_64-zh-CN.AppImage) · [DEB](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/plotjuggler4_4.2.1%2Bzh.1-1_amd64-zh-CN.deb) | [便携 ZIP](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-Windows-x64-portable-zh-CN.zip) · [离线安装器](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-Windows-x64-zh-CN.exe) | [SHA256SUMS.txt](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/SHA256SUMS.txt) |
+
+## 安装与使用
+
+校验后运行 AppImage、安装 DEB、完整解压便携 ZIP 或运行离线安装器。启动后打开 CSV、ArduPilot BIN 或 PX4 ULog，将数值字段拖入图表。
+
+## 测试结果
+
+验收范围包括 Ubuntu 的 AppImage、DEB 和 Windows 的便携 ZIP、离线安装器，检查简体中文、繁體中文（台灣）和 English 启动、插件加载以及 CSV、ArduPilot BIN、PX4 ULog 导入。各平台的实测系统、运行方式、通过项和未验证项以[正式发布页](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1%2Bzh.1)为准。
+
+## 已知问题与备注
+
+- 字段说明和单位取决于插件提供的元数据。ROS 2 订阅需要另行安装和配置 ROS 2。
+- 3.x 的 Qt 5 插件无法直接加载。扩展市场更新可能替换随包插件，部分第三方插件界面仍为英文。
+- 本页列出 Ubuntu 和 Windows 的 x86_64 包。其他平台及系统版本的兼容性请查阅正式发布页。
+
+以下为[上游 PlotJuggler 4.2.1 的 README](https://github.com/PlotJuggler/PlotJuggler/blob/4.2.1/README.md) 原文。下方的 CI 徽章、下载链接和安装命令属于上游项目。
+
+---
 
 ![](docs/plotjuggler_banner.svg)
 
@@ -29,11 +46,16 @@ PlotJuggler 4 is an extensible, performant and open-source multi-modal visualiza
 Explore recorded or live data, compare test runs, and analyze and transform your data,
 in a single application.
 
+**[Try it in your browser](https://app.plotjuggler.io): no install, no account.** It is the same
+multi-threaded C++ application, compiled to WebAssembly and rendering with hardware acceleration
+(WebGL2), in a download under 16 MB. Your files are opened in the browser tab and stay on your machine.
+Open one of the sample datasets to see it in action, or drop in your own file.
+
 <!-- Original screenshots: https://plotjuggler.io/videos/pj-scene3D-800.jpg,
      https://plotjuggler.io/videos/pj-plotting-800.jpg,
      https://plotjuggler.io/videos/pj-waymo-800.jpg. -->
 
-![Robot model, camera feeds, depth images and joint torque plots in a shared PJ4 workspace](docs/images/workspace.jpg)
+![Robot model, camera feeds, depth images and joint torque plots in a shared PJ4 workspace](docs/images/anymal.png)
 
 # From data to insight
 
@@ -89,67 +111,63 @@ Need a custom integration? Build a loader, streamer, parser or toolbox with the
 [plugin SDK](https://github.com/PlotJuggler/plotjuggler_sdk), or start from the
 [official plugins](https://github.com/PlotJuggler/pj-official-plugins).
 
-## 下载与安装中文版
+## Claude Code and Codex plugins
 
-- 日常用：下载 [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) 正式版。
-- 想试用 4.2.0：下载 [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2)。本候选提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；Linux 验收使用 Ubuntu 22.04 和 24.04，Windows 安装器未签名。不提供 macOS、ARM 或 WebAssembly 中文包。
-- 4.2.1 目前只有[开发源码](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev)，没有中文 Release。其他版本见[全部发布](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)。
+The [PlotJuggler agent plugin](https://github.com/PlotJuggler/plotjuggler-agent)
+lets Claude Code and Codex open your logs, read and compute over signals, create
+derived series and markers, build plots and 3D scenes, and take screenshots.
 
-安装前备份布局与配置，下载后用对应发布页的 `SHA256SUMS.txt` 校验。
+Claude Code:
 
-| 系统 | 4.1.0+zh.1 下载文件 | 安装方式 |
-| --- | --- | --- |
-| Windows x64 | `PlotJuggler-4.1.0+zh.1-Windows-x64-zh-CN.exe` | 运行离线安装器，建议使用独立目录；安装器未签名 |
-| Windows x64 便携包 | `PlotJuggler-4.1.0+zh.1-Windows-x64-portable-zh-CN.zip` | 完整解压后运行，不与旧目录混装 |
-| Linux x86_64 | `PlotJuggler-4.1.0+zh.1-x86_64-zh-CN.AppImage` | 赋予执行权限后运行 |
-| Ubuntu 22.04 / 24.04 amd64 | `plotjuggler4_4.1.0+zh.1-1_amd64-zh-CN.deb` | 用 `sudo apt install ./下载的文件名.deb` 安装，运行 `plotjuggler4` |
+```bash
+claude plugin marketplace add PlotJuggler/plotjuggler-agent
+claude plugin install plotjuggler@plotjuggler
+```
 
-下列系统和插件边界描述上方 `4.1.0+zh.1` 正式包，不是当前维护源码的成品验收结论。
+Codex:
 
-Linux 包的实际验收环境为 Ubuntu 22.04 / 24.04，普通组件要求 glibc 2.35 或更新版本；
-不据此承诺所有 Linux 发行版。AppImage 缺少 FUSE 时可用 `APPIMAGE_EXTRACT_AND_RUN=1` 运行。
-DEB 包内版本为 `4.1.0+zh.1-1`。本版使用 X11/xcb，Wayland 桌面需要 XWayland。
-没有本中文版的 APT 或 IFW 自动更新服务，更新请使用本仓库发布页。
+```bash
+codex plugin marketplace add PlotJuggler/plotjuggler-agent
+codex plugin add plotjuggler@plotjuggler
+```
 
-升级前备份布局和配置。测试开发版时可使用[独立配置目录](docs/localization/ISOLATED_PROFILE.zh-CN.md)，
-避免混用市场插件和设置。市场更新可能覆盖随包的插件修复或汉化版本。
+Then ask, for example: *"Open ~/logs/run3.mcap in PlotJuggler and plot the wheel speeds."*
 
-### ArduPilot DataFlash 日志
+> Required version 4.2 or higher.
 
-原生中文版包包含独立的 [ArduPilot BIN 插件](https://github.com/reliable-ly0411/plotjuggler-apbin-plugins)，
-可加载 DataFlash `.BIN` 日志并绘制数值字段；在加载数据后将所需信号拖到绘图区域。
-插件版本、固定来源和与上游的差异见[插件说明](docs/localization/README.zh-CN.md#ardupilot-bin-插件)。
-插件与宿主分别维护，Qt5 / PlotJuggler 3 插件不能直接用于 PlotJuggler 4。
+## How to get started
 
-### 覆盖与兼容性限制
+### In your browser
 
-- 翻译覆盖主程序及限定的插件显示内容，不保证任意第三方插件、系统界面或图片文字均已翻译。
-- 4.1.0+zh.1 的 Linux 包包含 21 个插件，Windows 包含 19 个；市场可用项目不等于随包项目。
-  Linux 的 ROS 2 订阅插件需要外部 ROS 环境，不能用普通包验收推断其功能已验证。
-- 未提供已验的 macOS、ARM 或 WebAssembly 中文发布包。WebAssembly 不启用原生 BIN 共享插件。
-- 最终包的六组自动验收已完成；不代表所有 Windows 桌面、安装页和图形驱动组合都经人工验证，详见[发行说明](docs/localization/RELEASE-4.1.0+zh.1.md)。
-- 不保证完全兼容 3.x 布局。开发线的源码测试不能替代完整应用、图形界面及最终安装包验收。
+Open [app.plotjuggler.io](https://app.plotjuggler.io) in Chrome or Edge 91+, Firefox 89+ or Safari 16.4+,
+on any operating system. Nothing to install.
 
-### 官方英文发行版与 APT
+### Desktop
 
-若需要官方发行版，请使用 [PlotJuggler 官方安装说明](https://github.com/PlotJuggler/PlotJuggler#how-to-get-started)。
-`apt.plotjuggler.io` 属于官方更新渠道，不是本仓库的中文安装源。
+Every desktop build is attached to the
+[latest release](https://github.com/PlotJuggler/PlotJuggler/releases/latest).
+Pick the one that fits your system.
 
-### 源码构建与贡献
+#### Windows
 
-先确认要构建的标签或分支，再阅读[构建指南](docs/BUILDING.md)及
-[本分支构建与回归说明](docs/localization/README.zh-CN.md#构建与回归)。
-GitHub 自动生成的源码 ZIP/TAR 不含子模块；构建时需递归初始化子模块。
-版本和工具链以所检出源码的 [versions.env](versions.env) 为准。
+Download `PlotJuggler-<version>-Windows-x64.exe` from the
+[latest release](https://github.com/PlotJuggler/PlotJuggler/releases/latest)
+and run it.
 
-问题反馈请附版本、操作系统、复现步骤及可公开的最小样例，提交到
-[本分支 Issues](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues)。
-不要上传含私人信息的飞控日志。开发流程见[分支规范](docs/BRANCHING.zh-CN.md)与
-[发布规范](RELEASING.md)；草稿 PR 不代表已合并或已发布功能。
+To run it without installing, download
+`PlotJuggler-<version>-Windows-x64-portable.zip` instead, extract it anywhere
+and start `bin\PlotJuggler4.exe`.
 
-## Upstream continuous integration
+#### Debian and Ubuntu (apt repository)
 
-### Any Linux distribution (AppImage)
+Recommended on Ubuntu 22.04+ and Debian 12+: add the apt repository once, and
+future releases arrive with `sudo apt upgrade`.
+
+```bash
+curl -fsSL https://apt.plotjuggler.io/pj4_install.sh | sudo sh
+```
+
+#### Any Linux distribution (AppImage)
 
 Download `PlotJuggler-<version>-x86_64.AppImage` from the
 [latest release](https://github.com/PlotJuggler/PlotJuggler/releases/latest),
@@ -162,7 +180,7 @@ chmod +x PlotJuggler-*-x86_64.AppImage
 
 It needs glibc 2.35 or newer (Ubuntu 22.04 and later, or equivalent).
 
-### Conda and pixi
+#### Conda and pixi
 
 The `plotjuggler4` package on the
 [prefix.dev `plotjuggler` channel](https://prefix.dev/channels/plotjuggler)
@@ -180,12 +198,7 @@ For the code layout, the conventions and what CI checks on a pull request, see t
 
 ## License
 
-The desktop application is released under the [Mozilla Public License 2.0](LICENSE).
-The upstream WebAssembly bundle has separate GPL-3.0 distribution requirements; see
-[WebAssembly deployment](docs/WASM_DEPLOYMENT.md).
-Third-party dependencies retain their own licenses. PlotJuggler and its original capabilities
-are developed by the [upstream project and contributors](https://github.com/PlotJuggler/PlotJuggler).
-The ArduPilot DataFlash loader derives from
-[ArduPilot/plotjuggler-apbin-plugins](https://github.com/ArduPilot/plotjuggler-apbin-plugins)
-and retains LGPL-3.0-only as a separate shared plugin. The SDK and bundled components
-retain their respective licenses; see the package license notices for distribution details.
+Released under the [Mozilla Public License 2.0](LICENSE).
+The browser build at app.plotjuggler.io is distributed under GPL-3.0, because it statically links
+Qt's GPL-3.0 WebAssembly plugin.
+Third-party dependencies retain their own licenses.
