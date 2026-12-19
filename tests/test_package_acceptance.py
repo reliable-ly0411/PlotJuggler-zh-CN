@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """Regression guards for clean-host acceptance, without needing packaged binaries."""
 import importlib.util
+import hashlib
 import copy
 import json
 import os
@@ -358,6 +359,39 @@ class CsvPlotStateTests(unittest.TestCase):
                 inputs.append(source.read_bytes())
             self.assertEqual(inputs[0], inputs[1])
             self.assertEqual(inputs[0], b'sample_index,synthetic_signal\n0,-2\n1,3.5\n2,0\n')
+
+
+class ULogAcceptanceTests(unittest.TestCase):
+    def test_ulog_paths_contain_identical_timestamped_sensor_data(self):
+        with tempfile.TemporaryDirectory(prefix='ulog fixture & ') as temporary:
+            for unicode_path in (False, True):
+                layout = module.write_ulog_layout(Path(temporary), unicode_path)
+                root = ET.parse(layout).getroot()
+                file = root.find('.//fileInfo')
+                source = Path(file.get('filename'))
+                self.assertEqual(source.name.isascii(), not unicode_path)
+                self.assertEqual(source.parent.name.isascii(), not unicode_path)
+                self.assertEqual(file.find('plugin').get('manifest_id'), 'ulog-loader')
+                self.assertEqual(root.find('.//curve').attrib, {'topic': 'sensor', 'field': 'value'})
+                self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
+                                 '485c985747faa64af6724a9ca8a540dd6bdf62991a57d7ff73eeb827254991fd')
+
+    def test_ulog_requires_finite_visible_samples_and_correct_bounds(self):
+        curve = dict(topic='sensor', field='value', sample_count=3, finite_sample_count=3,
+                     finite_samples_in_view=3, visible=True,
+                     sample_bounds=dict(x_min=1, x_max=3, y_min=1.5, y_max=4.5))
+
+        def check(item):
+            module.validate_ulog_plot_state(dict(version=1, plots=[dict(id='ulog-plot', curves=[item])]))
+
+        check(curve)
+        for key, value in [('topic', 'wrong'), ('field', 'other'), ('visible', False),
+                           ('sample_count', 4), ('finite_sample_count', 2), ('finite_samples_in_view', 0)]:
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                check(dict(curve, **{key: value}))
+        for key in ('x_min', 'x_max', 'y_min', 'y_max'):
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                check(dict(curve, sample_bounds=dict(curve['sample_bounds'], **{key: float('nan')})))
 
 
 class CaptureGeometryTests(unittest.TestCase):

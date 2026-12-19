@@ -798,7 +798,7 @@
     <message>
         <location line="+10"/>
         <source>Show the entries after the playhead, greyed</source>
-        <translation>将播放头之后的条目显示为灰色</translation>
+        <translation>以灰色显示播放位置之后的记录</translation>
     </message>
 </context>
 <context>

@@ -32,7 +32,12 @@ A distro-native package is not achievable: `versions.env` pins Qt 6.12.0 and no
 Ubuntu release ships it, and much of the Conan graph (mcap, cloudini, nanoarrow,
 nanocdr, backward-cpp) is not packaged by Debian at all.
 
-Supported floor: **Ubuntu 22.04+ / Debian 12+** (glibc 2.35), matching the
+For a localized native build on Ubuntu 24.04, pass `--ubuntu-24.04` to
+`build_deb.sh`. This explicitly targets Noble with `libc6 (>= 2.39)` and,
+when externally required, `libstdc++6 (>= 14)`. Validate the resulting package
+on Ubuntu 24.04. The option does not confer compatibility with older systems.
+
+Supported floor for the default container build: **Ubuntu 22.04+ / Debian 12+** (glibc 2.35), matching the
 jammy container the release build runs in.
 
 ## Layout

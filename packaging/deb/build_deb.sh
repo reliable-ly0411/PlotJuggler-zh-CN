@@ -26,6 +26,7 @@
 #                         PJ_INSTALLATION=deb rather than the AppImage-stamped
 #                         one. Requires patchelf and strip.
 #   --output-dir <dir>    Where to write the .deb (default: packaging/deb/)
+#   --ubuntu-24.04        Target the Noble runtime for native Ubuntu 24.04 builds.
 #   --commit-hash <hash>  Mark a non-tag build: version becomes <ver>~<hash>,
 #                         which sorts BELOW the plain version.
 set -euo pipefail
@@ -43,6 +44,7 @@ APPDIR="${ROOT}/build/AppDir"
 BINARY_OVERRIDE=""
 OUTPUT_DIR="${SCRIPT_DIR}"
 COMMIT_HASH=""
+UBUNTU_2404=0
 NAME_SUFFIX=""
 
 PACKAGE="plotjuggler4"
@@ -60,6 +62,7 @@ while [[ $# -gt 0 ]]; do
     --binary)      BINARY_OVERRIDE="$(realpath -m -- "${2:?--binary needs a path}")"; shift 2 ;;
     --output-dir)  OUTPUT_DIR="$(realpath -m -- "${2:?--output-dir needs a path}")"; shift 2 ;;
     --name-suffix) NAME_SUFFIX="${2:?--name-suffix needs a value}"; shift 2 ;;
+    --ubuntu-24.04) UBUNTU_2404=1; shift ;;
     --commit-hash) COMMIT_HASH="${2:?--commit-hash needs a value}"; shift 2 ;;
     -h | --help)   usage; exit 0 ;;
     *) echo "build_deb: unknown argument: $1" >&2; usage >&2; exit 2 ;;
@@ -272,11 +275,17 @@ if (( ${#unmapped[@]} > 0 )); then
   exit 1
 fi
 
-# libc6 carries the glibc floor the builder container enforces; the rest are
-# unversioned because every one has been present and ABI-stable since 22.04.
+# Keep the audited Jammy container default. A native Noble build can
+# reference newer GLIBC and GLIBCXX symbols even with the same sonames.
 DEPENDS="libc6 (>= 2.35)"
+if (( UBUNTU_2404 )); then
+  DEPENDS="libc6 (>= 2.39)"
+fi
 while IFS= read -r pkg; do
   [[ "${pkg}" == "libc6" ]] && continue
+  if (( UBUNTU_2404 )) && [[ "${pkg}" == "libstdc++6" ]]; then
+    pkg="libstdc++6 (>= 14)"
+  fi
   DEPENDS="${DEPENDS}, ${pkg}"
 done < <(printf '%s\n' "${!WANTED_PKGS[@]}" | LC_ALL=C sort)
 # Non-ELF runtime requirements the DT_NEEDED scan structurally cannot see:
