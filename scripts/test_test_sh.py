@@ -102,7 +102,7 @@ class TestScriptCli(unittest.TestCase):
                                        "--test-dir=custom tree")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(call["args"].count("--test-dir"), 1)
-        self.assertEqual(call["args"][1], "custom tree")
+        self.assertEqual(call["args"][1], str((self.root / "custom tree").resolve()))
         self.assertIn('runtime options follow lane "msan"', result.stderr)
         result, _ = self.run_script("--sanitize=msan", "--test-dir", "build/msan")
         self.assertEqual(result.returncode, 0, result.stderr)
