@@ -6,16 +6,10 @@
 
 ## 已发布版本与开发源码
 
-| 版本 | 当前状态 |
-| --- | --- |
-| [4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) | 中文正式版（Latest） |
-| [4.2.0-zh.1.rc.2](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) | 最新中文预发布，提供 Windows x64 安装器和便携 ZIP、Linux x86_64 AppImage 和 amd64 DEB；不替换 Latest |
-| `4.2.1-zh.1.dev.1` | [`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 基于[官方 4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)；尚未发布安装包 |
-| [3.18.1-rc.17](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17) | 独立的 Qt5／3.x 中文预发布，两代插件不能混用 |
+当前候选为 `4.2.1-zh.1.rc.1`，对应上游 [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) 和汉化标签 `v4.2.1-zh.1.rc.1`。
+[安装与使用](INSTALL.zh-CN.md) · [发布说明](RELEASE-4.2.1-zh.1.rc.1.md) · [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
 
-[上游 PR #1459](https://github.com/PlotJuggler/PlotJuggler/pull/1459) 是提交给官方仓库的界面汉化：基于 4.2.1 的单提交，[本仓全量 CI](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/actions/runs/46268795261/attempts/2)已通过，上游 CI 待维护者批准，尚未合并。它不包含本仓的 ArduPilot BIN 插件或安装包。
-
-默认分支 `zh-CN-4.x` 为稳定维护源码。构建版本以该分支的 [versions.env](../../versions.env) 为准。各发布包的兼容性和验收以对应 Release 为准。
+本版使用 Qt `6.12.0` 和宿主 SDK `1.2.0`。打包清单列出 Ubuntu 版的 29 个插件和 Windows 版的 27 个插件，包括 BIN `1.3.0-pj4.rc.1`、CSV `1.0.7` 和 ULog `1.1.2`。
 
 [分支规范](../BRANCHING.zh-CN.md) · [发布规范](../../RELEASING.md)
 
@@ -33,10 +27,8 @@
 4.x 是重新设计的模块化应用：界面、数据存储、脚本、插件宿主和 2D/3D 视图已分离。
 3.x 的 Qt5 插件不能直接加载；旧工程配置、发布工作流及诊断补丁没有整体合并进来。
 基准与来源的机器可读记录位于 [upstream-baseline.json](upstream-baseline.json)。
-本次保留官方 4.2.1 的 Git 祖先，合入日志存储、字段元数据、布局导入和工具提示修复；同时带入已验的 4.2.0 汉化改动，不带入发行说明或版本号。
-保留 #33 插件反馈、FFT、简繁目录、Copy-only 拖入安全保护与原有构建配置；
-具体范围和未验证项见[本轮同步记录](UPSTREAM-SYNC-20261108.md)及[此前记录](UPSTREAM-SYNC-20261107.md)。
-宿主 SDK 已升级至 1.2.0，固定插件自身的历史 SDK 来源锁不因此改写；新宿主兼容性须另行验证。4.2.1 上游浏览器插件源码移除了 `widget_log`，本分支仍保留现有的浏览器插件和 ULog 依赖锁，待替代路线通过浏览器回归再更新。
+本版保留官方 4.2.1 的提交历史和已审阅的汉化改动。宿主及随宿主编译的 BIN 使用 SDK 1.2.0。
+独立重建的外部插件沿用各自的源码和 SDK 锁，浏览器插件另行维护。
 
 ## 界面语言
 
@@ -102,9 +94,7 @@ Windows GUI 子系统、嵌入图标和重定向 CLI 的新检查针对实际 PE
 不把 LGPL 解析器静态链接到 MPL 应用，也不在运行时下载或追踪插件分支的最新内容。
 当前固定提交为 `bda1161851395ba3c7499546fdabb4269ffc8ff2`，插件版本为
 `1.3.0-pj4.rc.1`。独立插件的构建声明仍为 SDK 0.34.1；随本宿主构建时复用宿主的
-SDK 1.0.1，不改写独立仓库的 SDK 声明。对应源代码及许可证随子模块保留。
-SDK 目前没有旧版的逐字段 tooltip setter，
-原始字段说明保留在数据集元数据中；界面展示的差异见插件 `sdk4/UPSTREAM.md`。
+SDK 1.2.0。对应源代码及许可证随子模块保留，具体适配见插件 `sdk4/UPSTREAM.md`。
 
 ## 构建与回归
 
@@ -184,9 +174,5 @@ Python、中文文件名真实 BIN、实际曲线样本与视口及中英文截�
 候选不启用上游 APT/Windows 自动更新发布，不冒充上游正式发布。
 
 rc.4 原包干净环境验收区分插件清单与运行状态：Linux 包含 21 个插件，其中 ROS 2 订阅插件需要外部 ROS 安装及环境设置。无 ROS 的验收环境要求其给出明确的未安装诊断，其余 20 个插件仍须全部加载并匹配版本；不将该边界视为 ROS 功能通过。Windows 包含并验证 19 个插件。
-这些是历史已发布版本的范围，不是当前 Qt 6.12 / SDK 0.40 维护源码的完整包验收结果。
+这些是历史已发布版本的范围，不是当前 Qt 6.12 / SDK 1.2.0 维护源码的完整包验收结果。
 没有 macOS、ARM 或 WebAssembly 中文发布包；当前正式版的系统与人工视觉验证限制见 4.1.0+zh.1 Release。
-
-## 正式版修复向开发线合并
-
-本轮通过正常 Git 合并保留 `v4.1.0+zh.1` 历史，开发线使用 Qt 6.12、SDK dev.2，回移官方 #226 路径修复和 #241 空样本接口。固定来源、哈希及许可证见[SDK 来源](../../cmake/host-sdk-source.json)。

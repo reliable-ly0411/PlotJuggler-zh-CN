@@ -27,6 +27,37 @@ class ReleaseNotesConsistencyTest(unittest.TestCase):
         self.lock = json.loads((ROOT / 'packaging/localization/plugin-patches/source-lock.json')
                                .read_text(encoding='utf-8'))
 
+    def test_current_candidate_guides_match_the_package_versions(self):
+        baseline = json.loads((ROOT / 'docs/localization/upstream-baseline.json').read_text(encoding='utf-8'))
+        if baseline['status'] != 'prerelease':
+            self.skipTest('only localized release candidates use the native candidate guide')
+        candidate = baseline['localization_candidate']
+        version = self.versions['PJ_APP_VERSION']
+        self.assertEqual(version, candidate['version'])
+        self.assertEqual('v' + version, candidate['tag'])
+        self.assertEqual(version.split('-', 1)[0], baseline['upstream_release']['tag'])
+        self.assertEqual(baseline['upstream_commit'], baseline['upstream_release']['commit'])
+        doc = ROOT / 'docs/localization'
+        names = [
+            f'PlotJuggler-{version}-x86_64-zh-CN.AppImage',
+            f'plotjuggler4_{candidate["deb"].replace("~", ".")}_amd64-zh-CN.deb',
+            f'PlotJuggler-{version}-Windows-x64-portable-zh-CN.zip',
+            f'PlotJuggler-{version}-Windows-x64-zh-CN.exe',
+        ]
+        sections = ['版本与来源', '本版改动', '下载与校验', '安装与使用', '测试结果', '已知问题与备注']
+        for path in [ROOT / 'README.md', doc / 'INSTALL.zh-CN.md', doc / f'RELEASE-{version}.md']:
+            with self.subTest(path=path.name):
+                text = path.read_text(encoding='utf-8')
+                self.assertTrue(text.startswith(f'# PlotJuggler {version} · '))
+                self.assertEqual(re.findall(r'^## (.+)$', text, re.M)[:len(sections)], sections)
+                for item in [*names, candidate['tag'], baseline['upstream_commit'],
+                             baseline['upstream_release']['url'], 'SHA256SUMS.txt']:
+                    self.assertIn(item, text)
+                self.assertNotRegex(text, r'https://github\.com/PlotJuggler/PlotJuggler/(?:issues|pull)/')
+        guide = (doc / 'INSTALL.zh-CN.md').read_text(encoding='utf-8')
+        self.assertIn(candidate['deb'], guide)
+        self.assertIn(candidate['ifw'], guide)
+
     def test_catalog_counts_are_current(self):
         root = ET.parse(ROOT / 'pj_app/translations/plotjuggler4_zh_CN.ts').getroot()
         active = [m for m in root.findall('.//message') if
