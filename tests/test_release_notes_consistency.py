@@ -5,6 +5,7 @@ import ast
 import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -27,6 +28,23 @@ class ReleaseNotesConsistencyTest(unittest.TestCase):
         self.lock = json.loads((ROOT / 'packaging/localization/plugin-patches/source-lock.json')
                                .read_text(encoding='utf-8'))
 
+    def test_upstream_readme_follows_the_local_introduction(self):
+        baseline = json.loads((ROOT / 'docs/localization/upstream-baseline.json').read_text(encoding='utf-8'))
+        ref = baseline['upstream_commit'] + ':README.md'
+        if not (ROOT / '.git').exists():
+            self.skipTest('a source archive has no upstream Git objects')
+        if subprocess.check_output(['git', 'rev-parse', '--is-shallow-repository'], cwd=ROOT).strip() == b'true':
+            self.skipTest('the upstream baseline may be missing from a shallow clone')
+        upstream = subprocess.check_output(['git', 'show', ref], cwd=ROOT).decode('utf-8')
+        pages = [ROOT / 'README.md']
+        if baseline['status'] == 'prerelease':
+            pages.append(ROOT / f"README-{baseline['localization_candidate']['version']}.md")
+        for page in pages:
+            with self.subTest(page=page.name):
+                intro, separator, body = page.read_text(encoding='utf-8').partition('\n---\n\n')
+                self.assertTrue(intro and separator)
+                self.assertEqual(body, upstream)
+
     def test_current_candidate_guides_match_the_package_versions(self):
         baseline = json.loads((ROOT / 'docs/localization/upstream-baseline.json').read_text(encoding='utf-8'))
         if baseline['status'] != 'prerelease':
@@ -45,7 +63,9 @@ class ReleaseNotesConsistencyTest(unittest.TestCase):
             f'PlotJuggler-{version}-Windows-x64-zh-CN.exe',
         ]
         sections = ['版本与来源', '本版改动', '下载与校验', '安装与使用', '测试结果', '已知问题与备注']
-        for path in [ROOT / 'README.md', doc / 'INSTALL.zh-CN.md', doc / f'RELEASE-{version}.md']:
+        readme = ROOT / f'README-{version}.md'
+        install = doc / f'INSTALL-{version}.md'
+        for path in [readme, install, doc / f'RELEASE-{version}.md']:
             with self.subTest(path=path.name):
                 text = path.read_text(encoding='utf-8')
                 self.assertTrue(text.startswith(f'# PlotJuggler {version} · '))
@@ -54,7 +74,18 @@ class ReleaseNotesConsistencyTest(unittest.TestCase):
                              baseline['upstream_release']['url'], 'SHA256SUMS.txt']:
                     self.assertIn(item, text)
                 self.assertNotRegex(text, r'https://github\.com/PlotJuggler/PlotJuggler/(?:issues|pull)/')
-        guide = (doc / 'INSTALL.zh-CN.md').read_text(encoding='utf-8')
+        # Branch navigation and the per-version guides serve different readers.
+        home = (ROOT / 'README.md').read_text(encoding='utf-8').partition('\n---\n\n')[0]
+        self.assertEqual(home.splitlines()[0], '# PlotJuggler 中文版 · 非官方 4.x 分支')
+        for item in ['## 下载与安装中文版', 'zh-CN-4.x-dev', '/releases/latest',
+                     readme.name, install.name, f'RELEASE-{version}.md',
+                     candidate['tag'], baseline['upstream_commit'], baseline['upstream_release']['url']]:
+            self.assertIn(item, home)
+        for filename in [*names, 'SHA256SUMS.txt']:
+            self.assertIn(f"/releases/download/{candidate['tag']}/{filename}", home)
+        self.assertNotRegex(home, r'https://github\.com/PlotJuggler/PlotJuggler/(?:issues|pull)/')
+        self.assertIn(install.name, (doc / 'INSTALL.zh-CN.md').read_text(encoding='utf-8'))
+        guide = install.read_text(encoding='utf-8')
         self.assertIn(candidate['deb'], guide)
         self.assertIn(candidate['ifw'], guide)
 
