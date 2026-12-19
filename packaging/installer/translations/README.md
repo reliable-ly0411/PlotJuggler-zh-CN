@@ -36,7 +36,7 @@ The downstream Traditional Chinese standard IFW dictionary preserves all 700
 source entries from IFW 4.10.0 and was carried from repository commit
 44ff7fce17e8f07229bf695c7f247f2e86cdcb97. Keep this modified TS source, the upstream
 license and corresponding source notice with redistribution. The separate
-component dictionary covers 14 PlotJuggler installer messages. Neither changes
+component dictionary covers 9 PlotJuggler installer messages. Neither changes
 the application's own language or translations.
 
 The normal installer still has two choices. To stage the third choice explicitly,

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# Runs only for the explicitly confirmed GUI same-directory replacement.
+# Test fixture cleanup only. Never embedded in the production installer.
 # No cleanup on failure: a late old uninstaller must never race a new install.
 param([string]$TargetPath, [switch]$FunctionsOnly)
 $ErrorActionPreference = 'Stop'

@@ -2,11 +2,9 @@
 # SPDX-License-Identifier: MPL-2.0
 # Move the browser build's pj-official-plugins pin (cmake/PjWasmDependencies.cmake) to <ref>: a branch,
 # a tag or a full commit sha (default main). The ref is resolved to a full sha, its codeload archive is
-# downloaded and checked to be a gzip tar, and the URL and URL_HASH lines of the pj_official_plugins
-# FetchContent_Declare are rewritten. Prints "<old sha> <new sha>" on stdout, the two equal when the pin
-# already is at <ref> (nothing is downloaded or written then). Any failure exits non-zero with the file
-# untouched. The archive must be requested by the FULL sha: a short sha yields a different archive and hash.
-# Run by .github/workflows/wasm-plugins-pin.yml; needs bash, git, curl, tar, sha256sum, sed.
+# downloaded and checked before updating the CMake and compatibility pins. Prints "<old sha> <new sha>"
+# on stdout, the two equal when the pin is already at <ref> (nothing is downloaded or written then).
+# A short sha yields a different archive prefix and hash. Requires Python 3 for the JSON and tar records.
 set -euo pipefail
 
 REPO=PlotJuggler/pj-official-plugins
@@ -15,7 +13,8 @@ cmake="$(cd "$(dirname "$0")/.." && pwd)/cmake/PjWasmDependencies.cmake"
 
 die() { echo "bump_wasm_plugins: $*" >&2; exit 1; }
 
-old="$(grep -oE "${REPO}/tar\.gz/[0-9a-f]{40}" "${cmake}" | cut -d/ -f4 || true)"
+record="$(dirname "${cmake}")/../packaging/localization/plugin-patches/compatibility-candidates/provenance.json"
+old="$(sed -nE 's/^set\(_pj_official_plugins_commit ([0-9a-f]{40})\)$/\1/p' "${cmake}")"
 [[ ${old} =~ ^[0-9a-f]{40}$ ]] || die "expected exactly one ${REPO} pin in ${cmake}"
 
 if [[ ${ref} =~ ^[0-9a-f]{40}$ ]]; then
@@ -46,15 +45,40 @@ work="$(mktemp -d)"
 trap 'rm -rf "${work}"' EXIT
 url="https://codeload.github.com/${REPO}/tar.gz/${new}"
 curl -fsSL --retry 3 --max-time 300 -o "${work}/pin.tar.gz" "${url}" || die "download of ${url} failed"
-tar -tzf "${work}/pin.tar.gz" >/dev/null 2>&1 || die "${url} is not a gzip tar archive"
 hash="$(sha256sum "${work}/pin.tar.gz" | cut -d' ' -f1)"
 
-sed -e '/FetchContent_Declare(pj_official_plugins/,/)/{
-  s#^\([[:space:]]*URL \).*#\1'"${url}"'#
+sed -e "s/^set(_pj_official_plugins_commit ${old})$/set(_pj_official_plugins_commit ${new})/" \
+    -e '/FetchContent_Declare(pj_official_plugins/,/)/{
   s#^\([[:space:]]*URL_HASH SHA256=\).*#\1'"${hash}"'#
 }' "${cmake}" >"${work}/new.cmake"
 [[ "$(diff "${cmake}" "${work}/new.cmake" | grep -c '^[<>]' || true)" -eq 4 ]] ||
-  die "expected to rewrite exactly the URL and URL_HASH lines of pj_official_plugins"
+  die "expected to rewrite exactly the commit and URL_HASH lines of pj_official_plugins"
 
+python3 - "${record}" "${work}/pin.tar.gz" "${old}" "${new}" >"${work}/new.json" <<'PYTHON'
+import hashlib
+import json
+import sys
+import tarfile
+from pathlib import Path
+
+record, archive, old, new = sys.argv[1:]
+data = json.loads(Path(record).read_text(encoding="utf-8"))
+pin = data["wasm_adopted_upstream"]
+if pin["commit"] != old or not pin["files_sha256"]:
+    sys.exit("browser plugin provenance does not match the current pin")
+with tarfile.open(archive, "r:gz") as tar:
+    for path in pin["files_sha256"]:
+        try:
+            member = tar.getmember(f"pj-official-plugins-{new}/{path}")
+        except KeyError:
+            sys.exit(f"missing browser plugin file: {path}")
+        if not member.isfile():
+            sys.exit(f"expected a regular file: {path}")
+        pin["files_sha256"][path] = hashlib.sha256(tar.extractfile(member).read()).hexdigest()
+pin["commit"] = new
+print(json.dumps(data, indent=2))
+PYTHON
+
+cat "${work}/new.json" >"${record}"
 cat "${work}/new.cmake" >"${cmake}"
 echo "${old} ${new}"

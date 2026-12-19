@@ -30,6 +30,7 @@
 #include "../../../cmake/test_mains/pj_test_managed_profile.h"
 #include "FileLoader.h"
 #include "pj_datastore/reader.hpp"
+#include "pj_test_audit.h"
 
 namespace pj_app_test {
 
@@ -185,6 +186,7 @@ inline void flushQueuedEvents(int passes = 3) {
     ::testing::InitGoogleTest(&argc, argv);                                              \
     PJ_TEST_INITIALIZE_PRIVATE_HKCU                                                      \
     PJ_TEST_INITIALIZE_MANAGED_PROFILE                                                   \
+    pj_test::enableRuntimeAudits();                                                      \
     QApplication app(argc, argv);                                                        \
     QCoreApplication::setOrganizationName(QStringLiteral("PJ4Tests"));                   \
     QCoreApplication::setApplicationName(QStringLiteral(app_name));                      \

@@ -80,11 +80,16 @@ PlotJuggler 4 is an extensible, performant and open-source multi-modal visualiza
 Explore recorded or live data, compare test runs, and analyze and transform your data,
 in a single application.
 
+**[Try it in your browser](https://app.plotjuggler.io): no install, no account.** It is the same
+multi-threaded C++ application, compiled to WebAssembly and rendering with hardware acceleration
+(WebGL2), in a download around 17 MB. Your files are opened in the browser tab and stay on your machine.
+Open one of the sample datasets to see it in action, or drop in your own file.
+
 <!-- Original screenshots: https://plotjuggler.io/videos/pj-scene3D-800.jpg,
      https://plotjuggler.io/videos/pj-plotting-800.jpg,
      https://plotjuggler.io/videos/pj-waymo-800.jpg. -->
 
-![Robot model, camera feeds, depth images and joint torque plots in a shared PJ4 workspace](docs/images/workspace.jpg)
+![Robot model, camera feeds, depth images and joint torque plots in a shared PJ4 workspace](docs/images/anymal.png)
 
 ### From data to insight
 
@@ -140,11 +145,71 @@ Need a custom integration? Build a loader, streamer, parser or toolbox with the
 [plugin SDK](https://github.com/PlotJuggler/plotjuggler_sdk), or start from the
 [official plugins](https://github.com/PlotJuggler/pj-official-plugins).
 
+### Claude Code and Codex plugins
+
+The [PlotJuggler agent plugin](https://github.com/PlotJuggler/plotjuggler-agent)
+lets Claude Code and Codex open your logs, read and compute over signals, create
+derived series and markers, build plots and 3D scenes, and take screenshots.
+
+Claude Code:
+
+```bash
+claude plugin marketplace add PlotJuggler/plotjuggler-agent
+claude plugin install plotjuggler@plotjuggler
+```
+
+Codex:
+
+```bash
+codex plugin marketplace add PlotJuggler/plotjuggler-agent
+codex plugin add plotjuggler@plotjuggler
+```
+
+Then ask, for example: *"Open ~/logs/run3.mcap in PlotJuggler and plot the wheel speeds."*
+
+> Required version 4.2 or higher.
+
 ## 官方英文版与源码构建
 
-以下为上游发行渠道。中文版仅通过本仓库的发布页提供，系统要求以实际下载包为准。
+以下内容介绍上游的体验和安装渠道。中文版请使用本文开头列出的汉化标签和附件。
 
-### Any Linux distribution (AppImage)
+### In your browser
+
+Open [app.plotjuggler.io](https://app.plotjuggler.io) in Chrome or Edge 91+, Firefox 89+ or Safari 16.4+,
+on any operating system. Nothing to install.
+
+### Desktop
+
+Every desktop build is attached to the
+[latest release](https://github.com/PlotJuggler/PlotJuggler/releases/latest).
+Pick the one that fits your system.
+
+#### Windows
+
+Download `PlotJuggler-<version>-Windows-x64.exe` from the
+[latest release](https://github.com/PlotJuggler/PlotJuggler/releases/latest)
+and run it.
+
+To run it without installing, download
+`PlotJuggler-<version>-Windows-x64-portable.zip` instead, extract it anywhere
+and start `bin\PlotJuggler4.exe`.
+
+#### macOS (Apple Silicon)
+
+Download `PlotJuggler-<version>-macOS-arm64.dmg` from the
+[latest release](https://github.com/PlotJuggler/PlotJuggler/releases/latest),
+open it, and drag `PlotJuggler.app` into `Applications` (macOS 14+ on Apple Silicon).
+
+#### Debian and Ubuntu (apt repository)
+
+Recommended on Ubuntu 22.04+ and Debian 12+: add the apt repository once, and
+future releases arrive with `sudo apt upgrade`.
+
+```bash
+curl -fsSL https://apt.plotjuggler.io/pj4_install.sh | sudo sh
+```
+
+#### Any Linux distribution (AppImage)
 
 Download `PlotJuggler-<version>-x86_64.AppImage` from the
 [latest release](https://github.com/PlotJuggler/PlotJuggler/releases/latest),
@@ -157,7 +222,12 @@ chmod +x PlotJuggler-*-x86_64.AppImage
 
 It needs glibc 2.35 or newer (Ubuntu 22.04 and later, or equivalent).
 
-### Conda and pixi
+#### Snap
+
+See [snap packaging](packaging/snap/README.md) for build, installation and testing
+instructions.
+
+#### Conda and pixi
 
 The `plotjuggler4` package on the
 [prefix.dev `plotjuggler` channel](https://prefix.dev/channels/plotjuggler)
@@ -175,12 +245,7 @@ For the code layout, the conventions and what CI checks on a pull request, see t
 
 ## License
 
-The desktop application is released under the [Mozilla Public License 2.0](LICENSE).
-The upstream WebAssembly bundle has separate GPL-3.0 distribution requirements; see
-[WebAssembly deployment](docs/WASM_DEPLOYMENT.md).
-Third-party dependencies retain their own licenses. PlotJuggler and its original capabilities
-are developed by the [upstream project and contributors](https://github.com/PlotJuggler/PlotJuggler).
-The ArduPilot DataFlash loader derives from
-[ArduPilot/plotjuggler-apbin-plugins](https://github.com/ArduPilot/plotjuggler-apbin-plugins)
-and retains LGPL-3.0-only as a separate shared plugin. The SDK and bundled components
-retain their respective licenses; see the package license notices for distribution details.
+Released under the [Mozilla Public License 2.0](LICENSE).
+The browser build at app.plotjuggler.io is distributed under GPL-3.0, because it statically links
+Qt's GPL-3.0 WebAssembly plugin.
+Third-party dependencies retain their own licenses.

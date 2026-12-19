@@ -21,6 +21,7 @@ packaging/installer/
 ├── config.xml                                     # installer identity — version tokenised as __PJ_VERSION__
 ├── build_windows_installer.ps1                    # staging + binarycreator orchestrator (run on Windows)
 ├── build_windows_portable.ps1                     # ZIP of the staged payload
+├── publish_update_repo.ps1                        # publishes IFW online update repository metadata
 └── packages/
     └── io.plotjuggler.application/
         └── meta/
@@ -44,8 +45,9 @@ the same convention the Linux AppImage uses (`bin` beside `lib`):
 ```
 <TargetDir>/                         # @ApplicationsDirX64@/PlotJuggler4
 ├── bin/
-│   ├── PlotJuggler4.exe             # + Qt DLLs, Qt plugins, MSVC runtime, FFmpeg, CPython (+ Lib/, DLLs/, ._pth)
+│   ├── PlotJuggler4.exe             # + pj-plugin-check.exe, Qt DLLs, Qt plugins, MSVC runtime, FFmpeg, CPython (+ Lib/, DLLs/, ._pth)
 │   └── platforms/ …
+├── licenses/                        # license_mpl.txt, license_lgpl.txt, THIRD_PARTY_NOTICES.txt
 └── lib/plotjuggler/plugins/         # verified published plugins; app resolves bin/../lib/plotjuggler/plugins
     └── <registry-id>/
         ├── manifest.json
@@ -60,18 +62,14 @@ modules there too.
 
 ## Prerequisites on the Windows build host
 
-- **PJ4 already built** (Release) with CPython enabled:
+- **PJ4 already built** (Release) with CPython enabled (via `.\build.bat` or `.\build.bat --minimal`; `conanfile.txt`
+  already sets `cpython/*:shared=True` so `python3XX.dll` is built):
   ```powershell
-  conan install . --output-folder=build --build=missing `
-      -s build_type=Release -s compiler.cppstd=20 `
-      -o "cpython/*:shared=True"
-  cmake --preset ... ; cmake --build build --config Release
+  .\scripts\windows\install_qt6.ps1
+  .\build.bat --minimal
   ```
-  The `cpython/*:shared=True` override matches Windows CI and produces
-  `python3XX.dll` — the local default is static on MSVC and the installer
-  would then fail to find the runtime.
 - **The `msvc2022_64` Qt kit of `PJ_QT_VERSION`** (`versions.env`) — for `windeployqt.exe`. Auto-detected under `.qt`
-  (the `scripts/install_qt6.sh` / aqt layout); otherwise pass `-QtDir`.
+  (the `scripts/windows/install_qt6.ps1` / aqt layout); otherwise pass `-QtDir`.
 - **Qt Installer Framework tools** — for `binarycreator.exe`. Install via the Qt
   Maintenance Tool, or `aqt install-tool --outputdir .qt windows desktop tools_ifw`.
   Auto-detected next to `-QtDir` (aqt `.qt\Tools`) and under `C:\Qt\Tools`.
@@ -82,11 +80,11 @@ modules there too.
 
 ## Conan packages in CI
 
-The Windows CI and release workflows install with `-r=plotjuggler-conan -r=conancenter`
-(`scripts/configure_conan_remote.sh` registers the first; anonymous read is enough), keep
-`~/.conan2` in the Actions cache keyed on `conanfile.txt` and `conan.lock` (the "Compute Conan
-cache key" step of `windows-ci.yml`), and build from source what neither remote has. No
-workflow uploads Conan packages, so no JFrog credential is configured.
+The Windows CI and release workflows install with `-r=conancenter -r=plotjuggler-conan`
+(`scripts/configure_conan_remote.sh` registers the second, which serves what ConanCenter lacks;
+anonymous read is enough), keep `~/.conan2` in the Actions cache keyed on `conanfile.txt` and
+`conan.lock` (the "Compute Conan cache key" step of `windows-ci.yml`), and build from source what
+neither remote has. No workflow uploads Conan packages, so no JFrog credential is configured.
 
 ## Usage
 
@@ -169,12 +167,15 @@ artifacts; version-tag builds attach both to the GitHub Release.
 
 ## Install-time behaviour
 
-- **Per-user install by default** — the wizard offers `%LOCALAPPDATA%\PlotJuggler4`
-  and does not call `gainAdminRights()`. Corporate machines that block UAC
-  prompts install without an escalation dialog. Admin-write locations still
-  work; the user just picks one.
-- **Replace-existing** — if the target directory already contains a PJ4
-  install, the wizard **asks before** running `maintenancetool purge`.
+- **Install directory** — the wizard offers `Program Files\PlotJuggler4`
+  (`@ApplicationsDirX64@` in `config.xml`), which needs elevation; the installer
+  asks for it when it writes there. The user can pick another directory.
+- **Existing install** — if the target directory already contains a PJ4 install,
+  the wizard refuses it and tells the user to uninstall first (Settings > Apps,
+  or `maintenancetool.exe`, "Remove all components"). It does not run
+  `maintenancetool purge` itself: started from the unelevated installer, the purge
+  aborts under Program Files yet exits 0, and installing over the old tree left its
+  files and a second Add/Remove Programs entry (IFW 4.7, Windows 11 with UAC).
 - **Shortcuts** — Start Menu and Desktop link to `PlotJuggler4.exe`.
 
 ## Remote updates (maintenance tool)
@@ -229,7 +230,7 @@ already cached.
 
 The maintenance tool runs the component's `installscript.qs` too, so anything
 there that only makes sense for a first install (the target-directory page,
-the replace-existing-installation prompt) must return early unless
+the existing-installation check) must return early unless
 `installer.isInstaller()`; during an update, `TargetDir` is the installation
 being updated.
 
@@ -277,7 +278,7 @@ the same rule for the same reason.)
 
 ## Chinese component pages
 
-Custom directory, replacement-confirmation and shortcut text use `qsTranslate`
+Custom directory, manual removal guidance and shortcut text use `qsTranslate`
 with the `PlotJugglerInstaller` context. The build compiles `meta/zh_CN.ts` using
 the pinned Qt `lrelease`; `package.xml` loads that catalog for Chinese locales.
 IFW standard pages use its bundled translations. License originals are unchanged.

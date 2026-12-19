@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Isolated synthetic IFW install -> production replacement slot -> uninstall.
+"""Isolated synthetic IFW install -> target refusal -> guarded cleanup -> reinstall.
 
 Not a full application acceptance test. Never point this at an existing install.
 Failures retain the unique fixture root; no manual target deletion or retry.
@@ -109,7 +109,7 @@ def checked_process(argv, output, environment, timeout=180, allowed=(0,)):
     content = output.read_text(encoding='utf-8', errors='replace')
     # Fixed phase names and error categories only, never raw argv or host data.
     print('UPGRADE_PROCESS:' + output.stem + ':exit=' + str(code), flush=True)
-    for marker in re.findall(r'\b(?:UPGRADE_CONTROLLER:(?:guard-failed|introduction|target|components|start-menu|ready|installed|finished)|PJ_REPLACEMENT_(?:VERIFIED|BLOCKED:(?:identity|start|wait|residual|supervisor-result)))\b', content):
+    for marker in re.findall(r'\bUPGRADE_CONTROLLER:(?:guard-failed|introduction|blocked|target|components|start-menu|ready|installed|finished)\b', content):
         print(marker, flush=True)
     if 'UPGRADE_CONTROLLER:guard-failed' in content:
         raise AssertionError('Synthetic controller guard failed; not a production refusal: ' + output.stem)
@@ -149,8 +149,10 @@ def validate_records(records, config, fixture, controller, parse_argv=None, refu
     expected = ['introduction', 'target', 'components', 'start-menu', 'ready', 'installed', 'finished']
     kinds = [row['kind'] for row in records]
     if refused:
-        if not kinds or kinds[0] != 'introduction' or 'target' not in kinds or any(kind not in expected[:3] for kind in kinds):
-            raise AssertionError('Refused replacement reached an unexpected page')
+        if kinds != ['introduction', 'blocked']:
+            raise AssertionError('Existing installation did not block the target page')
+        if not all(row['targetPresent'] and row['toolPresent'] and row['oldKeyPresent'] for row in records):
+            raise AssertionError('Refusal must preserve the registered installation')
     elif kinds != expected:
         raise AssertionError('Unexpected synthetic upgrade page/finish sequence')
     if len({row['pid'] for row in records}) != 1:
@@ -222,55 +224,58 @@ def probe_upgrade(creator, translations, powershell, stage_inputs):
         baseline_hash = hashlib.sha256(Path(config['tool']).read_bytes()).hexdigest()
         print('UPGRADE: old synthetic receipt and exact current-user UUID/tool identity verified', flush=True)
         template = (ROOT / 'scripts/windows_installer_upgrade.qs.in').read_text(encoding='utf-8')
-        for mode in ('refuse-duplicate', 'replace'):
+        expected_links = [paths['userMenu'] / paths['group'] / 'PlotJuggler 4 zh-CN.lnk',
+                          paths['desktop'] / 'PlotJuggler 4 zh-CN.lnk']
+        original_links = [link.read_bytes() for link in expected_links]
+
+        def uninstall_fixture(label):
+            output = checked_process([powershell, '-NoProfile', '-NonInteractive', '-File',
+                                      ROOT / 'packaging/installer/replacement_guard.ps1', '-TargetPath', paths['target']],
+                                     root / (label + '-uninstall.log'), environment)
+            if output.strip() != 'PJ_REPLACEMENT_OK' or paths['target'].exists() or any(registrations(i) for i in identifiers):
+                raise AssertionError('Synthetic uninstall did not fully complete')
+            if any(link.exists() for link in expected_links):
+                raise AssertionError('Synthetic shortcuts survived uninstall')
+
+        for mode in ('refuse-duplicate', 'refuse-existing', 'reinstall'):
             if mode == 'refuse-duplicate':
                 create_duplicate(duplicate_uuid, baseline[0])
-            elif registrations(old_uuid) != baseline or registrations(new_uuid):
-                raise AssertionError('Fixture identities changed before positive replacement')
+            if registrations(old_uuid) != baseline or registrations(new_uuid):
+                raise AssertionError('Fixture identities changed before next probe')
+            if mode == 'reinstall':
+                if registrations(duplicate_uuid):
+                    raise AssertionError('Negative-control UUID remains')
+                uninstall_fixture('old')
             controller = root / (mode + '.qs')
             log = root / (mode + '.jsonl')
             run_config = dict(config, mode=mode, log=str(log))
             controller.write_text(template.replace('__UPGRADE_CONFIG__', json.dumps(run_config, ensure_ascii=True)), encoding='utf-8')
-            output = checked_process([new, '--verbose', '--lang', 'en_US', '--cache-path', config['cache'],
-                                      '--script', controller, *fixture_values(paths, new_uuid)],
-                                     root / (mode + '.log'), environment, allowed=(0, 1, 3) if mode == 'refuse-duplicate' else (0,))
+            checked_process([new, '--verbose', '--lang', 'en_US', '--cache-path', config['cache'],
+                             '--script', controller, *fixture_values(paths, new_uuid)],
+                            root / (mode + '.log'), environment, allowed=(0,) if mode == 'reinstall' else (0, 1, 3))
             records = [json.loads(line) for line in log.read_text(encoding='utf-8-sig').splitlines() if line]
-            if mode == 'refuse-duplicate':
-                if 'PJ_REPLACEMENT_BLOCKED:identity' not in output or 'PJ_REPLACEMENT_VERIFIED' in output:
-                    raise AssertionError('Ambiguous UUID did not fail closed in the production slot')
-                validate_records(records, run_config, new, controller, refused=True)
+            validate_records(records, run_config, new, controller, refused=mode != 'reinstall')
+            if mode != 'reinstall':
                 if (registrations(old_uuid) != baseline or registrations(new_uuid) or
                     receipt.read_text(encoding='utf-8') != config['oldReceipt'] or
-                    hashlib.sha256(Path(config['tool']).read_bytes()).hexdigest() != baseline_hash):
-                    raise AssertionError('Refused replacement modified the old fixture')
-                delete_duplicate(duplicate_uuid, baseline[0])
-                print('UPGRADE: real production slot rejected ambiguous UUID and preserved old fixture', flush=True)
-            else:
-                if output.count('PJ_REPLACEMENT_VERIFIED') != 1 or 'PJ_REPLACEMENT_BLOCKED' in output:
-                    raise AssertionError('Production replacement supervisor did not verify cleanup')
-                validate_records(records, run_config, new, controller)
+                    hashlib.sha256(Path(config['tool']).read_bytes()).hexdigest() != baseline_hash or
+                    [link.read_bytes() for link in expected_links] != original_links or list(paths['allMenu'].rglob('*.lnk'))):
+                    raise AssertionError('Refusal modified the old fixture')
+                if mode == 'refuse-duplicate':
+                    delete_duplicate(duplicate_uuid, baseline[0])
+                print('UPGRADE: target blocked, old fixture preserved: ' + mode, flush=True)
         if not Path(config['cache']).is_dir():
             raise AssertionError('Explicit new fixture cache was not created')
         if registrations(old_uuid) or registrations(duplicate_uuid):
-            raise AssertionError('Old or negative-control UUID survived replacement')
+            raise AssertionError('Old or negative-control UUID survived manual uninstall')
         validate_registration(registrations(new_uuid), paths['target'])
         if receipt.read_text(encoding='utf-8') != config['newReceipt']:
             raise AssertionError('New synthetic receipt missing')
-        expected_links = [paths['userMenu'] / paths['group'] / 'PlotJuggler 4 zh-CN.lnk',
-                          paths['desktop'] / 'PlotJuggler 4 zh-CN.lnk']
         if not all(link.is_file() for link in expected_links) or list(paths['allMenu'].rglob('*.lnk')):
             raise AssertionError('Synthetic shortcuts did not stay in current-user fixture roots')
-        print('UPGRADE: production purge/contained cleanup preceded new receipt, UUID and isolated shortcuts', flush=True)
-        # Final cleanup only, never before the production replacement slot.
-        output = checked_process([powershell, '-NoProfile', '-NonInteractive', '-File',
-                                  ROOT / 'packaging/installer/replacement_guard.ps1', '-TargetPath', paths['target']],
-                                 root / 'final-uninstall.log', environment)
-        if output.strip() != 'PJ_REPLACEMENT_OK' or paths['target'].exists() or any(registrations(i) for i in identifiers):
-            raise AssertionError('Final synthetic uninstall did not fully complete')
-        if any(link.exists() for link in expected_links):
-            raise AssertionError('Synthetic shortcuts survived final uninstall')
+        uninstall_fixture('final')
         complete = True
-        print('PASS: synthetic IFW continuous replacement and cleanup only; full application acceptance remains separate', flush=True)
+        print('PASS: synthetic IFW refusal, guarded uninstall and reinstall only; full application acceptance remains separate', flush=True)
     finally:
         if complete:
             shutil.rmtree(root)  # All installation processes and their jobs finished naturally.

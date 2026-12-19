@@ -215,7 +215,9 @@ jobs:
           set -euo pipefail
           conan profile detect --force
           scripts/configure_conan_remote.sh
-          conan install . --output-folder=build --build=missing -r=plotjuggler-conan -r=conancenter \
+          # luau: ConanCenter's Release binary is not PIC (no fPIC option); -fPIC in
+          # its package_id makes Conan build it instead. Same flags as build.sh.
+          conan install . --output-folder=build --build=missing -r=conancenter -r=plotjuggler-conan \
             --lockfile=conan.lock --lockfile-partial \
             -s build_type=RelWithDebInfo -s compiler.cppstd=20
 

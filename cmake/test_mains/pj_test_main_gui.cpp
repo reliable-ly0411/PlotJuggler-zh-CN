@@ -21,6 +21,7 @@
 #include <QWindow>
 #include <clocale>
 
+#include "pj_test_audit.h"
 #if defined(Q_OS_WIN) && defined(PJ_TEST_PRIVATE_HKCU)
 #include "pj_test_windows_registry.h"
 #endif
@@ -79,6 +80,7 @@ int main(int argc, char** argv) {
     qputenv("PJ_SCENE3D_SOFTWARE_HDR", "1");
   }
   QStandardPaths::setTestModeEnabled(true);
+  pj_test::enableRuntimeAudits();
   ::testing::InitGoogleTest(&argc, argv);
   // ctest discovery (--gtest_list_tests) only needs the case names: answer it
   // before Qt starts, because a cold fontconfig cache can push QApplication

@@ -1,54 +1,35 @@
-# Windows zh-CN installer: language and identity
+# Windows 汉化安装器
 
-Development changes after rc2; this document does not announce a new release.
+## 安装与升级
 
-Output filenames carry `-zh-CN.exe`; development builds also include their source commit.
+安装包文件名以 `-zh-CN.exe` 结尾，开发快照还会标明源码提交。默认安装目录为
+`%LOCALAPPDATA%\PlotJuggler4-zh-CN`，开始菜单组、快捷方式和组件显示名带有
+`zh-CN`。安装程序不会自动卸载或迁移上游版本。组件标识继续使用
+`io.plotjuggler.application`。构建时可显式覆盖 `-NameSuffix`，默认值为 `-zh-CN`。
 
-## Chinese installer and language switching
+从上游 4.2.2 起，图形安装程序检测到目标目录中的 `maintenancetool.exe` 时会禁用“下一步”。
+可选择其他空目录，或先通过 Windows 设置卸载旧版，也可运行旧目录中的维护工具并选择
+“移除所有组件”。等待卸载完成后重新运行安装程序。请勿在安装目录存放个人文件，卸载时会清空该目录。
+若离开目录页时发现维护工具刚刚出现，安装程序会关闭。维护模式和命令行不经过此目录页。
 
-The development application's new `zh_TW` interface is independent of this
-installer. The wizard and maintenance tool remain Simplified Chinese / English;
-after installation select 繁體中文（台灣） in application Preferences, or run
-`PlotJuggler4.exe --language zh_TW`. No installer Traditional Chinese coverage,
-new package identity, installation path migration, or new release is implied.
-See [multilingual development scope](../../docs/localization/MULTILINGUAL.zh-CN.md).
+## 选择语言
 
-The installer, component display name, Start Menu group and shortcuts carry
-`zh-CN`. The default folder is ASCII-named `PlotJuggler4-zh-CN`; no existing
-upstream installation is silently removed or migrated. The canonical IFW
-component identifier remains `io.plotjuggler.application` so maintenance data
-retains its identity. `-NameSuffix` defaults to `-zh-CN` and can be overridden explicitly.
+默认安装向导和维护工具支持简体中文和英语，初始语言跟随系统区域设置。欢迎页之后可选择语言并重启向导。
+若系统策略限制 Windows PowerShell 或 CIM，请关闭向导，手动运行
+`installer.exe --lang zh_CN` 或 `installer.exe --lang en_US`，将文件名换成实际安装包名称。
+维护工具同样支持这两个参数。
 
-Packaging requires **Qt Installer Framework 4.10.0 or newer**. The automatic tool helper
-pins 4.10.0, whose
-`--lang` behavior is used. Standard wizard and Qt dialog translations are
-explicitly embedded with `binarycreator -r`, not assumed to exist in IFW's
-precompiled runtime. See [catalog provenance and licensing](translations/README.md).
-The 700-message standard catalog and the component's custom directory/replacement
-catalog are compiled with the selected Qt kit's `lrelease`.
+应用程序语言独立于安装器。安装后可在偏好设置中选择“繁體中文（台灣）”，也可运行
+`PlotJuggler4.exe --language zh_TW`。安装器的繁体中文选项只用于单独的试验包。
+参见[多语言开发说明](../../docs/localization/MULTILINGUAL.zh-CN.md)。
 
-The page immediately after the welcome page exposes 简体中文 / English and a bilingual restart button.
-Selection restarts the same executable with `--lang zh_CN` or `--lang en_US`,
-before installation or directory selection. A detached Windows PowerShell
-process waits for the synchronously verified parent PID to exit before relaunching, avoiding IFW's
-single-instance lock. It has a 30-second bound and does not install, purge,
-accept licenses or elevate privileges. Repeated clicks are disabled immediately.
-The initial language follows the OS locale, as does standard IFW behavior.
-A synchronous PowerShell/CIM probe runs before closing the wizard; a failed
-probe reports the manual alternative and leaves the wizard open. Newer IFW
-versions may add standard strings absent from the pinned 4.10.0 catalog and
-require renewed standard-page translation review; they are not silently
-claimed to have the candidate toolchain's exact coverage.
+切换语言时，向导先通过 PowerShell 和 CIM 确认父进程标识，失败时显示手动操作方式并保留当前窗口。
+确认成功后，独立的 PowerShell 进程最多等待 30 秒，在旧进程退出后用新语言参数重启同一安装程序，
+避免触发单实例锁。按钮会立即禁用以防重复点击。此过程不安装、不卸载、不接受许可协议，也不请求提升权限。
 
-On machines whose policy blocks Windows PowerShell or CIM, close the wizard
-and run `installer.exe --lang zh_CN` or `installer.exe --lang en_US` manually.
-The same options select the maintenance tool's language. No sidecar launcher is
-needed. Component pages also implement IFW's `retranslateUi` hook.
-
-Windows validation must cover language-page restart both ways, subsequent standard
-and custom pages, Back/Cancel, maintenance mode and a path containing spaces
-and an apostrophe. Catalog/unit checks on Linux do not constitute that GUI
-acceptance. License agreement originals remain unchanged.
+构建器用选定 Qt 工具链的 `lrelease` 编译 700 条标准译文和组件译文，通过
+`binarycreator -r` 嵌入向导和 Qt 对话框翻译资源。升级 IFW 后如新增标准字符串，需重新核对翻译。
+详见[词典来源和许可](translations/README.md)。
 
 ## IFW 工具获取与版本检测
 
@@ -74,7 +55,7 @@ https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_410/qt.t
 不会继续使用旧版。默认放入 `.qt/Tools/QtInstallerFramework/4.10.0-pinned`，
 保留包内许可证；已有目标目录不会被覆盖。下载所需 `7z` 不存在也会明确失败。
 显式 `-IfwDir` 只从该目录读取工具，不从 PATH 或别处替代，也不自动下载；
-离线环境可以提前准备 IFW4.10或更新版本，并传入它的 `bin` 目录。
+离线环境可以提前准备 IFW 4.10 或更新版本，并传入它的 `bin` 目录。
 此流程不修改旧发布工作流，不运行安装器 GUI。标准页真实加载、中英文重启与
 安装/维护行为仍需要 Windows 原生验收，参数和静态测试不代表界面通过。
 
@@ -90,6 +71,11 @@ fixture，读取真实欢迎页控件及 QWizard 默认按钮文字，并通过�
 三个进程必须依次自然退出，且始终不进入组件选择或安装阶段，不产生安装目标。
 超时只清理唯一临时 fixture 路径对应的进程，不按通用进程名终止其他程序。
 
+另一个独立测试使用临时目录和专用 UUID，在当前用户范围内安装仅含测试标记的模拟旧版。
+它在重复注册和正常注册两种情况下检查目录页已阻止继续，并验证旧标记、维护工具、注册信息和快捷方式不变。
+测试脚本核实身份后单独卸载模拟旧版，再在同一目录安装和清理模拟新版。
+该清理脚本不会嵌入发布包。测试失败时保留现场，避免与延迟退出的卸载程序同时操作同一目录。
+
 此项必须以对应提交的 Windows CTest 结果为准；Linux 的 mock/解析检查不是执行证据。
 默认按钮文字来自 IFW 对真实 QWizard 的缓存，不宣称是截图或当前按钮的无障碍读数。
 合成机制测试不替代完整应用安装/升级、Explorer/快捷方式和人工视觉验收。
@@ -97,29 +83,22 @@ API 依据为 QtIFW 4.10 的
 [PackageManagerGui](https://github.com/qtproject/installer-framework/blob/4.10/src/libs/installer/packagemanagergui.cpp)
 与 [GuiProxy](https://github.com/qtproject/installer-framework/blob/4.10/src/libs/installer/scriptengine.cpp)。
 
-## Component metadata and Windows license provenance
+Windows 原生验收还需检查双向重启、标准页与自定义页、返回和取消、维护模式，
+以及包含空格和单引号的路径。仅检查词典或运行 Linux 上的脚本测试无法确认这些界面行为。
 
-IFW 4.10.0's valid `DisplayName` / `Description` `xml:lang` entries are
-selected using the OS `QLocale`, independently of the wizard's `--lang` option.
-The component script therefore refreshes only those two presentation values
-using the SDK-selected `PlotJugglerInstaller` catalog on load and in the
-receiver-independent `retranslateUi` hook, including maintenance mode.
-English source and Simplified Chinese strings remain aligned with `package.xml`;
-component ID, ProductUUID, paths and restart argument handling are unchanged.
-The pinned upstream implementation is
+## 组件信息与许可文件
+
+IFW 4.10.0 根据系统 `QLocale` 选择 `DisplayName` 和 `Description` 的
+`xml:lang` 项，选择结果可能与向导的 `--lang` 不同。组件脚本在加载和
+`retranslateUi` 回调中使用 `PlotJugglerInstaller` 词典刷新这两项，包括维护模式。
+回调不依赖接收对象，英语和简体中文与 `package.xml` 对齐。原生重启测试检查两项显示值，
+并核对 `DesktopDir`、`StartMenuDir` 和 `ProductUUID` 在重启前后一致。实现见
 [`UpdatesInfoData::processLocalizedTag`](https://github.com/qtproject/installer-framework/blob/326d161c66eef5b02a54f01867bc593e0c5f41ac/src/libs/kdtools/updatesinfo.cpp)
-and [`Component::setValue` / `updateModelData`](https://github.com/qtproject/installer-framework/blob/326d161c66eef5b02a54f01867bc593e0c5f41ac/src/libs/installer/component.cpp).
-The native synthetic restart probe also checks both component values and
-DesktopDir / StartMenuDir / ProductUUID continuity. This is not a visual review
-of the component-selection page or a full maintenance installation test.
+和 [`Component::setValue` / `updateModelData`](https://github.com/qtproject/installer-framework/blob/326d161c66eef5b02a54f01867bc593e0c5f41ac/src/libs/installer/component.cpp).
 
-The portable ZIP copies `license_mpl.txt` and `license_lgpl.txt` from the actual
-staged IFW metadata, not the source templates. The localization build's locked
-Qt LGPL text is thus the same root license presentation in both formats.
-Before metadata substitution, the builder separately preserves the historical
-upstream installer LGPL notice (including its copyright header) byte-for-byte
-under `share/licenses/PlotJuggler-installer-history/`, with
-`LICENSE-PROVENANCE.txt`. The independent MPL, Qt LGPL and GPL texts and their
-hash gates remain unchanged. This is packaging/attribution consistency, not a
-legal assurance or relicensing. Any changed source requires freshly built and
-accepted packages; previously verified artifacts must not be edited in place.
+便携 ZIP 从 IFW 暂存目录的组件元数据复制 `license_mpl.txt` 和 `license_lgpl.txt`。
+直接提取 IFW 数据归档时，可能看到与元数据不同的历史 LGPL 文本，需分开核对。
+构建器在替换元数据前逐字节保留上游旧版 LGPL 声明和版权头，连同
+[`LICENSE-PROVENANCE.txt`](LICENSE-PROVENANCE.txt) 存放在
+`share/licenses/PlotJuggler-installer-history/`。独立的 MPL、Qt LGPL 和 GPL 文本及其哈希检查保持不变。
+此处理只用于保持打包和署名一致，不改变许可。源码变更后应重新构建和验收，已验证的制品不可原地修改。

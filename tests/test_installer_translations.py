@@ -144,14 +144,18 @@ if (Test-Path '{dest}') {{ throw 'Partial destination survived failed download' 
         self.assertNotIn('TextLabel', strings)
         self.assertNotIn('Form', strings)
 
-    def test_replacement_is_still_confirmed(self):
+    def test_manual_removal_guidance(self):
         script = (META / 'installscript.qs').read_text(encoding='utf-8')
-        self.assertIn('if (answer !== QMessageBox.Yes)', script)
-        self.assertNotIn('gui.rejectPage(', script)
-        self.assertIn('replacementBlocked = true', script)
-        self.assertIn('gui.rejectWithoutPrompt()', script)
-        self.assertLess(script.index('if (answer !== QMessageBox.Yes)'),
-                        script.index('result = installer.execute(powershell'))
+        self.assertNotIn('replacementGuard', script)
+        self.assertNotIn('existing.install', script)
+        for language, action in [('zh_CN', '卸载'), ('zh_TW', '解除安裝')]:
+            catalog = ET.parse(META / (language + '.ts'))
+            warnings = [m for m in catalog.iter('message') if 'Uninstall it first' in m.findtext('source')]
+            self.assertEqual(len(warnings), 1)
+            text = warnings[0].findtext('translation')
+            self.assertIn(action, text)
+            self.assertIn('maintenancetool.exe', text)
+            self.assertIn('PlotJuggler 4', text)
 
 
 if __name__ == '__main__':
