@@ -4,6 +4,7 @@
 #include "DatasetMergeActions.h"
 
 #include <QCoreApplication>
+#include <QPointer>
 #include <algorithm>
 #include <set>
 #include <string>
@@ -20,6 +21,16 @@
 using namespace Qt::StringLiterals;
 
 namespace PJ {
+namespace {
+
+void warnStillWritten(QWidget* parent) {
+  MessageBox::warning(
+      parent, QCoreApplication::translate("DatasetMergeActions", "Cannot merge datasets"),
+      u"<p>"_s + QCoreApplication::translate("DatasetMergeActions", "A selected dataset is loading or reloading. Merge it once it has finished.") + u"</p>"_s);
+}
+
+}  // namespace
+
 QString composeDatasetMergeWarning(const AppSession& session, const std::vector<DatasetId>& datasets) {
   struct Info {
     QString name;
@@ -145,6 +156,11 @@ void confirmAndMergeDatasets(
     return;
   }
 
+  if (session.anyStillWritten(datasets)) {
+    warnStillWritten(parent);
+    return;
+  }
+
   // The merge fuses object topics by name: incompatible payloads under one name would merge silently.
   if (const auto conflicts = session.objectMergeConflicts(datasets); !conflicts.empty()) {
     constexpr qsizetype kMaxConflictItems = 10;
@@ -192,9 +208,14 @@ void confirmAndMergeDatasets(
   MessageBox::questionAsync(
       parent, QCoreApplication::translate("DatasetMergeActions", "Merge datasets"), composeDatasetMergeWarning(session, datasets),
       {{QCoreApplication::translate("DatasetMergeActions", "Merge"), MessageBox::kDestructiveRole}, {QCoreApplication::translate("DatasetMergeActions", "Cancel"), MessageBox::kCancelRole}},
-      [&session, datasets, on_merged = std::move(on_merged)](int choice, bool) {
+      [&session, datasets, parent = QPointer<QWidget>(parent), on_merged = std::move(on_merged)](int choice, bool) {
         if (choice != 0) {
           return;  // Cancel / Esc
+        }
+        // The question does not block: a load can have started on one of them while it was open.
+        if (session.anyStillWritten(datasets)) {
+          warnStillWritten(parent);
+          return;
         }
         if (const DatasetId anchor = session.mergeDatasets(datasets); anchor != 0) {
           on_merged(anchor);

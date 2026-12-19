@@ -29,15 +29,17 @@
 #include "../../../cmake/test_mains/pj_test_managed_profile.h"
 #include "CustomWidgetController.h"
 #include "LayoutImportBatch.h"
+#include "LayoutRestoreSession.h"
 #include "LayoutXml.h"
 #include "MainWindow.h"
 #include "PendingDisplayBinder.h"
 #include "fake_import_provider.h"
-#include "pj_marketplace/qt_diagnostic_bridge.hpp"
 #include "pj_plotting/PlotWidget.h"
 #include "pj_runtime/AppSession.h"
 #include "pj_runtime/ExtensionCatalogService.h"
+#include "pj_runtime/QtDiagnosticBridge.h"
 #include "pj_runtime/XmlCdata.h"
+#include "pj_test_audit.h"
 #include "pj_widgets/IngestProgressWidget.h"
 
 namespace PJ {
@@ -55,7 +57,7 @@ class MainWindowLayoutImportTestPeer {
                           : MainWindow::LayoutLoadInteractivity::kAutomated);
   }
   [[nodiscard]] static bool progressiveInFlight(const MainWindow& window) {
-    return window.progressive_layout_in_flight_;
+    return window.progressive_restore_ != nullptr;
   }
   [[nodiscard]] static LayoutImportBatch* batch(MainWindow& window) {
     return window.layout_import_batch_.get();
@@ -89,7 +91,7 @@ class MainWindowLayoutImportTestPeer {
     return window.custom_widgets_->activeWidgetsMarker();
   }
   [[nodiscard]] static int restoreWaiterCount(const MainWindow& window) {
-    return static_cast<int>(window.restore_waiters_.size());
+    return window.progressive_restore_ == nullptr ? 0 : static_cast<int>(window.progressive_restore_->waiterCount());
   }
   [[nodiscard]] static int totalCurveCount(MainWindow& window) {
     int count = 0;
@@ -376,6 +378,7 @@ inline void recordDiagnosticIds(PJ::MainWindow& window, QStringList& ids) {
     QStandardPaths::setTestModeEnabled(true);            \
     PJ_TEST_INITIALIZE_PRIVATE_HKCU                      \
     PJ_TEST_INITIALIZE_MANAGED_PROFILE                   \
+    pj_test::enableRuntimeAudits();                      \
     QApplication app(argc, argv);                        \
     ::testing::InitGoogleTest(&argc, argv);              \
     return RUN_ALL_TESTS();                              \

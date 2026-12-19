@@ -1,17 +1,20 @@
-# CSV #397 / Log #391 compatibility patches
+# Browser plugin verification and native CSV compatibility
 
-These fixes are integrated in the **local, uncommitted product-sync worktree**.
-No published package, tag or remote integration branch is changed. See
-[the exact validation report](../../../../docs/localization/SDK101-CANDIDATE-VALIDATION-20261117.md).
+The browser build consumes the official archive pinned in
+`cmake/PjWasmDependencies.cmake`. The active `wasm_adopted_upstream` record in
+`provenance.json` checks the SDK version file, shared helpers, each registered
+plugin's browser entry point and selected CSV and ULog sources and tests.
+The application provides its own Log panel. The browser build does not fetch
+a separate Log widget or apply the archived patches.
 
-`provenance.json` records exact inputs, upstream fixes and SHA-256 values.
-The two WASM patches are verbatim upstream diffs restricted to the owning plugin.
-`cmake/PjOfficialPluginCompatibility.cmake` applies them to official plugin commit
-`598e966243ef6e75b29cadd5d145559d3eb504c2` after FetchContent, checks patch hashes
-and all affected result-file hashes, and accepts a second invocation only when
-the result bytes still match. A corrupted source override fails closed.
-This source candidate passed native CSV and actual Qt 6.12 Log Widget DSO tests;
-that is not a WebAssembly or complete application build pass.
+`scripts/bump_wasm_plugins.sh` refreshes the archive pin and the associated
+file hashes. Review both diffs and the browser's `ulog_cpp` dependency before
+accepting an update. The browser and native ULog loaders have separate locks.
+A source check alone does not exercise a browser build.
+
+The archived patches and `wasm_result_files_sha256` support offline
+reproduction against `wasm_base`. See the
+[compatibility report](../../../../docs/localization/SDK101-CANDIDATE-VALIDATION-20261117.md).
 
 For production native rebuilds, `../csv-loader.patch` now combines the existing
 localization/path repair and #397. `../source-lock.json` records its new hash;

@@ -42,7 +42,6 @@ function record(kind) {
 }
 function Controller() {
     installer.autoRejectMessageBoxes();
-    installer.setMessageBoxAutomaticAnswer("existing.install", QMessageBox.Yes);
     installer.installationFinished.connect(this, this.installed);
 }
 Controller.prototype.IntroductionPageCallback = function() {
@@ -54,16 +53,27 @@ Controller.prototype.IntroductionPageCallback = function() {
     requireSafe(normalized(installer.value("DesktopDir")) === normalized(probe.desktop));
     requireSafe(normalized(installer.environmentVariable("TEMP")) === normalized(probe.temporary));
     requireSafe(normalized(installer.environmentVariable("TMP")) === normalized(probe.temporary));
-    requireSafe(installer.readFile(probe.receipt, "UTF-8") === probe.oldReceipt && installer.fileExists(probe.tool));
+    if (probe.mode === "reinstall")
+        requireSafe(!installer.fileExists(probe.target) && !installer.fileExists(probe.tool));
+    else
+        requireSafe(installer.readFile(probe.receipt, "UTF-8") === probe.oldReceipt && installer.fileExists(probe.tool));
     record("introduction"); gui.clickButton(buttons.NextButton, 250);
 };
 Controller.prototype.DynamicLanguageWidgetCallback = function() { gui.clickButton(buttons.NextButton, 250); };
 Controller.prototype.DynamicTargetWidgetCallback = function() {
     var page = gui.pageWidgetByObjectName("DynamicTargetWidget");
     requireSafe(normalized(page.targetDirectory.text) === normalized(probe.target));
+    if (probe.mode !== "reinstall") {
+        requireSafe(page.complete === false && String(page.warning.text).indexOf("Uninstall it first") !== -1);
+        record("blocked");
+        gui.rejectWithoutPrompt();
+        return;
+    }
+    requireSafe(page.complete === true);
     record("target"); gui.clickButton(buttons.NextButton, 250);
 };
 Controller.prototype.ComponentSelectionPageCallback = function() {
+    requireSafe(probe.mode === "reinstall");
     record("components"); gui.clickButton(buttons.NextButton, 250);
 };
 Controller.prototype.LicenseAgreementPageCallback = function() {
@@ -76,7 +86,7 @@ Controller.prototype.StartMenuDirectoryPageCallback = function() {
     record("start-menu"); gui.clickButton(buttons.NextButton, 250);
 };
 Controller.prototype.ReadyForInstallationPageCallback = function() {
-    requireSafe(probe.mode === "replace");
+    requireSafe(probe.mode === "reinstall");
     requireSafe(!installer.fileExists(probe.target) && !installer.fileExists(probe.tool));
     requireSafe(normalized(installer.value("StartMenuDir")) === normalized(probe.userMenu + "/" + probe.group));
     requireSafe(installer.value("RunProgram") === "");

@@ -481,7 +481,7 @@
       ]
     },
     {
-      "context": "PJ::MainWindow",
+      "context": "PJ::PlotConfigPanel",
       "source": "Sticks",
       "comment": "",
       "numerus": false,
@@ -986,11 +986,11 @@
     },
     {
       "context": "TimelineWidget",
-      "source": "Use time offset: show time relative to each dataset's start (axis begins at 0) instead of absolute time",
+      "source": "Use time offset: show time relative to the earliest loaded sample (axis begins at 0) instead of absolute time",
       "comment": "",
       "numerus": false,
       "translations": [
-        "使用时间偏移：显示相对于各数据集起点的时间（横轴从 0 开始），而非绝对时间"
+        "使用时间偏移，从已加载的最早样本开始计时，横轴从 0 开始"
       ]
     }
   ]

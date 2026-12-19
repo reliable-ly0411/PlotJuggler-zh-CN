@@ -17,7 +17,7 @@ int main(int argc, char** argv) {
     result = engine.evaluate(QString::fromUtf8(R"JS(
 function equal(actual, expected) {
     if (JSON.stringify(actual) !== JSON.stringify(expected))
-        throw new Error('Restart argv mismatch: ' + JSON.stringify(actual));
+        throw new Error('Installer script mismatch: ' + JSON.stringify(actual));
 }
 var input = ['setup.exe', '--verbose', '--lang', 'zh_CN', '--script', 'controller.qs',
              '--cache-path', 'C:/cache', 'Marker=中文 space user@example.test',
@@ -33,41 +33,38 @@ equal(restartArguments(['setup.exe', '--lang=en_US', '-t=old', '--', 'literal'],
       ['--lang', 'zh_CN', '-t=C:/chosen', '--', 'literal', 'TargetDir=C:/chosen']);
 equal(restartArguments(['setup.exe'], 'zh_CN', 'C:/new'),
       ['--lang', 'zh_CN', 'TargetDir=C:/new']);
-// Mock only official GuiProxy APIs. In particular, rejectPage does not exist;
-// the old production branch throws TypeError here before it closes the dialog.
-var events = [], targetExists = true, answer = 1;
+// No actual processes or filesystem writes. Exercise the dynamic page and
+// check for a maintenance tool appearing after directory selection.
+var events = [], installed = true, warning = '';
 var gui = {rejectWithoutPrompt: function() { events.push('quit'); }};
-var QInstaller = {ComponentSelection: 3};
-var QMessageBox = {Yes: 1, No: 2,
-    question: function() { events.push('confirm'); return answer; },
-    warning: function() { events.push('warning'); }};
-var console = {log: function() {}};
 function qsTranslate(context, text) { return text; }
 var installer = {
     value: function() { return 'C:/fixture'; },
-    fileExists: function() { return targetExists; },
-    environmentVariable: function() { return 'C:/Windows'; },
-    execute: function() { events.push('execute'); return ['PJ_REPLACEMENT_FAILED:identity', 1]; }
+    setValue: function(name, value) { equal([name, value], ['TargetDir', 'C:/fixture']); },
+    fileExists: function(path) { return path === 'C:/fixture' || installed; },
+    execute: function() { throw new Error('Unexpected process'); }
 };
-replacementGuard = 'AA=='; // Transport is mocked; no process or registry writes.
-if (typeof gui.rejectPage !== 'undefined') throw new Error('Invented GuiProxy API');
-for (var choice = 1; choice <= 2; ++choice) {
-    events = []; answer = choice; targetExists = true;
-    replacementAttempted = false; replacementBlocked = false;
-    Component.prototype.componentSelectionPageEntered.call({});
-    equal(events, choice === 1 ? ['confirm', 'execute', 'warning', 'quit'] : ['confirm', 'quit']);
-    if (!replacementBlocked) throw new Error('Replacement failure was not persistent');
-    targetExists = false;
-    Component.prototype.componentSelectionPageEntered.call({});
-    if (events[events.length - 1] !== 'quit') throw new Error('Blocked replacement did not close');
-    equal(events.filter(function(event) { return event === 'confirm'; }), ['confirm']);
-}
+targetDirectoryPage = {
+    targetDirectory: {text: 'C:/fixture'},
+    warning: {setText: function(value) { warning = value; }}
+};
+Component.prototype.targetDirectoryChanged();
+equal(targetDirectoryPage.complete, false);
+if (warning.indexOf('Uninstall it first') < 0) throw new Error('Missing removal guidance');
+installed = false;
+Component.prototype.targetDirectoryChanged();
+equal(targetDirectoryPage.complete, true);
+Component.prototype.componentSelectionPageEntered();
+equal(events, []);
+installed = true;
+Component.prototype.componentSelectionPageEntered();
+equal(events, ['quit']);
 )JS"));
   }
   if (result.isError()) {
     qCritical().noquote() << result.toString();
     return 1;
   }
-  qInfo() << "PASS: production restart argv and fail-closed replacement in Qt QJSEngine (not Node)";
+  qInfo() << "PASS: production restart argv and target safety in Qt QJSEngine (not Node)";
   return 0;
 }

@@ -6,8 +6,8 @@
 
 ## 已发布版本与开发源码
 
-当前候选为 `4.2.1-zh.1.rc.2`，对应上游 [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) 和汉化标签 `v4.2.1-zh.1.rc.2`。
-[安装与使用](INSTALL.zh-CN.md) · [发布说明](RELEASE-4.2.1-zh.1.rc.2.md) · [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
+当前候选为 `4.2.2-zh.1.rc.3`，对应上游 [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) 和汉化标签 `v4.2.2-zh.1.rc.3`。
+[安装与使用](INSTALL.zh-CN.md) · [发布说明](RELEASE-4.2.2-zh.1.rc.3.md) · [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
 
 本版使用 Qt `6.12.0` 和宿主 SDK `1.2.0`。打包清单列出 Ubuntu 版的 29 个插件和 Windows 版的 27 个插件，包括 BIN `1.3.0-pj4.rc.1`、CSV `1.0.7` 和 ULog `1.1.2`。
 
@@ -18,7 +18,7 @@
 | 项目 | 基准 |
 |---|---|
 | PlotJuggler 官方上游 | `PlotJuggler/PlotJuggler`，`main` |
-| 精确上游提交 | `a6889a2ff5c0c56b3cccb286cb1218a66829496d` |
+| 精确上游提交 | `96b58eb16173d92b4a959553870b2a9cfc40b506` |
 | 3.x 翻译参考 | 本仓库 `zh-CN` 的 `766a88d8e689c7803f32acb315ac872a0a67a57b` |
 | Qt | `6.12.0`，以 `versions.env` 为准 |
 | C++ / 构建 | C++20、CMake、Conan 2 |
@@ -27,7 +27,7 @@
 4.x 是重新设计的模块化应用：界面、数据存储、脚本、插件宿主和 2D/3D 视图已分离。
 3.x 的 Qt5 插件不能直接加载；旧工程配置、发布工作流及诊断补丁没有整体合并进来。
 基准与来源的机器可读记录位于 [upstream-baseline.json](upstream-baseline.json)。
-本版保留官方 4.2.1 的提交历史和已审阅的汉化改动。宿主及随宿主编译的 BIN 使用 SDK 1.2.0。
+本版保留官方 4.2.2 的提交历史和已审阅的汉化改动。宿主及随宿主编译的 BIN 使用 SDK 1.2.0。
 独立重建的外部插件沿用各自的源码和 SDK 锁，浏览器插件另行维护。
 
 ## 界面语言
@@ -40,8 +40,8 @@
 - 翻译目录与 Qt 标准对话框译文编译进程序，无须在运行时下载语言包。
 - 英文源字符串和数据、主题、插件等序列化标识保留原值，便于合并上游更新。
 
-当前目录覆盖应用、插件市场、插件对话框宿主、绘图、2D/3D 场景和通用控件中
-简中与繁中目录各收录 **2,358 条 Qt 可提取消息**，未完成条目为 0。简中其中 97 条精确复用了 3.x 中文翻译。
+提取范围覆盖应用、扩展市场、插件对话框宿主、绘图、2D/3D 场景和通用控件。
+简中与繁中目录各收录 **2,401 条 Qt 可提取消息**，未完成条目为 0。
 这个数字是指定提取范围的目录覆盖率，不代表所有可见内容均已汉化。
 内置 Lua 滤波器的名称、说明及参数标签仅在显示时翻译，稳定 ID、参数值、源码和生成的
 曲线名称保持不变，自定义滤波器元数据不改写。启动横幅的 15 条随机文案可翻译。

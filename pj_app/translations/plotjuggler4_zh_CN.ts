@@ -27,7 +27,7 @@
 <context>
     <name>AppLanguage</name>
     <message>
-        <location filename="../src/main.cpp" line="+438"/>
+        <location filename="../src/main.cpp" line="+472"/>
         <source>Interface language for this session (zh_CN, zh_TW or en_US).</source>
         <translation>本次会话的界面语言（zh_CN、zh_TW 或 en_US）。</translation>
     </message>
@@ -43,7 +43,17 @@
 <context>
     <name>BatchLoadDialog</name>
     <message>
-        <location filename="../src/ui/BatchLoadDialog.ui" line="+26"/>
+        <location filename="../src/ui/BatchLoadDialog.ui" line="+27"/>
+        <source>Several plugins can open these files. Which one should load them?</source>
+        <translation>有多个插件可以打开这些文件。请选择要使用的插件。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Don&apos;t ask again for these file types in this session</source>
+        <translation>本次会话中不再询问这些文件类型</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>Configuration dialogs:</source>
         <translation>配置对话框：</translation>
     </message>
@@ -184,7 +194,7 @@
 <context>
     <name>DatasetMergeActions</name>
     <message>
-        <location filename="../src/DatasetMergeActions.cpp" line="+105"/>
+        <location filename="../src/DatasetMergeActions.cpp" line="+116"/>
         <source>Merging datasets is a destructive operation. Do you wish to proceed?</source>
         <translation>合并数据集是一项破坏性操作。是否继续？</translation>
     </message>
@@ -204,18 +214,24 @@
         <translation>以下数据集包含对象话题，这些话题将一并合并到结果中：</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location line="+41"/>
+        <location line="-101"/>
+        <location line="+126"/>
+        <location line="+46"/>
         <source>Cannot merge datasets</source>
         <translation>无法合并数据集</translation>
     </message>
     <message>
-        <location line="-40"/>
+        <location line="-171"/>
+        <source>A selected dataset is loading or reloading. Merge it once it has finished.</source>
+        <translation>选中的某个数据集正在加载或重新加载。请等待加载完成后再合并。</translation>
+    </message>
+    <message>
+        <location line="+126"/>
         <source>Stop streaming the live source before merging it with other datasets.</source>
         <translation>请先停止接收此实时数据源，再将其与其他数据集合并。</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+18"/>
         <source>&quot;%1&quot;: marker sets with a different scope, target or owner</source>
         <translation>“%1”：标记集的作用域、目标或所有者不同</translation>
     </message>
@@ -263,18 +279,18 @@
 <context>
     <name>DerivedObjects</name>
     <message>
-        <location filename="../../pj_runtime/src/DerivedObjects.cpp" line="+175"/>
+        <location filename="../../pj_runtime/src/DerivedObjects.cpp" line="+200"/>
         <source>cyclic on-demand dependency (or depends on a cycle)</source>
         <translation>按需依赖存在循环（或依赖于循环）</translation>
     </message>
     <message>
-        <location line="+255"/>
-        <location line="+294"/>
+        <location line="+346"/>
+        <location line="+295"/>
         <source>invalid input dataset id</source>
         <translation>输入数据集 ID 无效</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-278"/>
         <source>ambiguous input dataset path</source>
         <translation>输入数据集路径不明确</translation>
     </message>
@@ -290,7 +306,7 @@
     </message>
     <message>
         <location line="+20"/>
-        <location line="+111"/>
+        <location line="+112"/>
         <source>Could not restore transform &apos;%1&apos;: %2</source>
         <translation>无法恢复变换“%1”：%2</translation>
     </message>
@@ -310,7 +326,7 @@
         <translation>无法恢复滤波器“%1”：%2</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+66"/>
         <source>ambiguous dataset identity</source>
         <translation>数据集身份不明确</translation>
     </message>
@@ -330,7 +346,7 @@
         <translation>固定时间“%1”无效</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>invalid upstream of input &apos;%1&apos;</source>
         <translation>输入“%1”的上游无效</translation>
     </message>
@@ -375,7 +391,7 @@
         <translation>其输入序列存在于多个已加载的录制文件中；请仅加载创建该规则时使用的文件，或重新应用规则</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <location line="+22"/>
         <source>Could not restore marker generator &apos;%1&apos;: %2</source>
         <translation>无法恢复标记生成器“%1”：%2</translation>
@@ -386,8 +402,8 @@
         <translation>无法恢复标记生成器“%1”：此规则以不同设置保存的另一绑定解析到同一数据集；仅保留第一个</translation>
     </message>
     <message>
-        <location line="+28"/>
-        <location line="+13"/>
+        <location line="+29"/>
+        <location line="+14"/>
         <source>Could not restore on-demand recipe &apos;%1&apos;: %2</source>
         <translation>无法恢复按需配方“%1”：%2</translation>
     </message>
@@ -636,11 +652,12 @@
         <translation>流式数据源“%1”指定了多个插件。</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+129"/>
         <source>&apos;%1&apos;, which the source&apos;s plugin reads, has no content fingerprint: the file changed since it was picked. Open the source again.</source>
         <translation>数据源插件读取的 &apos;%1&apos; 没有内容指纹：该文件在选取后已发生变化。请重新打开数据源。</translation>
     </message>
     <message>
+        <location line="-48"/>
         <source>&apos;%1&apos; is not a valid PJ4 layout: %2 (line %3, col %4)</source>
         <translation>“%1”不是有效的 PJ4 布局：%2（第 %3 行，第 %4 列）</translation>
     </message>
@@ -691,6 +708,11 @@
         <location line="+16"/>
         <source>Pause streaming</source>
         <translation>暂停接收数据流</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Clear streaming data points</source>
+        <translation>清空流式数据点</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -776,12 +798,7 @@
         <translation>选择要显示的话题</translation>
     </message>
     <message>
-        <location line="+10"/>
-        <source>Hide the entries after the playhead</source>
-        <translation type="vanished">隐藏播放位置之后的记录</translation>
-    </message>
-    <message>
-        <location line="+81"/>
+        <location line="+88"/>
         <source>Select a row to read the full entry</source>
         <translation>选择一行以查看完整记录</translation>
     </message>
@@ -796,7 +813,7 @@
         <translation>将日志话题拖到此处</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="-100"/>
         <source>Show the entries after the playhead, greyed</source>
         <translation>以灰色显示播放位置之后的记录</translation>
     </message>
@@ -938,7 +955,7 @@
 <context>
     <name>PJ::AboutDialog</name>
     <message>
-        <location filename="../src/ui/AboutDialog.cpp" line="+17"/>
+        <location filename="../src/ui/AboutDialog.cpp" line="+47"/>
         <source>About PlotJuggler</source>
         <translation>关于 PlotJuggler</translation>
     </message>
@@ -948,14 +965,17 @@
         <translation>版本 %1</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>Browser build: GNU GPL v3. PlotJuggler&apos;s source: MPL 2.0</source>
         <translation>浏览器版：GNU GPL v3。PlotJuggler 源代码：MPL 2.0</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Source code</source>
         <translation>源代码</translation>
     </message>
     <message>
+        <location line="+0"/>
         <source>Third-party licences</source>
         <translation>第三方许可条款</translation>
     </message>
@@ -1036,7 +1056,7 @@
 <context>
     <name>PJ::BatchLoadDialog</name>
     <message>
-        <location filename="../src/ui/BatchLoadDialog.cpp" line="+27"/>
+        <location filename="../src/ui/BatchLoadDialog.cpp" line="+34"/>
         <source>Load Data</source>
         <translation>加载数据</translation>
     </message>
@@ -1046,7 +1066,12 @@
         <translation>正在加载 %1 个文件。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+23"/>
+        <source>%1 files (%2):</source>
+        <translation>%1 文件（%2 个）：</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Show all</source>
         <translation>全部显示</translation>
     </message>
@@ -1292,7 +1317,7 @@
 <context>
     <name>PJ::BundledPluginDiagnostics</name>
     <message>
-        <location filename="../../pj_widgets/include/pj_widgets/BundledPluginText.h" line="+147"/>
+        <location filename="../../pj_widgets/include/pj_widgets/BundledPluginText.h" line="+201"/>
         <source>ArduPilot BIN requires a string filepath</source>
         <translation>ArduPilot BIN 需要字符串类型的文件路径</translation>
     </message>
@@ -1355,7 +1380,7 @@
 <context>
     <name>PJ::BundledPluginMetadata</name>
     <message>
-        <location line="-148"/>
+        <location line="-196"/>
         <source>Arrow IPC Parser</source>
         <translation>Arrow IPC 解析器</translation>
     </message>
@@ -1555,12 +1580,12 @@
         <translation>通过标准 WHEP 接收实时 H.264 视频（mediamtx、go2rtc、LiveKit、Cloudflare Stream 等），并以标准 PJ.VideoFrame 消息送入 PlotJuggler。每路流使用一次 HTTP 请求，支持逐摄像头重连及 mediamtx Control API 发现。H.264 直接传输，不转码。</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+48"/>
         <source>ArduPilot DataFlash BIN logs: numeric fields, sensor instances, units, parameters and message timelines.</source>
         <translation>ArduPilot DataFlash BIN 日志：数值字段、传感器实例、单位、参数及消息时间线。</translation>
     </message>
     <message>
-        <location line="-112"/>
+        <location line="-154"/>
         <source>Fast Fourier Transform</source>
         <translation>快速傅里叶变换（FFT）</translation>
     </message>
@@ -1570,58 +1595,72 @@
         <translation>使用 FFT 计算数值时间序列的频域幅值。</translation>
     </message>
     <message>
+        <location line="+110"/>
         <source>BLF Loader</source>
         <translation>BLF 加载器</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Data loader for Vector BLF (Binary Logging Format) CAN logs, decoded to signals via DBC.</source>
         <translation>加载 Vector BLF（二进制日志格式）CAN 日志，并通过 DBC 解码为信号。</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>candump Loader</source>
         <translation>candump 加载器</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Data loader for Linux SocketCAN candump captures (log and screen format), decoded to signals via DBC or an ARUS-style CSV dictionary.</source>
         <translation>加载 Linux SocketCAN candump 捕获文件（日志和屏幕格式），通过 DBC 或 ARUS 风格的 CSV 字典将数据解码为信号。</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>InfluxDB Line Protocol Parser</source>
         <translation>InfluxDB 行协议解析器</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Message parser for InfluxDB line protocol, the text format Telegraf and InfluxDB clients send.</source>
         <translation>解析 InfluxDB 行协议消息，即 Telegraf 和 InfluxDB 客户端发送的文本格式。</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>MF4/MDF Loader</source>
         <translation>MF4/MDF 加载器</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Data loader for ASAM MDF / MF4 measurement files (automotive, CAN/LIN bus logging).</source>
         <translation>加载 ASAM MDF / MF4 测量文件（汽车及 CAN/LIN 总线日志）。</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>NavMap Parser</source>
         <translation>NavMap 解析器</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Shows EasyNavigation NavMap maps (navmap_ros_interfaces/msg/NavMap), the triangle-mesh navigation maps, in the 3D scene with their per-cell layers, and applies the NavMapLayer updates published beside them.</source>
         <translation>在三维场景中显示 EasyNavigation NavMap 三角网格导航地图（navmap_ros_interfaces/msg/NavMap）及其各单元图层，并应用随附发布的 NavMapLayer 更新。</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Anomaly Detector</source>
         <translation>异常检测器</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Write Lua anomaly rules over time series and emit plot markers (regions / events) when a rule fires.</source>
         <translation>为时间序列编写 Lua 异常规则，规则触发时生成绘图标记（区域或事件）。</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>CSV/Parquet Exporter</source>
         <translation>CSV/Parquet 导出器</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Export selected time series to CSV or Parquet files.</source>
         <translation>将选定的时间序列导出为 CSV 或 Parquet 文件。</translation>
     </message>
@@ -1629,7 +1668,7 @@
 <context>
     <name>PJ::BundledPlugins</name>
     <message>
-        <location filename="../../pj_dialog_host/src/bundled_translation_entries.hpp" line="+30"/>
+        <location filename="../../pj_dialog_host/src/bundled_translation_entries.hpp" line="+32"/>
         <source>Select ROS messages</source>
         <translation>选择 ROS 消息</translation>
     </message>
@@ -2032,11 +2071,12 @@
     <message>
         <location line="+1"/>
         <location line="+21"/>
+        <location line="+472"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location line="-20"/>
+        <location line="-492"/>
         <source>If an array size exceeds:</source>
         <translation>如果数组大小超过：</translation>
     </message>
@@ -3170,11 +3210,12 @@ p, li { white-space: pre-wrap; }
         <location line="+1"/>
         <location line="+1"/>
         <location line="+1"/>
+        <location line="+180"/>
         <source>Function</source>
         <translation>函数</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-179"/>
         <location line="+1"/>
         <location line="+1"/>
         <location line="+1"/>
@@ -3335,11 +3376,12 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+8"/>
+        <location line="+112"/>
         <source>Topic</source>
         <translation>主题</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-111"/>
         <source>Datatype</source>
         <translation>数据类型</translation>
     </message>
@@ -3414,7 +3456,7 @@ p, li { white-space: pre-wrap; }
         <translation>例如 timestamp, ts, time</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+119"/>
         <location line="+1"/>
         <source>Values in &quot;%1&quot; are not monotonically increasing. Will sort these automatically</source>
         <translation>“%1”列中的值不是单调递增的，将自动排序</translation>
@@ -3617,7 +3659,7 @@ Message: %3</source>
         <translation>控制 API：%1（仍可使用手动路径）</translation>
     </message>
     <message>
-        <location line="-65"/>
+        <location line="-126"/>
         <source>FFT Toolbox</source>
         <translation>FFT 工具箱</translation>
     </message>
@@ -3633,11 +3675,12 @@ Message: %3</source>
     </message>
     <message>
         <location line="+1"/>
+        <location line="+60"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-59"/>
         <source>Range of data to be processed:</source>
         <translation>待处理的数据范围：</translation>
     </message>
@@ -3709,12 +3752,12 @@ Message: %3</source>
         <translation>计算频谱后在此预览</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+86"/>
         <source>No input selected</source>
         <translation>未选择输入</translation>
     </message>
     <message>
-        <location line="-24"/>
+        <location line="-85"/>
         <source>The dropped field is unavailable or is not numeric</source>
         <translation>拖入的字段不可用或不是数值字段</translation>
     </message>
@@ -3824,7 +3867,7 @@ Message: %3</source>
         <translation>错误：FFT 后端内存分配失败</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+120"/>
         <source>Selected &apos;%1&apos; (FFT accepts one input at a time)</source>
         <translation>已选择“%1”（FFT 每次仅接受一个输入）</translation>
     </message>
@@ -3869,266 +3912,331 @@ Message: %3</source>
         <translation>已导出“%1”，包含 frequency_hz 和 amplitude 列（%2 行）</translation>
     </message>
     <message>
+        <location line="-127"/>
         <source>Source</source>
         <translation>来源</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Filter series...</source>
         <translation>筛选序列…</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Lua rule</source>
         <translation>Lua 规则</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Timeseries</source>
         <translation>时间序列</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Markers only on the selected source series.</source>
         <translation>仅在所选来源序列上显示标记。</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Dataset</source>
         <translation>数据集</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Markers on every plot of the active dataset, whatever series it shows.</source>
         <translation>当前数据集的每张图都显示标记，不受图中序列影响。</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Global</source>
         <translation>全局</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Markers on every plot of every loaded dataset.</source>
         <translation>所有已加载数据集的每张图都显示标记。</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Pick a source series and a function (or write your own), then Apply.</source>
         <translation>选择来源序列和函数，也可以自行编写函数，然后点击“应用”。</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Save rule as...</source>
         <translation>规则另存为…</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Save the current rule (script + source) as a portable JSON file</source>
         <translation>将当前规则（脚本和来源）保存为可移用的 JSON 文件</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Load rule...</source>
         <translation>加载规则…</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Open a rule JSON file and load it into the editor</source>
         <translation>打开规则 JSON 文件并载入编辑器</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Apply</source>
         <translation>应用</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Run the Lua rule and apply the emitted markers to the plots. Requires a source series, unless the scope is Dataset or Global.</source>
         <translation>运行 Lua 规则并把生成的标记加到图上。数据集或全局范围不必选来源序列，其余情况必须选。</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Filter...</source>
         <translation>筛选…</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Add all the timeseries stored in PlotJuggler</source>
         <translation>添加 PlotJuggler 中的所有时间序列</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Add all</source>
         <translation>全部添加</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Remove selected rows</source>
         <translation>移除选中的行</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Remove all curves from the list</source>
         <translation>移除列表中的所有曲线</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Pull new samples from streaming topics</source>
         <translation>从流式话题获取新的采样点</translation>
     </message>
     <message>
-        <source>If enabled, one file per group (i.e. "topic" or "channel") will be created in a user provided folder
+        <location line="+2"/>
+        <source>If enabled, one file per group (i.e. &quot;topic&quot; or &quot;channel&quot;) will be created in a user provided folder
 </source>
         <translation>启用后，每个分组（如话题或通道）会在指定文件夹中各生成一个文件。
 </translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>One file per group</source>
         <translation>每组一个文件</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Prefix:</source>
         <translation>前缀：</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>The prefix that will be added to the files exported.
 Suffix will be the group name.</source>
         <translation>添加到导出文件名的前缀。
 文件名的后缀是分组名称。</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Export to CSV file</source>
         <translation>导出为 CSV 文件</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Export to Arrow Parquet file</source>
         <translation>导出为 Arrow Parquet 文件</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Relative</source>
         <translation>相对时间</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Absolute</source>
         <translation>绝对时间</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Export</source>
         <translation>导出</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Anomaly Detector</source>
         <translation>异常检测器</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Pick a source series (or drag &amp; drop one), pick a function, then Apply.</source>
         <translation>选择或拖入一条源序列，再选择函数，然后点击“应用”。</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Error: unknown exception</source>
         <translation>错误：未知异常</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Drag and Drop series from the left panel</source>
         <translation>从左侧面板拖入序列</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Select export directory</source>
         <translation>选择导出目录</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Export data</source>
         <translation>导出数据</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>No series loaded</source>
         <translation>尚未载入序列</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Drag &amp; drop a series here, or pick one from the list</source>
         <translation>将序列拖到这里，或从列表中选择</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Pick a source series, or drag &amp; drop one from the Datasets tree</source>
         <translation>请选择来源序列，或从数据集树拖入</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Save detection rule</source>
         <translation>保存检测规则</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Load detection rule</source>
         <translation>加载检测规则</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>-- No function --</source>
         <translation>-- 不选函数 --</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Showcase (all markers)</source>
         <translation>示例（全部标记）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Severity colors (lines)</source>
         <translation>严重程度配色（线）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Threshold (line)</source>
         <translation>阈值（线）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Out of range (region)</source>
         <translation>超出范围（区间）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Spike (point)</source>
         <translation>尖峰（点）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Incoherent point</source>
         <translation>不一致点</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Flatline (region)</source>
         <translation>平直段（区间）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Rate of change (line)</source>
         <translation>变化率（线）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Limit lines (horizontal)</source>
         <translation>限值线（水平）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Limit band</source>
         <translation>限值带</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Spectral band power (vibration)</source>
         <translation>频带功率（振动）</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Boolean flag (edges)</source>
         <translation>布尔标志（跳变沿）</translation>
     </message>
     <message>
-        <source>No series match "%1"</source>
+        <location line="+68"/>
+        <source>No series match &quot;%1&quot;</source>
         <translation>没有序列匹配“%1”</translation>
     </message>
     <message>
-        <source>Source '%1' is not available in the loaded datasets.</source>
+        <location line="+1"/>
+        <source>Source &apos;%1&apos; is not available in the loaded datasets.</source>
         <translation>已载入的数据集中找不到来源“%1”。</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Rule error: %1</source>
         <translation>规则错误：%1</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Error: cannot read %1</source>
         <translation>错误：无法读取 %1</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Loaded rule from %1</source>
         <translation>已从 %1 加载规则</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Saved rule to %1</source>
         <translation>规则已保存到 %1</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Error: cannot write %1</source>
         <translation>错误：无法写入 %1</translation>
     </message>
     <message>
+        <location line="-97"/>
         <source>Error: no file selected</source>
         <translation>错误：未选择文件</translation>
     </message>
     <message>
+        <location line="+98"/>
         <source>Error: %1</source>
         <translation>错误：%1</translation>
     </message>
@@ -4242,7 +4350,7 @@ Suffix will be the group name.</source>
         <translation>清除所有曲线</translation>
     </message>
     <message>
-        <location line="+204"/>
+        <location line="+213"/>
         <source>Dataset markers</source>
         <translation>数据集标记</translation>
     </message>
@@ -4285,7 +4393,7 @@ Suffix will be the group name.</source>
 <context>
     <name>PJ::CurveListPanel</name>
     <message>
-        <location filename="../src/ui/CurveListPanel.cpp" line="+276"/>
+        <location filename="../src/ui/CurveListPanel.cpp" line="+278"/>
         <source>Show Values</source>
         <translation>显示数值</translation>
     </message>
@@ -4310,28 +4418,28 @@ Suffix will be the group name.</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+107"/>
         <source>Not subscribed. Drop it into a view to start streaming.</source>
         <translation>尚未订阅。拖入视图即可开始接收数据流。</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>&lt;span style=&quot;font-weight:600&quot;&gt;Type:&lt;/span&gt; %1</source>
         <translation>&lt;span style=&quot;font-weight:600&quot;&gt;类型：&lt;/span&gt; %1</translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-17"/>
         <source>&lt;span style=&quot;font-weight:600&quot;&gt;Messages:&lt;/span&gt; %1</source>
         <translation>&lt;span style=&quot;font-weight:600&quot;&gt;消息数：&lt;/span&gt; %1</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+19"/>
         <source>&lt;span style=&quot;font-weight:600&quot;&gt;Samples:&lt;/span&gt; %1</source>
         <translation>&lt;span style=&quot;font-weight:600&quot;&gt;采样数：&lt;/span&gt; %1</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
         <source>&lt;span style=&quot;font-weight:600&quot;&gt;Topics:&lt;/span&gt; %1</source>
         <translation>&lt;span style=&quot;font-weight:600&quot;&gt;话题数：&lt;/span&gt; %1</translation>
     </message>
@@ -4381,12 +4489,17 @@ Suffix will be the group name.</source>
         <translation>刷新派生标记</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
+        <source>Clear data points</source>
+        <translation>清空数据点</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+57"/>
         <source>Stop forced streaming</source>
         <translation>停止强制接收数据流</translation>
     </message>
@@ -4396,7 +4509,7 @@ Suffix will be the group name.</source>
         <translation>强制接收话题数据流</translation>
     </message>
     <message>
-        <location line="+104"/>
+        <location line="+109"/>
         <source>Dataset %1</source>
         <translation>数据集 %1</translation>
     </message>
@@ -4461,15 +4574,17 @@ Suffix will be the group name.</source>
         <translation>编辑选中的自定义话题</translation>
     </message>
     <message>
+        <location line="+8"/>
         <source>View the formula (created by %1; read-only)</source>
         <translation>查看公式（由 %1 创建；只读）</translation>
     </message>
     <message>
+        <location line="-1"/>
         <source>View the formula (read-only)</source>
         <translation>查看公式（只读）</translation>
     </message>
     <message>
-        <location line="+98"/>
+        <location line="-757"/>
         <source>&lt;span style=&quot;font-weight:600&quot;&gt;Description:&lt;/span&gt; %1</source>
         <translation>&lt;span style=&quot;font-weight:600&quot;&gt;说明：&lt;/span&gt; %1</translation>
     </message>
@@ -4482,7 +4597,7 @@ Suffix will be the group name.</source>
 <context>
     <name>PJ::CurveTreeView</name>
     <message>
-        <location filename="../../pj_widgets/src/CurveTreeView.cpp" line="+401"/>
+        <location filename="../../pj_widgets/src/CurveTreeView.cpp" line="+396"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
@@ -4492,7 +4607,7 @@ Suffix will be the group name.</source>
         <translation>值</translation>
     </message>
     <message>
-        <location line="+948"/>
+        <location line="+963"/>
         <source>Stop loading and keep the data received so far</source>
         <translation>停止加载并保留已接收的数据</translation>
     </message>
@@ -4510,7 +4625,7 @@ Suffix will be the group name.</source>
 <context>
     <name>PJ::CustomWidgetConfigPanel</name>
     <message>
-        <location filename="../src/ui/CustomWidgetConfigPanel.cpp" line="+190"/>
+        <location filename="../src/ui/CustomWidgetConfigPanel.cpp" line="+202"/>
         <source>Custom Widget</source>
         <translation>自定义控件</translation>
     </message>
@@ -4565,7 +4680,7 @@ Suffix will be the group name.</source>
         <translation>用于 %1 的序列</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+72"/>
         <source>No loaded series fits this input.</source>
         <translation>已加载的序列均不适用于此输入。</translation>
     </message>
@@ -4675,7 +4790,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>无法读取其输入：%1</translation>
     </message>
     <message>
-        <location line="+157"/>
+        <location line="+165"/>
         <source>number</source>
         <translation>数值</translation>
     </message>
@@ -4813,7 +4928,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::DepthImageLayer</name>
     <message>
-        <location filename="../../pj_scene2D/widgets/src/layers/depth_image_layer.cpp" line="+76"/>
+        <location filename="../../pj_scene2D/widgets/src/layers/depth_image_layer.cpp" line="+45"/>
         <source>Turbo</source>
         <translation>Turbo</translation>
     </message>
@@ -4833,7 +4948,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>灰度</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+8"/>
         <source>Invert colormap</source>
         <translation>反转色图</translation>
     </message>
@@ -4899,7 +5014,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>绘图</translation>
     </message>
     <message>
-        <location line="+388"/>
+        <location line="+399"/>
         <source>&quot;%1&quot; cannot be displayed on its own, but a plugin panel can read it.</source>
         <translation>“%1”无法单独显示，但插件面板可以读取它。</translation>
     </message>
@@ -4919,7 +5034,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>%1 个主题由自定义控件显示。请先在此面板中创建一个自定义控件。</translation>
     </message>
     <message>
-        <location line="+479"/>
+        <location line="+528"/>
         <source>Close Settings</source>
         <translation>关闭设置</translation>
     </message>
@@ -4939,7 +5054,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>粘贴</translation>
     </message>
     <message>
-        <location filename="../tests/wasm_acceptance_probes.inc" line="+1502"/>
+        <location filename="../tests/wasm_acceptance_probes.inc" line="+1511"/>
         <location filename="../../pj_plotting/widget/src/DockWidget.cpp" line="+5"/>
         <source>Split Horizontally</source>
         <translation>水平拆分</translation>
@@ -4958,7 +5073,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::ExtensionCatalogService</name>
     <message>
-        <location filename="../../pj_runtime/src/ExtensionCatalogService.cpp" line="+871"/>
+        <location filename="../../pj_runtime/src/ExtensionCatalogService.cpp" line="+873"/>
         <source>All supported files</source>
         <translation>所有支持的文件</translation>
     </message>
@@ -4971,7 +5086,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::ExtensionManager</name>
     <message>
-        <location filename="../../pj_marketplace/src/core/ExtensionManager.cpp" line="+858"/>
+        <location filename="../../pj_marketplace/src/core/ExtensionManager.cpp" line="+970"/>
         <source>Not available for this platform (%1)</source>
         <translation>不适用于此平台（%1）</translation>
     </message>
@@ -4979,7 +5094,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::FileDialog</name>
     <message>
-        <location filename="../../pj_widgets/src/FileDialog.cpp" line="+75"/>
+        <location filename="../../pj_widgets/src/FileDialog.cpp" line="+77"/>
         <source>Binary file</source>
         <translation>二进制文件</translation>
     </message>
@@ -5009,28 +5124,32 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>%1 文件</translation>
     </message>
     <message>
-        <location line="+124"/>
+        <location line="+152"/>
         <source>Open File</source>
         <translation>打开文件</translation>
     </message>
     <message>
-        <location line="+147"/>
+        <location line="+148"/>
         <source>The folder %1 is not responding, showing your home folder instead.</source>
         <translation>文件夹 %1 无响应，改为显示您的主文件夹。</translation>
     </message>
     <message>
+        <location line="-162"/>
         <source>%1 already exists. Do you want to replace it?</source>
         <translation>%1 已存在。要替换它吗？</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
+        <location line="-1"/>
         <source>Replace</source>
         <translation>替换</translation>
     </message>
     <message>
+        <location line="-2"/>
         <source>Replace file?</source>
         <translation>替换文件？</translation>
     </message>
@@ -5038,13 +5157,13 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::FileLoader</name>
     <message>
-        <location filename="../src/FileLoader.cpp" line="+999"/>
+        <location filename="../src/FileLoader.cpp" line="+1020"/>
         <location line="+1"/>
         <source>Load Data</source>
         <translation>加载数据</translation>
     </message>
     <message>
-        <location line="+68"/>
+        <location line="+133"/>
         <location line="+3"/>
         <source>Replace Data</source>
         <translation>替换数据</translation>
@@ -5055,7 +5174,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>无法暂存选中的文件。</translation>
     </message>
     <message>
-        <location line="+126"/>
+        <location line="+120"/>
         <source>File has no extension; cannot pick a plugin.</source>
         <translation>文件没有扩展名，无法选择插件。</translation>
     </message>
@@ -5075,13 +5194,23 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>此布局需要数据源插件“%1”，但尚未安装用于处理 %2 文件的该插件。</translation>
     </message>
     <message>
-        <location line="+24"/>
-        <location line="+500"/>
+        <location line="+48"/>
+        <source>DataSource plugin &apos;%1&apos; is no longer installed for %2 files.</source>
+        <translation>用于打开 %2 文件的数据源插件“%1”已被卸载。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>%1 installed plugins open %2 files; &apos;%3&apos; loaded &apos;%4&apos;.</source>
+        <translation>已安装的插件中有 %1 个可以打开 %2 文件。“%4”由“%3”加载。</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <location line="+510"/>
         <source>Plugin &apos;%1&apos;: createHandle failed.</source>
         <translation>插件“%1”：createHandle 失败。</translation>
     </message>
     <message>
-        <location line="-483"/>
+        <location line="-493"/>
         <source>Could not create the time domain for %1.</source>
         <translation>无法为 %1 创建时间域。</translation>
     </message>
@@ -5092,45 +5221,33 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
     </message>
     <message>
         <location line="+68"/>
-        <location line="+393"/>
+        <location line="+391"/>
         <source>createDataset failed: %1</source>
         <translation>createDataset 失败：%1</translation>
     </message>
     <message>
-        <location line="-360"/>
-        <location line="+390"/>
-        <source>Plugin &apos;%1&apos;: service registration failed: %2</source>
-        <translation type="vanished">插件“%1”：服务注册失败：%2</translation>
-    </message>
-    <message>
-        <location line="-384"/>
-        <location line="+392"/>
-        <source>Plugin &apos;%1&apos;: bind failed: %2</source>
-        <translation type="vanished">插件“%1”：绑定失败：%2</translation>
-    </message>
-    <message>
-        <location line="-370"/>
+        <location line="-330"/>
         <source>Plugin &apos;%1&apos;: the saved configuration is not a JSON object and cannot be replayed.</source>
         <translation>插件“%1”：已保存的配置不是 JSON 对象，无法重新应用。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Plugin &apos;%1&apos; rejected the layout&apos;s saved configuration: %2</source>
         <translation>插件“%1”拒绝了布局中保存的配置：%2</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+12"/>
         <source>Layout preset rejected by &apos;%1&apos;: %2 — falling back to dialog</source>
         <translation>“%1”拒绝了布局预设：%2；将改为显示配置对话框</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+334"/>
+        <location line="+330"/>
         <source>Plugin &apos;%1&apos;: loadConfig failed: %2</source>
         <translation>插件“%1”：loadConfig 失败：%2</translation>
     </message>
     <message>
-        <location line="-293"/>
+        <location line="-285"/>
         <source>Plugin contract violation: %1. Reinstall the plugin from the Marketplace.</source>
         <translation>插件接口契约违规：%1。请从扩展市场重新安装此插件。</translation>
     </message>
@@ -5150,30 +5267,30 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>无法替换数据集 %1：选中的配置会生成 %2 个数据集。</translation>
     </message>
     <message>
-        <location line="-770"/>
+        <location line="-903"/>
         <source>Plugin &apos;%1&apos;: saveConfig failed: %2 — layout save will skip plugin config</source>
         <translation>插件“%1”：saveConfig 失败：%2；保存布局时将跳过插件配置</translation>
     </message>
     <message>
-        <location line="+941"/>
+        <location line="+1071"/>
         <source>Could not create the time domain for %1: %2</source>
         <translation>无法为 %1 创建时间域：%2</translation>
     </message>
     <message>
-        <location line="+270"/>
-        <location line="+367"/>
+        <location line="+256"/>
+        <location line="+337"/>
         <source>Loader metadata rejected: %1</source>
         <translation>加载器元数据被拒绝：%1</translation>
     </message>
     <message>
-        <location line="-332"/>
-        <location line="+177"/>
+        <location line="-302"/>
+        <location line="+176"/>
         <location line="+3"/>
         <source>Import discarded</source>
         <translation>已放弃导入</translation>
     </message>
     <message>
-        <location line="-176"/>
+        <location line="-175"/>
         <source>All %1 entries of &apos;%2&apos; failed to load:
 %3</source>
         <translation>“%2”的全部 %1 个条目均加载失败：
@@ -5185,33 +5302,33 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>无法加载“%1”：文件不可读。</translation>
     </message>
     <message>
-        <location line="-191"/>
-        <location line="+333"/>
+        <location line="-187"/>
+        <location line="+328"/>
         <source>Plugin &apos;%1&apos;: start failed: %2</source>
         <translation>插件“%1”：启动失败：%2</translation>
     </message>
     <message>
-        <location line="-1420"/>
+        <location line="-1535"/>
         <source>Plugin &apos;%1&apos; loaded no data</source>
         <translation>插件“%1”未加载任何数据</translation>
     </message>
     <message>
-        <location line="+138"/>
+        <location line="+155"/>
         <source>The browser can no longer read &apos;%1&apos;: it changed or was removed on disk since it was opened. Data loaded from it may be incomplete; open it again to reload it.</source>
         <translation>浏览器无法再读取“%1”：该文件自打开后已在磁盘上更改或移除。从中加载的数据可能不完整，请重新打开以重新加载。</translation>
     </message>
     <message>
-        <location line="+1141"/>
+        <location line="+1240"/>
         <source>not a readable file.</source>
         <translation>不是可读取的文件。</translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+162"/>
         <source>Plugin &apos;%1&apos;: derived-series replay failed: %2</source>
         <translation>插件“%1”：派生序列重放失败：%2</translation>
     </message>
     <message>
-        <location line="+182"/>
+        <location line="+148"/>
         <source>Could not load &apos;%1&apos;: %2</source>
         <translation>无法加载“%1”：%2</translation>
     </message>
@@ -5231,6 +5348,8 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>确定</translation>
     </message>
     <message>
+        <location line="-1022"/>
+        <location line="+389"/>
         <source>Plugin &apos;%1&apos;: %2</source>
         <translation>插件“%1”：%2</translation>
     </message>
@@ -5252,7 +5371,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::FilterEditorPanel</name>
     <message>
-        <location filename="../../pj_plotting/widget/src/FilterEditorPanel.cpp" line="+114"/>
+        <location filename="../../pj_plotting/widget/src/FilterEditorPanel.cpp" line="+120"/>
         <location line="+336"/>
         <source>Apply</source>
         <translation>应用</translation>
@@ -5334,7 +5453,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
     </message>
     <message>
         <location line="+71"/>
-        <location line="+40"/>
+        <location line="+41"/>
         <source>filtered</source>
         <translation>滤波结果</translation>
     </message>
@@ -5359,7 +5478,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>%1：滤波器“%2”不可用</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+10"/>
         <source>update %1: %2</source>
         <translation>更新 %1：%2</translation>
     </message>
@@ -5382,12 +5501,12 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::HttpGet</name>
     <message>
-        <location filename="../../pj_runtime/src/HttpGet.cpp" line="+124"/>
+        <location filename="../../pj_runtime/src/HttpGet.cpp" line="+127"/>
         <source>only http(s) URLs can be fetched: %1</source>
         <translation>只能获取 http(s) URL：%1</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+85"/>
         <source>download exceeds the %1 MiB limit</source>
         <translation>下载超过 %1 MiB 的限制</translation>
     </message>
@@ -5395,7 +5514,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::ImageLayer</name>
     <message>
-        <location filename="../../pj_scene2D/widgets/src/layers/image_layer.cpp" line="+159"/>
+        <location filename="../../pj_scene2D/widgets/src/layers/image_layer.cpp" line="+161"/>
         <source>Rectify</source>
         <translation>畸变校正</translation>
     </message>
@@ -5430,7 +5549,7 @@ for example when the stream is already rectified.</source>
 <context>
     <name>PJ::LayerRowWidget</name>
     <message>
-        <location filename="../../pj_widgets/src/LayerListView.cpp" line="+70"/>
+        <location filename="../../pj_widgets/src/LayerListView.cpp" line="+72"/>
         <source>Toggle layer visibility</source>
         <translation>显示或隐藏图层</translation>
     </message>
@@ -5631,7 +5750,7 @@ for example when the stream is already rectified.</source>
 <context>
     <name>PJ::LeftPanel</name>
     <message>
-        <location filename="../src/ui/LeftPanel.cpp" line="+77"/>
+        <location filename="../src/ui/LeftPanel.cpp" line="+78"/>
         <source>(no recent layouts)</source>
         <translation>（没有最近使用的布局）</translation>
     </message>
@@ -5662,7 +5781,12 @@ for example when the stream is already rectified.</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location line="+151"/>
+        <location line="+70"/>
+        <source>Clear streaming data points (%1)</source>
+        <translation>清空流式数据点（%1）</translation>
+    </message>
+    <message>
+        <location line="+85"/>
         <source>Resume streaming</source>
         <translation>恢复接收数据流</translation>
     </message>
@@ -5682,15 +5806,33 @@ for example when the stream is already rectified.</source>
         <translation>录制每个活动数据流中已订阅的话题，每个数据流保存为一个 MCAP 文件</translation>
     </message>
     <message>
-        <location line="+218"/>
+        <location line="+227"/>
         <source>(no cloud plugins)</source>
         <translation>（没有云端插件）</translation>
     </message>
 </context>
 <context>
+    <name>PJ::LoaderChoiceDialog</name>
+    <message>
+        <location filename="../src/ui/LoaderChoiceDialog.cpp" line="+19"/>
+        <source>Load Data</source>
+        <translation>加载数据</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Several plugins can open %1. Which one should load it?</source>
+        <translation>有多个插件可以打开 %1。请选择要使用的插件。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Don&apos;t ask again for %1 files in this session</source>
+        <translation>本次会话中不再询问 %1 文件</translation>
+    </message>
+</context>
+<context>
     <name>PJ::LogView</name>
     <message>
-        <location filename="../../pj_log/widget/src/LogView.cpp" line="+288"/>
+        <location filename="../../pj_log/widget/src/LogView.cpp" line="+331"/>
         <source>Show the entries after the playhead, greyed</source>
         <translation>以灰色显示播放位置之后的记录</translation>
     </message>
@@ -5700,7 +5842,7 @@ for example when the stream is already rectified.</source>
         <translation>隐藏播放位置之后的记录</translation>
     </message>
     <message>
-        <location line="+110"/>
+        <location line="+128"/>
         <source>Time: %1</source>
         <translation>时间：%1</translation>
     </message>
@@ -5733,12 +5875,12 @@ for example when the stream is already rectified.</source>
 <context>
     <name>PJ::MainWindow</name>
     <message>
-        <location filename="../src/MainWindow.cpp" line="+452"/>
+        <location filename="../src/MainWindow.cpp" line="+528"/>
         <source>PlotJuggler 4 Layout (*.pj4.xml)</source>
         <translation>PlotJuggler 4 布局 (*.pj4.xml)</translation>
     </message>
     <message>
-        <location line="+415"/>
+        <location line="+422"/>
         <source>Open Data File...</source>
         <translation>打开数据文件…</translation>
     </message>
@@ -5807,12 +5949,13 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+6865"/>
+        <location line="+7184"/>
+        <location line="+230"/>
         <source>Details are in the notifications.</source>
         <translation>详情请查看通知。</translation>
     </message>
     <message>
-        <location line="-6831"/>
+        <location line="-7380"/>
         <location line="+38"/>
         <source>This object topic cannot be displayed (type %1).</source>
         <translation>无法显示此对象话题（类型为 %1）。</translation>
@@ -5828,19 +5971,23 @@ for example when the stream is already rectified.</source>
         <translation>无法在二维视图中显示此对象话题（类型为 %1）。通常是因为数据源未为该话题注册解析器，或者内置查看器尚不支持此类型。</translation>
     </message>
     <message>
-        <location line="+154"/>
-        <location line="+2075"/>
-        <location line="+79"/>
+        <location line="+2335"/>
+        <location line="+127"/>
         <source>dataset removed</source>
         <translation>数据集已移除</translation>
     </message>
     <message>
-        <location line="-1864"/>
+        <location line="-2026"/>
         <source>Start Streaming</source>
         <translation>开始接收数据流</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-370"/>
+        <source>dataset merged</source>
+        <translation>数据集已合并</translation>
+    </message>
+    <message>
+        <location line="+370"/>
         <source>The stream could not be started:
 
 %1</source>
@@ -5863,7 +6010,12 @@ for example when the stream is already rectified.</source>
 %1</translation>
     </message>
     <message>
-        <location line="+236"/>
+        <location line="+6"/>
+        <source>Some data received while paused could not be added: %1</source>
+        <translation>暂停期间收到的部分数据无法添加。原因是 %1</translation>
+    </message>
+    <message>
+        <location line="+243"/>
         <source>Stop loading…</source>
         <translation>停止加载…</translation>
     </message>
@@ -5889,17 +6041,18 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+1439"/>
-        <location line="+173"/>
-        <location line="+1999"/>
-        <location line="+477"/>
-        <location line="+2194"/>
-        <location line="+1107"/>
+        <location line="+1502"/>
+        <location line="+117"/>
+        <location line="+21"/>
+        <location line="+2202"/>
+        <location line="+490"/>
+        <location line="+2511"/>
+        <location line="+1231"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location line="-7313"/>
+        <location line="-7998"/>
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
@@ -5909,12 +6062,12 @@ for example when the stream is already rectified.</source>
         <translation>重做</translation>
     </message>
     <message>
-        <location line="+77"/>
+        <location line="+95"/>
         <source>No widget selected</source>
         <translation>未选择视图组件</translation>
     </message>
     <message>
-        <location line="+409"/>
+        <location line="+410"/>
         <source>Loaded test sin/cos data</source>
         <translation>已加载正弦/余弦测试数据</translation>
     </message>
@@ -5955,23 +6108,23 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+105"/>
-        <location line="+2344"/>
+        <location line="+5603"/>
         <source>The layout still contains an ephemeral browser path and was not downloaded.</source>
         <translation>布局仍包含临时浏览器路径，因此未下载。</translation>
     </message>
     <message>
-        <location line="-2208"/>
+        <location line="-5467"/>
         <source>Remove all Datasets</source>
         <translation>移除全部数据集</translation>
     </message>
     <message>
-        <location line="+179"/>
+        <location line="+180"/>
         <location line="+18"/>
         <source>Marketplace</source>
         <translation>扩展市场</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+286"/>
         <source>The source was reloaded, but some workspace bindings could not be mapped to its new datasets.</source>
         <translation>已重新加载数据源，但部分工作区绑定无法映射到新的数据集。</translation>
     </message>
@@ -5998,12 +6151,12 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+4843"/>
+        <location line="+5341"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location line="-4676"/>
+        <location line="-5230"/>
         <source>Are you sure you want to remove &apos;%1&apos; and its data?</source>
         <translation>确定要移除“%1”及其数据吗？</translation>
     </message>
@@ -6028,7 +6181,27 @@ for example when the stream is already rectified.</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location line="+242"/>
+        <location line="+18"/>
+        <source>Remove all datasets</source>
+        <translation>移除所有数据集</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Are you sure you want to remove all datasets and their data? Running streams and loads stop. Plots and panels stay, empty, and won&apos;t fill again when the same data returns. This cannot be undone.</source>
+        <translation>确定要移除所有数据集及其数据吗？正在运行的数据流和加载任务将停止。图表和面板会保留，但内容将清空。即使再次收到相同的数据，也不会自动填入。此操作无法撤销。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove all</source>
+        <translation>全部移除</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>A layout still waiting for its data was not loaded: all datasets were removed.</source>
+        <translation>所有数据集均已移除，仍在等待数据的布局未能加载。</translation>
+    </message>
+    <message>
+        <location line="+289"/>
         <source>Update with &lt;code&gt;sudo apt update &amp;amp;&amp;amp; sudo apt upgrade&lt;/code&gt;</source>
         <translation>使用以下命令更新：&lt;code&gt;sudo apt update &amp;amp;&amp;amp; sudo apt upgrade&lt;/code&gt;</translation>
     </message>
@@ -6039,6 +6212,11 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+4"/>
+        <source>Update with &lt;code&gt;sudo snap refresh plotjuggler4&lt;/code&gt;</source>
+        <translation>使用 &lt;code&gt;sudo snap refresh plotjuggler4&lt;/code&gt; 更新</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>&lt;a href=&quot;pj-update:maintenance-tool&quot;&gt;Update now&lt;/a&gt; (PlotJuggler will close)</source>
         <translation>&lt;a href=&quot;pj-update:maintenance-tool&quot;&gt;立即更新&lt;/a&gt;（PlotJuggler 将关闭）</translation>
     </message>
@@ -6068,7 +6246,7 @@ for example when the stream is already rectified.</source>
         <translation>无法启动 PlotJuggler 维护工具。</translation>
     </message>
     <message>
-        <location line="+835"/>
+        <location line="+882"/>
         <source>Nothing to record: start a streaming source first.</source>
         <translation>没有可录制的内容：请先启动一个流式数据源。</translation>
     </message>
@@ -6150,41 +6328,38 @@ for example when the stream is already rectified.</source>
         <translation> | 已丢弃 %1 条</translation>
     </message>
     <message>
-        <location line="+229"/>
+        <location line="+235"/>
         <source>application shutdown</source>
         <translation>应用程序关闭</translation>
     </message>
     <message>
         <location line="+89"/>
-        <location line="+461"/>
-        <location line="+244"/>
-        <location line="+13"/>
+        <location line="+501"/>
+        <location line="+261"/>
+        <location line="+9"/>
         <location line="+41"/>
         <location line="+123"/>
         <location line="+416"/>
         <location line="+8"/>
         <location line="+15"/>
         <location line="+6"/>
-        <location line="+430"/>
-        <location line="+215"/>
-        <location line="+19"/>
-        <location line="+371"/>
-        <location line="+309"/>
+        <location line="+437"/>
+        <location line="+297"/>
+        <location line="+22"/>
+        <location line="+393"/>
+        <location line="+322"/>
         <source>Load Layout</source>
         <translation>加载布局</translation>
     </message>
     <message>
-        <location line="-2656"/>
+        <location line="-2836"/>
         <location line="+25"/>
-        <location line="+2763"/>
-        <location line="+26"/>
-        <location line="+7"/>
-        <location line="+5"/>
+        <location line="+3047"/>
         <source>Save Layout</source>
         <translation>保存布局</translation>
     </message>
     <message>
-        <location line="-2819"/>
+        <location line="-3065"/>
         <source>Requested layout download: %1</source>
         <translation>已请求下载布局：%1</translation>
     </message>
@@ -6199,7 +6374,7 @@ for example when the stream is already rectified.</source>
         <translation>保存布局及数据源引用</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+9"/>
         <source>Requested source-bound layout download: %1</source>
         <translation>已请求下载绑定数据源的布局：%1</translation>
     </message>
@@ -6224,30 +6399,24 @@ for example when the stream is already rectified.</source>
         <translation>（没有可用的工具箱）</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+15"/>
         <source>Cannot open &apos;%1&apos; for reading.</source>
         <translation>无法打开“%1”进行读取。</translation>
     </message>
     <message>
-        <location line="+10"/>
-        <location line="+422"/>
-        <source>&apos;%1&apos; is not a valid PJ4 layout: %2 (line %3, col %4)</source>
-        <translation type="vanished">“%1”不是有效的 PJ4 布局：%2（第 %3 行，第 %4 列）</translation>
-    </message>
-    <message>
-        <location line="-404"/>
-        <location line="+416"/>
+        <location line="+61"/>
+        <location line="+440"/>
         <source>&apos;%1&apos; cannot be loaded: %2</source>
         <translation>无法加载“%1”：%2</translation>
     </message>
     <message>
-        <location line="-403"/>
-        <location line="+425"/>
+        <location line="-427"/>
+        <location line="+449"/>
         <source>Layout &apos;%1&apos; was saved by a newer PJ4 (pj4_version=%2 &gt; %3); loading best-effort.</source>
         <translation>布局“%1”由更高版本的 PJ4 保存（pj4_version=%2 &gt; %3）；将尽可能加载。</translation>
     </message>
     <message>
-        <location line="-400"/>
+        <location line="-413"/>
         <source>same file</source>
         <translation>同一文件</translation>
     </message>
@@ -6307,7 +6476,7 @@ for example when the stream is already rectified.</source>
 %1</translation>
     </message>
     <message>
-        <location line="+77"/>
+        <location line="+95"/>
         <source>Layout &apos;%1&apos; fits %2 loaded datasets; it shows the first loaded one, &quot;%3&quot;.</source>
         <translation>布局“%1”与 %2 个已加载的数据集匹配，将显示最先加载的“%3”。</translation>
     </message>
@@ -6327,7 +6496,7 @@ for example when the stream is already rectified.</source>
         <translation>在询问期间，部分选中的数据集已被移除，布局将显示其余数据集。</translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="+115"/>
         <location line="+11"/>
         <location line="+10"/>
         <location line="+64"/>
@@ -6337,13 +6506,13 @@ for example when the stream is already rectified.</source>
         <location line="+99"/>
         <location line="+10"/>
         <location line="+7"/>
-        <location line="+356"/>
-        <location line="+53"/>
+        <location line="+359"/>
+        <location line="+54"/>
         <source>Load source-bound layout</source>
         <translation>加载绑定数据源的布局</translation>
     </message>
     <message>
-        <location line="-786"/>
+        <location line="-790"/>
         <source>This layout references cloud-materialized data sources, which are unsupported in the browser. Open it in the desktop PlotJuggler instead.</source>
         <translation>此布局引用了从云端下载的数据源，浏览器暂不支持。请使用桌面版 PlotJuggler 打开。</translation>
     </message>
@@ -6419,7 +6588,7 @@ for example when the stream is already rectified.</source>
         <translation>布局的数据源总大小超过了下载布局允许加载的上限（%1 MiB）。</translation>
     </message>
     <message>
-        <location line="+100"/>
+        <location line="+103"/>
         <source>A staged source could not be queued for import.</source>
         <translation>某个已暂存的数据源无法加入导入队列。</translation>
     </message>
@@ -6460,33 +6629,33 @@ for example when the stream is already rectified.</source>
         <translation>保存的数据源时间轴包含无效的轨道位置。</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+60"/>
         <source>Stream &apos;%1&apos; could not start: %2</source>
         <translation>数据流“%1”未能启动：%2</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+84"/>
         <source>The failed source replay was removed, but the previous workspace could not be restored exactly.</source>
         <translation>已移除失败的数据源重放结果，但无法精确恢复之前的工作区。</translation>
     </message>
     <message>
-        <location line="-348"/>
-        <location line="+458"/>
+        <location line="-357"/>
+        <location line="+465"/>
         <source>&apos;%1&apos; could not be downloaded: %2</source>
         <translation>无法下载“%1”：%2</translation>
     </message>
     <message>
-        <location line="-3051"/>
+        <location line="-3167"/>
         <source>New release available: &lt;span style=&apos;font-weight:600;&apos;&gt;%1&lt;/span&gt;</source>
         <translation>有新版本可用：&lt;span style=&apos;font-weight:600;&apos;&gt;%1&lt;/span&gt;</translation>
     </message>
     <message>
-        <location line="+1330"/>
+        <location line="+1386"/>
         <source>Bind to this data source (stores the stream settings, credentials included)</source>
         <translation>绑定到此数据源（保存流设置，包括凭据）</translation>
     </message>
     <message>
-        <location line="+344"/>
+        <location line="+384"/>
         <source>Streaming sources: %1</source>
         <translation>流数据源：%1</translation>
     </message>
@@ -6520,12 +6689,12 @@ for example when the stream is already rectified.</source>
 %1</translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+181"/>
         <source>Stream &apos;%1&apos;: %2</source>
         <translation>流“%1”：%2</translation>
     </message>
     <message>
-        <location line="+195"/>
+        <location line="+190"/>
         <source>&apos;%1&apos; records a malformed content fingerprint.</source>
         <translation>&apos;%1&apos; 记录的内容指纹格式无效。</translation>
     </message>
@@ -6570,13 +6739,13 @@ for example when the stream is already rectified.</source>
         <translation>&apos;%1&apos; 不是保存此布局时使用的文件（内容指纹不同）。</translation>
     </message>
     <message>
-        <location line="+476"/>
+        <location line="+489"/>
         <source>Open Preset</source>
         <translation>打开预设</translation>
     </message>
     <message>
-        <location line="+168"/>
-        <location line="+54"/>
+        <location line="+244"/>
+        <location line="+57"/>
         <source>No data is loaded. Open a data source before applying this layout.</source>
         <translation>当前没有加载数据。请先打开数据源，再应用此布局。</translation>
     </message>
@@ -6587,46 +6756,36 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+22"/>
-        <location line="+85"/>
+        <location line="+89"/>
         <source>Loaded layout: %1</source>
         <translation>已加载布局：%1</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-43"/>
         <source>Layout was parsed but could not be applied. If a data source was reloaded, it is still loaded.</source>
         <translation>布局已解析，但无法应用。若已重新加载数据源，该数据仍然保留。</translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+90"/>
         <source>Layout was parsed but could not be applied.</source>
         <translation>布局已解析，但无法应用。</translation>
     </message>
     <message numerus="yes">
-        <location line="+252"/>
+        <location line="+264"/>
         <source>%n layout reference(s) could not be bound after the import: %1</source>
         <translation>
             <numerusform>导入后无法绑定 %n 个布局引用：%1</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location line="+22"/>
+        <location line="+26"/>
         <source>%n scene layer(s) could not be rebound after progressive load.</source>
         <translation>
             <numerusform>渐进式加载后无法重新绑定 %n 个场景图层。</numerusform>
         </translation>
     </message>
     <message>
-        <location line="+44"/>
-        <source>A saved scene element was invalid; the previous workspace was restored.</source>
-        <translation type="vanished">某个已保存的场景元素无效；已恢复之前的工作区。</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>A saved scene element was invalid, and the previous workspace could not be fully restored against the reloaded data. The partial layout was kept as the new undo baseline.</source>
-        <translation type="vanished">某个已保存的场景元素无效，且无法基于重新加载的数据完整恢复之前的工作区。已保留部分恢复的布局，作为新的撤销基线。</translation>
-    </message>
-    <message>
-        <location line="+169"/>
+        <location line="+222"/>
         <source>Layout import was cancelled; the previous workspace was restored.</source>
         <translation>布局导入已取消；已恢复之前的工作区。</translation>
     </message>
@@ -6657,37 +6816,45 @@ for example when the stream is already rectified.</source>
         <translation>取消加载布局</translation>
     </message>
     <message>
-        <location line="+126"/>
+        <location line="+281"/>
         <source>The layout&apos;s streaming sources cannot be saved: %1</source>
         <translation>无法保存布局中的流数据源：%1</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+30"/>
         <source>Cannot open &apos;%1&apos; for writing.</source>
         <translation>无法打开“%1”进行写入。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+5"/>
         <source>Failed to write layout to &apos;%1&apos;: %2</source>
         <translation>无法将布局写入“%1”：%2</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>Failed to finalize layout &apos;%1&apos;: %2</source>
         <translation>无法完成布局“%1”的保存：%2</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Saved layout: %1</source>
         <translation>已保存布局：%1</translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="-140"/>
+        <location line="+230"/>
         <source>A derived series saved in the layout could not be restored and was skipped.</source>
         <translation>布局中保存的一条派生序列无法恢复，已跳过。</translation>
     </message>
+    <message numerus="yes">
+        <location line="-222"/>
+        <source>%n derived series saved in the layout restored once their input arrived.</source>
+        <translation>
+            <numerusform>输入数据到达后，已恢复布局中保存的 %n 条派生序列。</numerusform>
+        </translation>
+    </message>
     <message>
-        <location line="+132"/>
+        <location line="+360"/>
         <source>&apos;%1&apos; has no owner and cannot be deleted from here</source>
         <translation>“%1”没有所有者，无法在此删除</translation>
     </message>
@@ -6707,7 +6874,7 @@ for example when the stream is already rectified.</source>
         <translation>无法删除“%1”：受保护的“%2”正在读取其输出</translation>
     </message>
     <message>
-        <location line="+74"/>
+        <location line="+85"/>
         <source>Delete derived topic?</source>
         <translation>删除派生话题？</translation>
     </message>
@@ -6721,13 +6888,13 @@ for example when the stream is already rectified.</source>
 • %1</translation>
     </message>
     <message>
-        <location line="+375"/>
-        <location line="+55"/>
+        <location line="+426"/>
+        <location line="+57"/>
         <source>The saved per-source time offsets could not be applied.</source>
         <translation>无法应用已保存的各数据源时间偏移。</translation>
     </message>
     <message numerus="yes">
-        <location line="-38"/>
+        <location line="-40"/>
         <source>%n curve(s) have no matching data: %1</source>
         <translation>
             <numerusform>%n 条曲线没有匹配的数据：%1</numerusform>
@@ -6741,7 +6908,7 @@ for example when the stream is already rectified.</source>
         </translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+25"/>
         <source>A 2D/3D scene could not restore its layers (the element is named in the log).</source>
         <translation>某个二维/三维场景无法恢复图层（日志中已标明对应元素）。</translation>
     </message>
@@ -6775,7 +6942,7 @@ for example when the stream is already rectified.</source>
         <translation>无法恢复重做状态</translation>
     </message>
     <message numerus="yes">
-        <location line="+501"/>
+        <location line="+570"/>
         <source>The layout references %n curve(s) not present in the current data:</source>
         <translation>
             <numerusform>此布局引用了当前数据中不存在的 %n 条曲线：</numerusform>
@@ -6841,7 +7008,7 @@ for example when the stream is already rectified.</source>
         <translation>无法从布局重建图表标签页。</translation>
     </message>
     <message>
-        <location line="+219"/>
+        <location line="+217"/>
         <source>Link X axis</source>
         <translation>联动 X 轴</translation>
     </message>
@@ -6861,12 +7028,7 @@ for example when the stream is already rectified.</source>
         <translation>切换时间游标显示：仅游标线 / 游标线和数值 / 游标线、数值和名称</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <source>Legend position — left-click walks TR → TL → BL → BR, then unchecks at TR before the next cycle. Right-click toggles show/hide at the current corner.</source>
-        <translation>图例位置：左键依次切换右上 → 左上 → 左下 → 右下，然后在右上角关闭显示，再开始下一轮。右键切换当前角落图例的显示或隐藏。</translation>
-    </message>
-    <message>
-        <location line="+17"/>
+        <location line="+30"/>
         <source>Show point in plot</source>
         <translation>显示光标处数据点的数值</translation>
     </message>
@@ -6911,67 +7073,7 @@ for example when the stream is already rectified.</source>
         <translation>重置时间轴的全部更改</translation>
     </message>
     <message>
-        <location line="+81"/>
-        <source>Curve Width</source>
-        <translation>曲线宽度</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Line width 1.0</source>
-        <translation>线宽 1.0</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Line width 1.5</source>
-        <translation>线宽 1.5</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Line width 2.0</source>
-        <translation>线宽 2.0</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Line width 3.0</source>
-        <translation>线宽 3.0</translation>
-    </message>
-    <message>
-        <location line="+24"/>
-        <source>Curve Style</source>
-        <translation>曲线样式</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Lines</source>
-        <translation>线条</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Dots</source>
-        <translation>散点</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Lines and Dots</source>
-        <translation>线条和散点</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Sticks</source>
-        <translation>针状线</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Steps (pre)</source>
-        <translation>阶梯（前置）</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Steps (post)</source>
-        <translation>阶梯（后置）</translation>
-    </message>
-    <message>
-        <location line="+335"/>
+        <location line="+283"/>
         <source>Cancel download?</source>
         <translation>取消下载？</translation>
     </message>
@@ -6991,7 +7093,7 @@ for example when the stream is already rectified.</source>
         <translation>继续下载</translation>
     </message>
     <message>
-        <location line="+232"/>
+        <location line="+218"/>
         <source>Failed to publish toolbox services for &apos;%1&apos;: %2</source>
         <translation>无法为“%1”发布工具箱服务：%2</translation>
     </message>
@@ -7053,7 +7155,7 @@ for example when the stream is already rectified.</source>
         <translation>AI 智能体：%1</translation>
     </message>
     <message>
-        <location line="-3057"/>
+        <location line="-3184"/>
         <source>The layout&apos;s derived objects could not be restored: %1 The previous workspace was restored.</source>
         <translation>无法恢复布局中的派生对象：%1。已恢复之前的工作区。</translation>
     </message>
@@ -7063,7 +7165,12 @@ for example when the stream is already rectified.</source>
         <translation>无法恢复布局中的派生对象：%1。重新加载的数据无法完整恢复之前的工作区，已将部分恢复的布局保留为新的撤销基准。</translation>
     </message>
     <message>
-        <location line="+3155"/>
+        <location line="+2409"/>
+        <source>Legend position: left-click walks TR → TL → BL → BR, then unchecks at TR before the next cycle. Right-click toggles show/hide at the current corner.</source>
+        <translation>图例位置：左键依次切换右上 → 左上 → 左下 → 右下，然后在右上角关闭显示，再开始下一轮。右键切换当前角落图例的显示或隐藏。</translation>
+    </message>
+    <message>
+        <location line="+873"/>
         <source>Toolbox</source>
         <translation>工具箱</translation>
     </message>
@@ -7088,29 +7195,33 @@ for example when the stream is already rectified.</source>
         <translation>无法创建“%1”的面板界面</translation>
     </message>
     <message>
-        <location line="+176"/>
+        <location line="+180"/>
         <source>Layout restore kept the current pinned panels: &apos;%1&apos; has a job still running.</source>
         <translation>恢复布局时保留了当前固定的面板：“%1”仍有任务在运行。</translation>
     </message>
     <message>
-        <location line="-301"/>
+        <location line="-305"/>
         <source>Not connecting to the AI agent relay %1: it must be an http address on this computer (127.0.0.1).</source>
         <translation>未连接到 AI 智能体中继 %1：它必须是本机（127.0.0.1）上的 http 地址。</translation>
     </message>
     <message>
+        <location line="-6996"/>
         <source>Drop the URDF file onto a 3D view.</source>
         <translation>将 URDF 文件拖到 3D 视图上。</translation>
     </message>
     <message>
+        <location line="+1473"/>
         <source>Layout &apos;%1&apos; names &apos;%2&apos; relative to its folder, but it has no folder: that data is neither loaded nor bound.</source>
         <translation>布局“%1”以相对路径引用了“%2”，但没有所在文件夹，因此这份数据未加载，也未绑定。</translation>
     </message>
     <message>
+        <location line="+1901"/>
+        <location line="+507"/>
         <source>A layout still waiting for its data was not loaded: another layout load replaced it.</source>
         <translation>正在等待数据的布局未加载：已改为加载另一个布局。</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="-282"/>
         <source>%1: %2</source>
         <translation>%1：%2</translation>
     </message>
@@ -7471,102 +7582,127 @@ for example when the stream is already rectified.</source>
         <translation>在三维场景中显示 EasyNavigation NavMap 三角网格导航地图（navmap_ros_interfaces/msg/NavMap）及其各单元图层，并应用随附发布的 NavMapLayer 更新。</translation>
     </message>
     <message>
+        <location line="+5"/>
         <source>Ardupilot BIN Loader</source>
         <translation>ArduPilot BIN 加载器</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Data loader for Ardupilot BIN files. Flight log format for Ardupilot.</source>
         <translation>加载 ArduPilot 的 BIN 飞行日志。</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>ArduPilot BIN (Contributed)</source>
         <translation>ArduPilot BIN（社区贡献）</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>ArduPilot DataFlash BIN logs: numeric fields, sensor instances, units, parameters and message timelines. Preview release for PlotJuggler 4 (SDK 0.34.1); Linux x86_64 requires Ubuntu 22.04 or newer.</source>
         <translation>读取 ArduPilot DataFlash BIN 日志中的数值字段、传感器实例、单位、参数和消息时间线。此为 PlotJuggler 4 预览版插件（SDK 0.34.1）；Linux x86_64 需要 Ubuntu 22.04 或更新版本。</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>Decodes Apache Arrow IPC data, which carries its own schema, into plottable series. Needed by sources that deliver Arrow data, such as the Mosaico Cloud Server.</source>
         <translation>将自带架构定义的 Apache Arrow IPC 数据解码为可绘制的序列。Mosaico 云服务器等提供 Arrow 数据的数据源需要此解析器。</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>Basic Widgets</source>
         <translation>基础控件</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Gauge, numeric indicator, traffic light and value table dock widgets for live values.</source>
         <translation>用于显示实时数值的可停靠控件，包括仪表、数值指示器、信号灯和值表。</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>Decodes data recorded or streamed with the DataTamer logging library into plottable series.</source>
         <translation>将 DataTamer 日志库记录或传输的数据解码为可绘制的序列。</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>Stream live ROS data from a Foxglove WebSocket server, such as foxglove_bridge running on your robot (the same server Foxglove Studio connects to).</source>
         <translation>通过 Foxglove WebSocket 服务器接收实时 ROS 数据。例如，连接机器人上的 foxglove_bridge，使用与 Foxglove Studio 相同的服务器。</translation>
     </message>
     <message>
-        <source>Open LeRobot datasets (v2.x and v3.0) by choosing the dataset's meta/info.json, then pick which episodes to load. The numeric series (state, action, ...) are plotted and each camera's video plays on the same timeline.</source>
+        <location line="+5"/>
+        <source>Open LeRobot datasets (v2.x and v3.0) by choosing the dataset&apos;s meta/info.json, then pick which episodes to load. The numeric series (state, action, ...) are plotted and each camera&apos;s video plays on the same timeline.</source>
         <translation>选择数据集的 meta/info.json 打开 LeRobot 数据集（v2.x 和 v3.0），再选择要加载的回合。状态、动作等数值序列与各相机视频在同一时间线上显示。</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>Open .mp4 video files and play them in sync with your plots. When a file records its creation time, the video is placed at that wall-clock time; several files can be opened at once.</source>
         <translation>打开 .mp4 视频并与图表同步播放。若文件记录了创建时间，视频会对齐到对应的实际时刻。可同时打开多个文件。</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>3D Loader (PLY/PCD/LAS)</source>
         <translation>3D 加载器（PLY/PCD/LAS）</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Open static 3D files: .pcd files, LiDAR .las files and vertex-only .ply files load as point clouds, .ply files with faces load as meshes. Each file is a single snapshot, not a time series.</source>
         <translation>打开静态 3D 文件：.pcd、LiDAR .las 和仅含顶点的 .ply 加载为点云，含面的 .ply 加载为网格。每个文件是一个快照，不是时间序列。</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>Decodes Protocol Buffers messages into plottable fields. Standard Foxglove message types (point clouds, images and compressed video, image annotations, scene entities, transforms, poses, camera calibration, voxel grids and grids) are shown in the 2D image and 3D scene views.</source>
         <translation>将 Protocol Buffers 消息解码为可绘图的字段。标准 Foxglove 消息，包括点云、图像和压缩视频、图像标注、场景实体、坐标变换、位姿、相机标定、体素网格和栅格，可在二维图像和三维场景中查看。</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>Decodes ROS 1 and ROS 2 messages, with definitions in .msg or IDL form, into plottable fields. Common sensor and visualization messages (images, point clouds, occupancy grids, grid maps, TF, markers, and yolo_msgs detections as image annotations) are shown in the 2D image and 3D scene views.</source>
         <translation>按 .msg 或 IDL 定义将 ROS 1 和 ROS 2 消息解码为可绘图的字段。常见的传感器和可视化消息（图像、点云、占用栅格、栅格地图、TF、标记及作为图像标注的 yolo_msgs 检测结果）可在二维图像和三维场景中查看。</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>SEGGER RTT (Contributed)</source>
         <translation>SEGGER RTT（社区贡献）</translation>
     </message>
     <message>
+        <location line="+2"/>
         <source>Live binary telemetry from a microcontroller over SEGGER RTT (J-Link), decoded with a JSON data map.</source>
         <translation>通过 SEGGER RTT（J-Link）从微控制器接收实时二进制遥测数据，并使用 JSON 数据映射解码。</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>Marker Editor</source>
         <translation>标记编辑器</translation>
     </message>
     <message>
-        <source>Write Lua rules that draw markers on your plots: shade regions (for example, color the background by a series' value), flag moments, draw value bands.</source>
+        <location line="+2"/>
+        <source>Write Lua rules that draw markers on your plots: shade regions (for example, color the background by a series&apos; value), flag moments, draw value bands.</source>
         <translation>编写 Lua 规则在图表上绘制标记：给区间着色（例如按序列的值改变背景色）、标出时刻或绘制数值带。</translation>
     </message>
     <message>
-        <source>We suggest using PlotJuggler's MCP server from Claude Code or Codex instead (github.com/PlotJuggler/plotjuggler-agent). A chat assistant inside PlotJuggler: ask about your topics, signals and objects (point clouds, images, scene entities), get their statistics, ask how to do something in PlotJuggler, and have it create its own derived series and objects, markers, plot tabs and 2D/3D scene views. It uses the Claude Code or Codex command-line tool already installed and signed in on your machine; the plugin stores no API keys. Linux, macOS and Windows.</source>
+        <location line="+5"/>
+        <source>We suggest using PlotJuggler&apos;s MCP server from Claude Code or Codex instead (github.com/PlotJuggler/plotjuggler-agent). A chat assistant inside PlotJuggler: ask about your topics, signals and objects (point clouds, images, scene entities), get their statistics, ask how to do something in PlotJuggler, and have it create its own derived series and objects, markers, plot tabs and 2D/3D scene views. It uses the Claude Code or Codex command-line tool already installed and signed in on your machine; the plugin stores no API keys. Linux, macOS and Windows.</source>
         <translation>建议改用 Claude Code 或 Codex 连接 PlotJuggler 的 MCP 服务器（github.com/PlotJuggler/plotjuggler-agent）。此插件在 PlotJuggler 内提供聊天助手：可查询数据主题、信号和对象（点云、图像、场景实体）及其统计信息，询问操作方法，或让助手创建派生序列和对象、标记、图表标签页及二维/三维场景。插件使用本机已安装并登录的 Claude Code 或 Codex 命令行工具，不保存 API 密钥。支持 Linux、macOS 和 Windows。</translation>
     </message>
     <message>
+        <location line="+10"/>
         <source>Plot the frequency spectrum (FFT amplitude) of numeric time series.</source>
         <translation>绘制数值时间序列的频谱（FFT 幅值）。</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>Browse Mosaico cloud servers and import their data: filter by metadata with Lua expressions, choose a time range, and stream several topics at once. Install the Arrow IPC Parser alongside it to decode scalar topics.</source>
         <translation>浏览 Mosaico 云服务器并导入数据：用 Lua 表达式按元数据筛选、选定时间范围，然后同时传输多个主题。搭配 Arrow IPC 解析器可解码标量主题。</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>Create derived time series and 2D/3D objects from series and object topics with Luau or Python functions: drop the inputs, write the function, preview the result and create it. The successor of the Custom Series editor of PJ3.</source>
         <translation>使用 Luau 或 Python 函数，从序列和对象主题创建派生时间序列与二维/三维对象。拖入输入、编写函数，预览结果后即可创建。它接替了 PJ3 的自定义序列编辑器。</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>Watch live H.264 camera video from a WebRTC (WHEP) server such as mediamtx, go2rtc, LiveKit or Cloudflare Stream, next to your plots. Each camera reconnects on its own, and the cameras on a mediamtx server can be discovered automatically.</source>
         <translation>在图表旁观看来自 WebRTC（WHEP）服务器的实时 H.264 相机视频，支持 mediamtx、go2rtc、LiveKit 或 Cloudflare Stream 等服务器。各相机可独立重连，并可自动发现 mediamtx 上的相机。</translation>
     </message>
     <message>
+        <location line="+6"/>
         <source>Subscribe to a ZeroMQ publisher and plot the incoming data live.</source>
         <translation>订阅 ZeroMQ 发布端并实时绘制收到的数据。</translation>
     </message>
@@ -7641,7 +7777,7 @@ for example when the stream is already rectified.</source>
         <translation>校验和不匹配</translation>
     </message>
     <message>
-        <location filename="../../pj_marketplace/src/core/ExtensionManager.cpp" line="-758"/>
+        <location filename="../../pj_marketplace/src/core/ExtensionManager.cpp" line="-869"/>
         <source>Extension id is empty</source>
         <translation>扩展 ID 为空</translation>
     </message>
@@ -7800,7 +7936,7 @@ for example when the stream is already rectified.</source>
         <translation>暂存安装的扩展清单安装记录包含不安全的版本“%1”</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+75"/>
         <source>Another PlotJuggler instance is managing extensions. Close it and restart PlotJuggler to manage extensions here.</source>
         <translation>另一个 PlotJuggler 实例正在管理扩展。请关闭该实例并重新启动 PlotJuggler，以在此处管理扩展。</translation>
     </message>
@@ -7821,24 +7957,18 @@ for example when the stream is already rectified.</source>
         <translation>无法创建扩展目录“%1”</translation>
     </message>
     <message>
-        <location line="+156"/>
-        <location line="+275"/>
-        <source>Install of &quot;%1&quot; is already in progress</source>
-        <translation>正在安装“%1”</translation>
-    </message>
-    <message>
-        <location line="-268"/>
+        <location line="+268"/>
         <source>Cannot read &quot;%1&quot;</source>
         <translation>无法读取“%1”</translation>
     </message>
     <message>
         <location line="+17"/>
-        <location line="+297"/>
+        <location line="+291"/>
         <source>Extraction area &quot;%1&quot; is on a different filesystem than &quot;%2&quot;, so the install could not be completed atomically</source>
         <translation>解压目录“%1”与“%2”不在同一文件系统，无法以原子方式完成安装</translation>
     </message>
     <message>
-        <location line="-269"/>
+        <location line="-261"/>
         <source>ZIP must contain exactly one top-level directory holding the plugin</source>
         <translation>ZIP 必须且只能包含一个存放插件的顶层目录</translation>
     </message>
@@ -7849,18 +7979,18 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+15"/>
-        <location line="+217"/>
+        <location line="+209"/>
         <source>Uninstall of &quot;%1&quot; is staged; restart to apply it before installing again</source>
         <translation>“%1”的卸载已暂存；请重启应用使其生效后再安装</translation>
     </message>
     <message>
-        <location line="-167"/>
-        <location line="+157"/>
+        <location line="-158"/>
+        <location line="+148"/>
         <source>Extension &quot;%1&quot; is already installed</source>
         <translation>扩展“%1”已安装</translation>
     </message>
     <message>
-        <location line="-150"/>
+        <location line="-141"/>
         <source>Replacing &quot;%1&quot; was cancelled: no window is left to confirm it</source>
         <translation>已取消替换“%1”：已无可用于确认的窗口</translation>
     </message>
@@ -7875,25 +8005,25 @@ for example when the stream is already rectified.</source>
         <translation>已取消替换“%1”</translation>
     </message>
     <message>
-        <location line="+22"/>
-        <location line="+237"/>
+        <location line="+23"/>
+        <location line="+227"/>
         <source>Could not replace existing staged install directory &quot;%1&quot;</source>
         <translation>无法替换已有的暂存安装目录“%1”</translation>
     </message>
     <message>
-        <location line="-229"/>
-        <location line="+236"/>
+        <location line="-219"/>
+        <location line="+226"/>
         <source>Could not stage install to &quot;%1&quot;</source>
         <translation>无法将安装暂存至“%1”</translation>
     </message>
     <message>
-        <location line="-217"/>
-        <location line="+235"/>
+        <location line="-205"/>
+        <location line="+224"/>
         <source>Could not replace existing extension directory &quot;%1&quot;</source>
         <translation>无法替换已有的扩展目录“%1”</translation>
     </message>
     <message>
-        <location line="-227"/>
+        <location line="-216"/>
         <source>Could not install to &quot;%1&quot;</source>
         <translation>无法安装至“%1”</translation>
     </message>
@@ -7909,12 +8039,12 @@ for example when the stream is already rectified.</source>
         <translation>内嵌 ID 已变为“%1”</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+109"/>
         <source>Not enough disk space to install the extension</source>
         <translation>磁盘空间不足，无法安装扩展</translation>
     </message>
     <message>
-        <location line="+97"/>
+        <location line="+99"/>
         <source>Could not promote install to &quot;%1&quot;</source>
         <translation>无法将安装内容正式移入“%1”</translation>
     </message>
@@ -7925,18 +8055,19 @@ for example when the stream is already rectified.</source>
         <translation>正式安装后验证失败：%1</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="-194"/>
+        <location line="+236"/>
         <source>Installation was cancelled</source>
         <translation>安装已取消</translation>
     </message>
     <message>
         <location line="+19"/>
-        <location line="+71"/>
+        <location line="+72"/>
         <source>Extension &quot;%1&quot; is not installed</source>
         <translation>扩展“%1”尚未安装</translation>
     </message>
     <message>
-        <location line="-59"/>
+        <location line="-60"/>
         <source>Extension &quot;%1&quot; ships with the application and cannot be uninstalled</source>
         <translation>扩展“%1”随应用附带，无法卸载</translation>
     </message>
@@ -7951,7 +8082,7 @@ for example when the stream is already rectified.</source>
         <translation>无法记录对“%1”的删除；未安排卸载</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>Extension &quot;%1&quot; does not ship with the application</source>
         <translation>扩展“%1”并非应用附带扩展</translation>
     </message>
@@ -7966,7 +8097,7 @@ for example when the stream is already rectified.</source>
         <translation>无法暂存“%1”的降级操作</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Installed version &quot;%1&quot; is newer than registry version &quot;%2&quot;; downgrade is not allowed</source>
         <translation>已安装版本“%1”比扩展清单中的版本“%2”更新；不允许降级</translation>
     </message>
@@ -8041,7 +8172,7 @@ for example when the stream is already rectified.</source>
         <translation>旧版本仍保留在备份中：“%1”。</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+48"/>
         <source>Content-addressed shadow skipped for &quot;%1&quot;: %2</source>
         <translation>已跳过“%1”的内容寻址副本：%2</translation>
     </message>
@@ -8109,7 +8240,7 @@ for example when the stream is already rectified.</source>
         <translation>PlotJuggler 扩展市场</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+57"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
@@ -8120,12 +8251,12 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+560"/>
+        <location line="+534"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location line="-560"/>
+        <location line="-534"/>
         <source>Marketplace</source>
         <translation>扩展市场</translation>
     </message>
@@ -8135,17 +8266,7 @@ for example when the stream is already rectified.</source>
         <translation>说明</translation>
     </message>
     <message>
-        <location line="+58"/>
-        <source>Extension %1 will be enabled after restart</source>
-        <translation>扩展 %1 将在重启后启用</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Extension %1 will be disabled after restart</source>
-        <translation>扩展 %1 将在重启后禁用</translation>
-    </message>
-    <message>
-        <location line="+20"/>
+        <location line="+78"/>
         <source>&quot;%1&quot; is already installed at version %2, the same version the archive carries.
 
 Replace it? The replacement is applied the next time PlotJuggler starts.</source>
@@ -8193,12 +8314,12 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>就绪：已加载 %1 个扩展</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+10"/>
         <source>Extension %1 staged — will be active after restart</source>
         <translation>扩展 %1 已暂存，将在重启后生效</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+12"/>
         <source>%1 is already installed — the archive is identical, nothing changed</source>
         <translation>%1 已安装；压缩包内容完全相同，未作更改</translation>
     </message>
@@ -8208,22 +8329,22 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>%1 v%2 已安装；压缩包内容完全相同，未作更改</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+7"/>
         <source>Extension %1 staged — will be uninstalled after restart</source>
         <translation>扩展 %1 的卸载已暂存，将在重启后完成</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Extension %1 will revert to its bundled version after restart</source>
         <translation>扩展 %1 将在重启后恢复为内置版本</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+21"/>
         <source>Registry error: %1</source>
         <translation>扩展清单错误：%1</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+34"/>
         <source>Verifying</source>
         <translation>正在验证</translation>
     </message>
@@ -8233,12 +8354,12 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>正在解压</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+20"/>
         <source>Installation failed: %1</source>
         <translation>安装失败：%1</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+16"/>
         <source>Uninstalled %1</source>
         <translation>已卸载 %1</translation>
     </message>
@@ -8249,17 +8370,17 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
     </message>
     <message>
         <location line="+10"/>
-        <location line="+547"/>
+        <location line="+540"/>
         <source>Marketplace diagnostic: %1</source>
         <translation>扩展市场诊断：%1</translation>
     </message>
     <message>
-        <location line="-481"/>
+        <location line="-474"/>
         <source>Update available: v%1</source>
         <translation>有可用更新：v%1</translation>
     </message>
     <message>
-        <location line="+125"/>
+        <location line="+115"/>
         <source>⚠ Update to v%1 available, but blocked — %2</source>
         <translation>⚠ 可更新至 v%1，但更新被阻止：%2</translation>
     </message>
@@ -8284,13 +8405,13 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>更新日志</translation>
     </message>
     <message>
-        <location filename="../../pj_marketplace/include/pj_marketplace/marketplace_window.hpp" line="+160"/>
-        <location filename="../../pj_marketplace/src/ui/marketplace_window.cpp" line="+32"/>
+        <location filename="../../pj_marketplace/include/pj_marketplace/marketplace_window.hpp" line="+152"/>
+        <location filename="../../pj_marketplace/src/ui/marketplace_window.cpp" line="+34"/>
         <source>Installing</source>
         <translation>正在安装</translation>
     </message>
     <message>
-        <location filename="../../pj_marketplace/src/ui/marketplace_window.cpp" line="-801"/>
+        <location filename="../../pj_marketplace/src/ui/marketplace_window.cpp" line="-773"/>
         <source>Data loaders</source>
         <translation>数据加载器</translation>
     </message>
@@ -8310,7 +8431,27 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>工具箱</translation>
     </message>
     <message>
-        <location line="+796"/>
+        <location line="+303"/>
+        <source>Extension %1 will be enabled when the Marketplace closes</source>
+        <translation>关闭扩展市场后将启用扩展 %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Extension %1 will be disabled when the Marketplace closes</source>
+        <translation>关闭扩展市场后将禁用扩展 %1</translation>
+    </message>
+    <message>
+        <location line="+458"/>
+        <source>Uninstalling</source>
+        <translation>正在卸载</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downgrading</source>
+        <translation>正在降级</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>Needs Restart</source>
         <translation>需要重启</translation>
     </message>
@@ -8331,12 +8472,12 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
     </message>
     <message>
         <location line="+21"/>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>Uninstall</source>
         <translation>卸载</translation>
     </message>
     <message>
-        <location line="-13"/>
+        <location line="-10"/>
         <source>This extension ships with the application and cannot be uninstalled</source>
         <translation>此扩展随应用程序提供，无法卸载</translation>
     </message>
@@ -8351,7 +8492,7 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>下次启动时恢复为内置版本 v%1</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+14"/>
         <source>Visit Website</source>
         <translation>访问网站</translation>
     </message>
@@ -8361,7 +8502,7 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>已显示 %1 个扩展，共 %2 个</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+25"/>
         <source>  ·  %1 queued</source>
         <translation>  ·  %1 项排队中</translation>
     </message>
@@ -8371,7 +8512,7 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>  ·  %1 项失败</translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+55"/>
         <source>Details (%1)</source>
         <translation>详情（%1）</translation>
     </message>
@@ -8391,7 +8532,7 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>插件包 (*.zip)</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+18"/>
         <source>Installed %1 from file</source>
         <translation>已从文件安装 %1</translation>
     </message>
@@ -8411,17 +8552,12 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>已安装 %1</translation>
     </message>
     <message>
-        <location line="+74"/>
+        <location line="+63"/>
         <source>Installed version is newer than registry version</source>
         <translation>已安装的版本高于扩展清单中的版本</translation>
     </message>
     <message>
-        <location line="+34"/>
-        <source>Updating %1 extensions...</source>
-        <translation>正在更新 %1 个扩展…</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="+42"/>
         <source>Marketplace Diagnostics</source>
         <translation>扩展市场诊断信息</translation>
     </message>
@@ -8446,7 +8582,7 @@ Replace it? The replacement is applied the next time PlotJuggler starts.</source
         <translation>关闭</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+15"/>
         <source>An extension change is staged. Restart PlotJuggler to apply it.</source>
         <translation>有一项扩展更改等待应用。请重启 PlotJuggler 使其生效。</translation>
     </message>
@@ -8480,7 +8616,7 @@ Details: %1</source>
         <translation>无法加载扩展清单。当前仅显示本机已安装的扩展；扩展清单成功加载之前，无法获取新扩展或更新。</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="-852"/>
         <source>Finished with 1 failure — see Diagnostics for details.</source>
         <translation>已完成，其中 1 项失败。详情请查看诊断信息。</translation>
     </message>
@@ -8513,33 +8649,37 @@ Details: %1</source>
 <context>
     <name>PJ::McpServer</name>
     <message>
-        <location filename="../src/mcp/McpServer.cpp" line="+473"/>
+        <location filename="../src/mcp/McpServer.cpp" line="+526"/>
         <source>an MCP client</source>
         <translation>某个 MCP 客户端</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+113"/>
         <source>AI agent (%1)</source>
         <translation>AI 智能体（%1）</translation>
     </message>
     <message>
-        <location filename="../src/mcp/McpServerTools.cpp" line="+110"/>
+        <location filename="../src/mcp/McpServerTools.cpp" line="+243"/>
         <source>An AI agent asked you to choose: </source>
         <translation>AI 智能体请求选择： </translation>
     </message>
     <message>
+        <location line="+1219"/>
         <source>Load Layout</source>
         <translation>加载布局</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>An AI agent wants to load a layout. It replaces your tabs, plots, scenes and derived series.</source>
         <translation>AI 助手请求加载布局，这将替换当前的标签页、图表、场景和派生序列。</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>Replace</source>
         <translation>替换</translation>
     </message>
     <message>
+        <location line="+0"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -8552,7 +8692,7 @@ Details: %1</source>
         <translation>GPU 渲染不可用：Qt 无法为此窗口创建 QRhi。</translation>
     </message>
     <message>
-        <location line="+895"/>
+        <location line="+893"/>
         <source>GPU rendering is unavailable (%1): the render target could not be created.</source>
         <translation>GPU 渲染不可用（%1）：无法创建渲染目标。</translation>
     </message>
@@ -8566,7 +8706,7 @@ Details: %1</source>
     <name>PJ::MessageBox</name>
     <message>
         <location filename="../../pj_custom_widgets/widget/src/CustomWidgetDockWidget.cpp" line="+2"/>
-        <location filename="../../pj_plotting/widget/src/PlotWidget.cpp" line="+480"/>
+        <location filename="../../pj_plotting/widget/src/PlotWidget.cpp" line="+600"/>
         <location filename="../../pj_widgets/src/MessageBox.cpp" line="+306"/>
         <location line="+6"/>
         <source>OK</source>
@@ -8581,14 +8721,14 @@ Details: %1</source>
 <context>
     <name>PJ::PixelInspector</name>
     <message>
-        <location filename="../../pj_scene2D/widgets/src/pixel_inspector.cpp" line="+299"/>
-        <location line="+86"/>
-        <location line="+30"/>
+        <location filename="../../pj_scene2D/widgets/src/pixel_inspector.cpp" line="+308"/>
+        <location line="+85"/>
+        <location line="+28"/>
         <source>Position: %1, %2</source>
         <translation>位置：%1，%2</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+15"/>
         <source>Depth: %1 m</source>
         <translation>深度：%1 m</translation>
     </message>
@@ -8599,9 +8739,62 @@ Details: %1</source>
     </message>
 </context>
 <context>
+    <name>PJ::PlotConfigPanel</name>
+    <message>
+        <location filename="../src/ui/PlotConfigPanel.cpp" line="+35"/>
+        <source>Line width 1.0</source>
+        <translation>线宽 1.0</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Line width 1.5</source>
+        <translation>线宽 1.5</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Line width 2.0</source>
+        <translation>线宽 2.0</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Line width 3.0</source>
+        <translation>线宽 3.0</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Lines</source>
+        <translation>线条</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Dots</source>
+        <translation>散点</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Lines and Dots</source>
+        <translation>线条和散点</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Sticks</source>
+        <translation>针状线</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Steps (pre)</source>
+        <translation>阶梯（前置）</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Steps (post)</source>
+        <translation>阶梯（后置）</translation>
+    </message>
+</context>
+<context>
     <name>PJ::PlotDocker</name>
     <message>
-        <location filename="../../pj_plotting/widget/src/PlotDocker.cpp" line="+636"/>
+        <location filename="../../pj_plotting/widget/src/PlotDocker.cpp" line="+631"/>
         <source>Plugin unavailable</source>
         <translation>插件不可用</translation>
     </message>
@@ -8619,20 +8812,93 @@ Details: %1</source>
         <translation>文字图集大小 %1x%2 超出渲染后端的纹理上限 %3</translation>
     </message>
     <message>
-        <location line="+397"/>
+        <location line="+395"/>
         <source>GPU plot renderer unavailable</source>
         <translation>GPU 图表渲染器不可用</translation>
     </message>
 </context>
 <context>
+    <name>PJ::PlotStatsPanel</name>
+    <message>
+        <location filename="../../pj_plotting/widget/src/PlotStatsPanel.cpp" line="+91"/>
+        <source>Series Name</source>
+        <translation>序列名称</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Samples Count</source>
+        <translation>样本数</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Minimum</source>
+        <translation>最小值</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Maximum</source>
+        <translation>最大值</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Peak to Peak</source>
+        <translation>峰峰值</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Average</source>
+        <translation>平均值</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>RMS</source>
+        <translation>均方根</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Std Dev</source>
+        <translation>标准差</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Mean Abs Value</source>
+        <translation>绝对值的平均值</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Avg Interval</source>
+        <translation>平均采样间隔</translation>
+    </message>
+    <message>
+        <location line="+95"/>
+        <source>%1 (hidden)</source>
+        <translation>%1（已隐藏）</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>no data</source>
+        <translation>无数据</translation>
+    </message>
+</context>
+<context>
     <name>PJ::PlotWidget</name>
     <message>
-        <location filename="../../pj_plotting/widget/src/PlotWidget.cpp" line="-89"/>
+        <location filename="../../pj_plotting/widget/src/PlotWidget.cpp" line="-209"/>
+        <source>Statistics</source>
+        <translation>统计信息</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Statistics | %1</source>
+        <translation>统计信息 ｜ %1</translation>
+    </message>
+    <message>
+        <location line="+121"/>
         <source>%1 vs %2</source>
         <translation>%1 vs %2</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+36"/>
         <location line="+50"/>
         <source>Duplicate name</source>
         <translation>名称重复</translation>
@@ -8654,12 +8920,12 @@ Details: %1</source>
         <translation>尚未计算</translation>
     </message>
     <message>
-        <location line="+813"/>
+        <location line="+965"/>
         <source>dataset %1</source>
         <translation>数据集 %1</translation>
     </message>
     <message>
-        <location line="+110"/>
+        <location line="+103"/>
         <source>Computing markers…</source>
         <translation>正在计算标记…</translation>
     </message>
@@ -8669,7 +8935,7 @@ Details: %1</source>
         <translation>标记规则执行失败</translation>
     </message>
     <message>
-        <location line="+257"/>
+        <location line="+252"/>
         <source>Timeseries curves can not be dropped on an XY plot.</source>
         <translation>不能将时间序列曲线拖放到 XY 图中。</translation>
     </message>
@@ -8679,8 +8945,13 @@ Details: %1</source>
         <translation>将两条曲线拖放到空白图表中，即可创建 XY 图。</translation>
     </message>
     <message>
+        <location line="+254"/>
+        <source>Show Data Statistics...</source>
+        <translation>显示数据统计信息…</translation>
+    </message>
+    <message>
         <location filename="../tests/wasm_acceptance_probes.inc" line="-1"/>
-        <location filename="../../pj_plotting/widget/src/PlotWidget.cpp" line="+55"/>
+        <location filename="../../pj_plotting/widget/src/PlotWidget.cpp" line="-199"/>
         <source>Split &amp;Horizontally</source>
         <translation>水平拆分(&amp;H)</translation>
     </message>
@@ -8718,7 +8989,7 @@ Details: %1</source>
         <translation>应用滤波器…</translation>
     </message>
     <message>
-        <location filename="../../pj_plotting/widget/src/PlotWidget.cpp" line="+7"/>
+        <location filename="../../pj_plotting/widget/src/PlotWidget.cpp" line="+10"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
@@ -8729,9 +9000,17 @@ Details: %1</source>
     </message>
 </context>
 <context>
+    <name>PJ::PlotYRangePanel</name>
+    <message>
+        <location filename="../../pj_plotting/widget/src/PlotYRangePanel.cpp" line="+49"/>
+        <source>Default limits</source>
+        <translation>恢复默认范围</translation>
+    </message>
+</context>
+<context>
     <name>PJ::PluginRuntimeCatalog</name>
     <message>
-        <location filename="../../pj_runtime/src/PluginRuntimeCatalog.cpp" line="+679"/>
+        <location filename="../../pj_runtime/src/PluginRuntimeCatalog.cpp" line="+680"/>
         <source>Loaded DataSource %1 from %2</source>
         <translation>已从 %2 加载数据源 %1</translation>
     </message>
@@ -8741,7 +9020,7 @@ Details: %1</source>
         <translation>已从 %2 加载消息解析器 %1</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+44"/>
         <source>Loaded Toolbox %1 from %2</source>
         <translation>已从 %2 加载工具箱 %1</translation>
     </message>
@@ -8754,7 +9033,7 @@ Details: %1</source>
 <context>
     <name>PJ::PreferencesDialog</name>
     <message>
-        <location filename="../src/PreferencesDialog.cpp" line="+105"/>
+        <location filename="../src/PreferencesDialog.cpp" line="+108"/>
         <source>Preferences</source>
         <translation>首选项</translation>
     </message>
@@ -8789,7 +9068,7 @@ Details: %1</source>
         <translation>录制</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+69"/>
         <source>global</source>
         <translation>全局</translation>
     </message>
@@ -8809,7 +9088,7 @@ Details: %1</source>
         <translation>趣味图片</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Automatic</source>
         <translation>自动</translation>
     </message>
@@ -8839,7 +9118,7 @@ Details: %1</source>
         <translation>此文件夹不存在。</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+42"/>
         <source>default</source>
         <translation>默认</translation>
     </message>
@@ -8849,22 +9128,22 @@ Details: %1</source>
         <translation>自定义</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="-14"/>
         <source>Add a plugin folder…</source>
         <translation>添加插件文件夹…</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-15"/>
         <source>Remove the selected folder</source>
         <translation>移除选中的文件夹</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+15"/>
         <source>Add plugin folder</source>
         <translation>添加插件文件夹</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+53"/>
         <location line="+49"/>
         <source>Leave empty to use the default folder: %1</source>
         <translation>留空以使用默认文件夹：%1</translation>
@@ -8906,10 +9185,12 @@ Details: %1</source>
         <translation>由 --profile-dir 固定为：%1</translation>
     </message>
     <message>
+        <location line="-86"/>
         <source>Add a folder with robot packages</source>
         <translation>添加包含机器人软件包的文件夹</translation>
     </message>
     <message>
+        <location line="-1"/>
         <source>Add a folder…</source>
         <translation>添加文件夹…</translation>
     </message>
@@ -8917,7 +9198,7 @@ Details: %1</source>
 <context>
     <name>PJ::PresetController</name>
     <message>
-        <location filename="../src/PresetController.cpp" line="+64"/>
+        <location filename="../src/PresetController.cpp" line="+66"/>
         <source>could not write %1: %2</source>
         <translation>无法写入 %1：%2</translation>
     </message>
@@ -9011,7 +9292,7 @@ Details: %1</source>
 <context>
     <name>PJ::Scene2DConfigPanel</name>
     <message>
-        <location filename="../src/ui/Scene2DConfigPanel.cpp" line="+52"/>
+        <location filename="../src/ui/Scene2DConfigPanel.cpp" line="+53"/>
         <source>Layers</source>
         <translation>图层</translation>
     </message>
@@ -9034,8 +9315,8 @@ Details: %1</source>
 <context>
     <name>PJ::Scene2DDockWidget</name>
     <message>
-        <location filename="../../pj_scene2D/widgets/src/Scene2DDockWidget.cpp" line="+252"/>
-        <location line="+171"/>
+        <location filename="../../pj_scene2D/widgets/src/Scene2DDockWidget.cpp" line="+316"/>
+        <location line="+165"/>
         <source>2D View</source>
         <translation>二维视图</translation>
     </message>
@@ -9048,7 +9329,7 @@ Details: %1</source>
 <context>
     <name>PJ::Scene2DLayer</name>
     <message>
-        <location filename="../../pj_scene2D/widgets/src/layers/scene2d_layer.cpp" line="+46"/>
+        <location filename="../../pj_scene2D/widgets/src/layers/scene2d_layer.cpp" line="+47"/>
         <source>No active session</source>
         <translation>没有活动会话</translation>
     </message>
@@ -9061,7 +9342,7 @@ Details: %1</source>
 <context>
     <name>PJ::Scene3DConfigPanel</name>
     <message>
-        <location filename="../src/ui/Scene3DConfigPanel.cpp" line="+255"/>
+        <location filename="../src/ui/Scene3DConfigPanel.cpp" line="+256"/>
         <source>Topics</source>
         <translation>话题</translation>
     </message>
@@ -9097,12 +9378,12 @@ Details: %1</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+633"/>
+        <location line="+653"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location line="-624"/>
+        <location line="-644"/>
         <source>Recenter the camera on the followed frame</source>
         <translation>将相机重新对准所跟随的坐标系</translation>
     </message>
@@ -9255,7 +9536,7 @@ Details: %1</source>
         <translation>此数据集中没有机器人描述话题。</translation>
     </message>
     <message>
-        <location line="+99"/>
+        <location line="+106"/>
         <source>Remove this robot model</source>
         <translation>移除此机器人模型</translation>
     </message>
@@ -9263,17 +9544,16 @@ Details: %1</source>
 <context>
     <name>PJ::Scene3DDockWidget</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/Scene3DDockWidget.cpp" line="+243"/>
-        <location line="+341"/>
-        <location line="+263"/>
-        <location line="+1102"/>
-        <location line="+106"/>
+        <location filename="../../pj_scene3D/widgets/src/Scene3DDockWidget.cpp" line="+370"/>
+        <location line="+367"/>
+        <location line="+272"/>
+        <location line="+1226"/>
         <location line="+3"/>
         <source>3D View</source>
         <translation>三维视图</translation>
     </message>
     <message>
-        <location line="-1703"/>
+        <location line="-1745"/>
         <source>Orbit</source>
         <translation>环绕</translation>
     </message>
@@ -9293,25 +9573,25 @@ Details: %1</source>
         <translation>俯视正交</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+15"/>
         <source>Reset view to default</source>
         <translation>将视图重置为默认状态</translation>
     </message>
     <message>
-        <location line="+217"/>
-        <location line="+263"/>
-        <location line="+1211"/>
+        <location line="+229"/>
+        <location line="+272"/>
+        <location line="+1229"/>
         <source>3D View - %1</source>
         <translation>三维视图 - %1</translation>
     </message>
     <message>
-        <location line="-1462"/>
+        <location line="-1489"/>
         <location line="+19"/>
         <source>Robot model</source>
         <translation>机器人模型</translation>
     </message>
     <message>
-        <location line="+174"/>
+        <location line="+183"/>
         <source>Create trail for &apos;%1&apos;</source>
         <translation>创建“%1”的轨迹</translation>
     </message>
@@ -9326,7 +9606,7 @@ Details: %1</source>
         <translation>跟随此坐标系</translation>
     </message>
     <message>
-        <location line="+669"/>
+        <location line="+701"/>
         <source>Frame &apos;%1&apos; can&apos;t be resolved</source>
         <translation>无法解析坐标系“%1”</translation>
     </message>
@@ -9336,12 +9616,12 @@ Details: %1</source>
         <translation>坐标系“%1”未连接到固定坐标系“%2”</translation>
     </message>
     <message>
-        <location line="+103"/>
+        <location line="+105"/>
         <source>Only depth-encoded images can be displayed in a 3D view. Use a 2D view for colour images.</source>
         <translation>三维视图只能显示深度编码图像。彩色图像请使用二维视图。</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="-42"/>
         <source>a 3D view does not show object_type=&quot;%1&quot;</source>
         <translation>三维视图无法显示 object_type=&quot;%1&quot;</translation>
     </message>
@@ -9349,7 +9629,7 @@ Details: %1</source>
 <context>
     <name>PJ::SceneDockWidget</name>
     <message>
-        <location filename="../../pj_scene_common/src/scene_dock_widget.cpp" line="+152"/>
+        <location filename="../../pj_scene_common/src/scene_dock_widget.cpp" line="+149"/>
         <source>computing (%1)</source>
         <translation>正在计算（%1）</translation>
     </message>
@@ -9359,7 +9639,7 @@ Details: %1</source>
         <translation>正在计算…</translation>
     </message>
     <message>
-        <location line="+822"/>
+        <location line="+799"/>
         <source>This view shows dataset %1; a topic from dataset %2 cannot be added to it.</source>
         <translation>此视图显示数据集 %1；无法向其中添加数据集 %2 的话题。</translation>
     </message>
@@ -9370,7 +9650,7 @@ Details: %1</source>
         <translation>#%1</translation>
     </message>
     <message>
-        <location line="+197"/>
+        <location line="-622"/>
         <source>this view cannot show it</source>
         <translation>当前视图无法显示此对象</translation>
     </message>
@@ -9602,52 +9882,32 @@ Details: %1</source>
 <context>
     <name>PJ::StreamingSourceManager</name>
     <message>
-        <location filename="../src/StreamingSourceManager.cpp" line="+261"/>
+        <location filename="../src/StreamingSourceManager.cpp" line="+311"/>
         <source>No stream source selected.</source>
         <translation>未选择流式数据源。</translation>
     </message>
     <message>
-        <location line="+211"/>
+        <location line="+190"/>
         <source>Stream plugin &apos;%1&apos; not found.</source>
         <translation>未找到流数据插件“%1”。</translation>
     </message>
     <message>
-        <location line="-127"/>
+        <location line="-97"/>
         <source>Plugin &apos;%1&apos;: createHandle failed.</source>
         <translation>插件“%1”：createHandle 失败。</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+10"/>
         <source>Could not create the time domain.</source>
         <translation>无法创建时间域。</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <source>secondary time domain lockstep failed.</source>
-        <translation>次级时间域同步失败。</translation>
-    </message>
-    <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>createDataset failed: %1</source>
         <translation>createDataset 失败：%1</translation>
     </message>
     <message>
-        <location line="+11"/>
-        <source>secondary createDataset failed: %1</source>
-        <translation>次级 createDataset 失败：%1</translation>
-    </message>
-    <message>
-        <location line="+48"/>
-        <source>Plugin &apos;%1&apos;: service registration failed: %2</source>
-        <translation type="vanished">插件“%1”：服务注册失败：%2</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Plugin &apos;%1&apos;: bind failed: %2</source>
-        <translation type="vanished">插件“%1”：绑定失败：%2</translation>
-    </message>
-    <message>
-        <location line="+103"/>
+        <location line="+146"/>
         <source>Plugin contract violation: %1. Reinstall the plugin from the Marketplace.</source>
         <translation>插件接口契约违规：%1。请从扩展市场重新安装此插件。</translation>
     </message>
@@ -9657,7 +9917,7 @@ Details: %1</source>
         <translation>插件“%1”：对话框关闭后 loadConfig 失败：%2</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+60"/>
         <source>Stream plugin &apos;%1&apos; is not installed.</source>
         <translation>未安装流数据插件“%1”。</translation>
     </message>
@@ -9677,6 +9937,7 @@ Details: %1</source>
         <translation>[流] %1</translation>
     </message>
     <message>
+        <location line="-213"/>
         <source>Plugin &apos;%1&apos;: %2</source>
         <translation>插件“%1”：%2</translation>
     </message>
@@ -9684,7 +9945,7 @@ Details: %1</source>
 <context>
     <name>PJ::TabbedPlotWidget</name>
     <message>
-        <location filename="../../pj_plotting/widget/src/TabbedPlotWidget.cpp" line="+298"/>
+        <location filename="../../pj_plotting/widget/src/TabbedPlotWidget.cpp" line="+312"/>
         <source>Toggle left panel</source>
         <translation>显示或隐藏左侧面板</translation>
     </message>
@@ -9709,7 +9970,8 @@ Details: %1</source>
         <translation>%1（副本）</translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location filename="../tests/wasm_acceptance_probes.inc" line="-37"/>
+        <location filename="../../pj_plotting/widget/src/TabbedPlotWidget.cpp" line="+199"/>
         <source>Duplicate tab</source>
         <translation>复制标签页</translation>
     </message>
@@ -9748,7 +10010,7 @@ Details: %1</source>
         <translation>平移各数据源，将它们的起点对齐到最早的起点</translation>
     </message>
     <message>
-        <location line="+92"/>
+        <location line="+94"/>
         <source>Streaming: pause playback to interact with the timeline</source>
         <translation>正在接收数据流：暂停回放后可操作时间轴</translation>
     </message>
@@ -9801,7 +10063,7 @@ Details: %1</source>
 <context>
     <name>PJ::VisualizationPlaceholderWidget</name>
     <message>
-        <location filename="../../pj_widgets/src/VisualizationPlaceholderWidget.cpp" line="+210"/>
+        <location filename="../../pj_widgets/src/VisualizationPlaceholderWidget.cpp" line="+248"/>
         <source>Split &amp;Horizontally</source>
         <translation>水平拆分(&amp;H)</translation>
     </message>
@@ -9860,17 +10122,17 @@ Details: %1</source>
 <context>
     <name>PJ::WelcomePresetsDialog</name>
     <message>
-        <location filename="../src/WelcomePresetsDialog.cpp" line="+41"/>
+        <location filename="../src/WelcomePresetsDialog.cpp" line="+42"/>
         <source>Welcome to PlotJuggler</source>
         <translation>欢迎使用 PlotJuggler</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+41"/>
         <source>Loading %1…</source>
         <translation>正在加载 %1…</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+32"/>
         <source>%1 could not be loaded: another layout is still loading.</source>
         <translation>无法加载 %1：另一个布局仍在加载中。</translation>
     </message>
@@ -9916,7 +10178,7 @@ Details: %1</source>
 <context>
     <name>PJ::log_view::LogTableModel</name>
     <message>
-        <location filename="../../pj_log/widget/src/LogTableModel.cpp" line="+132"/>
+        <location filename="../../pj_log/widget/src/LogTableModel.cpp" line="+140"/>
         <source>Time</source>
         <translation>时间</translation>
     </message>
@@ -9944,6 +10206,70 @@ Details: %1</source>
         <location line="+2"/>
         <source>Message</source>
         <translation>消息</translation>
+    </message>
+</context>
+<context>
+    <name>PlotConfigPanel</name>
+    <message>
+        <location filename="../src/ui/PlotConfigPanel.ui" line="+14"/>
+        <source>Curve Width</source>
+        <translation>曲线宽度</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Curve Style</source>
+        <translation>曲线样式</translation>
+    </message>
+</context>
+<context>
+    <name>PlotStatsPanel</name>
+    <message>
+        <location filename="../../pj_plotting/widget/src/PlotStatsPanel.ui" line="+35"/>
+        <source>Calculate statistics from:</source>
+        <translation>统计范围：</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Visible range</source>
+        <translation>可见范围</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Whole series</source>
+        <translation>整个序列</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>PlotYRangePanel</name>
+    <message>
+        <location filename="../../pj_plotting/widget/src/PlotYRangePanel.ui" line="+13"/>
+        <source>Y Range</source>
+        <translation>Y 轴范围</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Max:</source>
+        <translation>最大值：</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fix the top of the Y axis; unchecked, it follows the data</source>
+        <translation>固定 Y 轴上限。取消勾选后，上限随数据自动调整</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Min:</source>
+        <translation>最小值：</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fix the bottom of the Y axis; unchecked, it follows the data</source>
+        <translation>固定 Y 轴下限。取消勾选后，下限随数据自动调整</translation>
     </message>
 </context>
 <context>
@@ -10125,12 +10451,7 @@ Details: %1</source>
         <translation>即将推出</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <source>Folders containing 3D assets</source>
-        <translation type="vanished">包含三维资源的文件夹</translation>
-    </message>
-    <message>
-        <location line="+91"/>
+        <location line="+122"/>
         <source>Local folders with custom plugins:</source>
         <translation>自定义插件的本地文件夹：</translation>
     </message>
@@ -10232,18 +10553,22 @@ Details: %1</source>
         <translation>确定</translation>
     </message>
     <message>
+        <location line="-400"/>
         <source>Add your ROS workspace or any folder that holds robot packages: packages are found in its subfolders. The folders in $ROS_PACKAGE_PATH and $AMENT_PREFIX_PATH, and /opt/ros/&lt;distro&gt;/share, are searched too.</source>
         <translation>添加 ROS 工作空间或任一包含机器人软件包的文件夹：程序会在其子文件夹中查找软件包，也会搜索 $ROS_PACKAGE_PATH、$AMENT_PREFIX_PATH 指定的文件夹及 /opt/ros/&lt;distro&gt;/share。</translation>
     </message>
     <message>
+        <location line="-31"/>
         <source>Folders searched for robot packages (package://):</source>
         <translation>搜索机器人软件包的文件夹（package://）：</translation>
     </message>
     <message>
+        <location line="-40"/>
         <source>Between two transform samples, move frames smoothly instead of holding the earlier pose until the next one.</source>
         <translation>在两个变换采样点之间平滑移动坐标系，而不是保持前一个位姿直到下一个采样点。</translation>
     </message>
     <message>
+        <location line="+3"/>
         <source>Interpolate transforms between samples:</source>
         <translation>在采样点之间对变换进行插值：</translation>
     </message>
@@ -10291,6 +10616,7 @@ Details: %1</source>
         <translation>预设“%1”没有可用的 http(s) 缩略图</translation>
     </message>
     <message>
+        <location line="+4"/>
         <source>preset &quot;%1&quot; has a &quot;listed&quot; that is not true or false</source>
         <translation>预设“%1”的 &quot;listed&quot; 字段必须是 true 或 false</translation>
     </message>
@@ -10353,7 +10679,7 @@ Details: %1</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/DialogPresenter.cpp" line="+66"/>
+        <location filename="../src/DialogPresenter.cpp" line="+71"/>
         <source>File selection failed</source>
         <translation>文件选择失败</translation>
     </message>
@@ -10364,17 +10690,17 @@ Details: %1</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/FileLoader.cpp" line="-1889"/>
+        <location filename="../src/FileLoader.cpp" line="-1335"/>
         <location line="+87"/>
         <location line="+7"/>
-        <location filename="../src/MainWindow.cpp" line="-10010"/>
+        <location filename="../src/MainWindow.cpp" line="-7121"/>
         <source>OK</source>
         <translation>确定</translation>
     </message>
     <message>
         <location filename="../src/FileLoader.cpp" line="-89"/>
         <location line="+83"/>
-        <location filename="../tests/wasm_acceptance_probes.inc" line="-990"/>
+        <location filename="../tests/wasm_acceptance_probes.inc" line="-962"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -10418,7 +10744,7 @@ Details: %1</source>
         <translation>停止并保留</translation>
     </message>
     <message>
-        <location line="+378"/>
+        <location line="+387"/>
         <source>Toggle right panel</source>
         <translation>显示或隐藏右侧面板</translation>
     </message>
@@ -10433,7 +10759,7 @@ Details: %1</source>
         <translation>移至停靠面板</translation>
     </message>
     <message>
-        <location filename="../src/ui/CurveListPanel.cpp" line="-1050"/>
+        <location filename="../src/ui/CurveListPanel.cpp" line="-337"/>
         <source>Camera calibration topic, used automatically by 2D and 3D views. It cannot be displayed on its own, but a plugin panel can read it.</source>
         <translation>相机标定话题，由二维和三维视图自动使用。无法单独显示，但插件面板可以读取。</translation>
     </message>
@@ -10458,7 +10784,7 @@ Details: %1</source>
         <translation>没有视图能够显示此话题类型。</translation>
     </message>
     <message>
-        <location filename="../src/ui/Scene3DConfigPanel.cpp" line="-761"/>
+        <location filename="../src/ui/Scene3DConfigPanel.cpp" line="-768"/>
         <location line="+62"/>
         <source>Robot description topic</source>
         <translation>机器人描述话题</translation>
@@ -10470,12 +10796,12 @@ Details: %1</source>
         <translation>从 URL 加载 URDF</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/scene_entities_layer.cpp" line="+952"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/scene_entities_layer.cpp" line="+974"/>
         <source>SceneEntities decode received no snapshot</source>
         <translation>SceneEntities 解码未收到快照</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/marker_geometry.cpp" line="+110"/>
+        <location filename="../../pj_scene3D/widgets/src/marker_geometry.cpp" line="+138"/>
         <source>SceneEntities exceeds the limit of %1 distinct frames</source>
         <translation>SceneEntities 超出 %1 个不同坐标系的限制</translation>
     </message>
@@ -10490,7 +10816,7 @@ Details: %1</source>
         <translation>SceneEntities 将占用超过 %1 MiB 的内存</translation>
     </message>
     <message>
-        <location line="+263"/>
+        <location line="+268"/>
         <source>Not enough memory to build these SceneEntities markers</source>
         <translation>内存不足，无法构建这些 SceneEntities 标记</translation>
     </message>
@@ -10510,7 +10836,7 @@ Details: %1</source>
         <translation>时长</translation>
     </message>
     <message>
-        <location filename="../src/BrowserPersistence.cpp" line="+587"/>
+        <location filename="../src/BrowserPersistence.cpp" line="+736"/>
         <source>The layout is not a bounded, source-free browser recipe.</source>
         <translation>此布局不符合浏览器布局配置的要求：大小受限且不包含数据源。</translation>
     </message>
@@ -10520,7 +10846,7 @@ Details: %1</source>
         <translation>浏览器存储未能保存此最近使用的布局配置；它仅在当前页面中可用。</translation>
     </message>
     <message>
-        <location filename="../../pj_widgets/src/Timeline.cpp" line="-318"/>
+        <location filename="../../pj_widgets/src/Timeline.cpp" line="-320"/>
         <source>Datasets</source>
         <translation>数据集</translation>
     </message>
@@ -10531,7 +10857,7 @@ Details: %1</source>
     </message>
     <message>
         <location filename="../../pj_dialog_host/src/dialog_engine.cpp" line="+456"/>
-        <location filename="../../pj_dialog_host/src/panel_engine.cpp" line="+472"/>
+        <location filename="../../pj_dialog_host/src/panel_engine.cpp" line="+476"/>
         <source>Select File</source>
         <translation>选择文件</translation>
     </message>
@@ -10568,7 +10894,7 @@ Details: %1</source>
         <translation>关闭标签页</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/mesh_load_queue.cpp" line="+220"/>
+        <location filename="../../pj_scene3D/widgets/src/mesh_load_queue.cpp" line="+277"/>
         <source>could not start import: %1</source>
         <translation>无法开始导入：%1</translation>
     </message>
@@ -10603,7 +10929,7 @@ Details: %1</source>
         <translation>在 %1 秒处计算</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/channel_coloring.cpp" line="+91"/>
+        <location filename="../../pj_scene3D/widgets/src/channel_coloring.cpp" line="+97"/>
         <source>Colors:</source>
         <translation>配色：</translation>
     </message>
@@ -10623,10 +10949,12 @@ Details: %1</source>
         <translation>范围上限：</translation>
     </message>
     <message>
+        <location filename="../src/ui/AboutDialog.cpp" line="-30"/>
         <source>Third-party licences</source>
         <translation>第三方许可条款</translation>
     </message>
     <message>
+        <location filename="../../pj_scene3D/widgets/src/layers/robot_model_layer.cpp" line="+278"/>
         <source>remote fetch is disabled</source>
         <translation>远程获取已禁用</translation>
     </message>
@@ -10751,8 +11079,8 @@ Details: %1</source>
     <name>TimelineWidget</name>
     <message>
         <location filename="../src/ui/TimelineWidget.ui" line="+42"/>
-        <source>Use time offset: show time relative to each dataset&apos;s start (axis begins at 0) instead of absolute time</source>
-        <translation>使用时间偏移：显示相对于各数据集起点的时间（横轴从 0 开始），而非绝对时间</translation>
+        <source>Use time offset: show time relative to the earliest loaded sample (axis begins at 0) instead of absolute time</source>
+        <translation>使用时间偏移，从已加载的最早样本开始计时，横轴从 0 开始</translation>
     </message>
     <message>
         <location line="+37"/>
@@ -11151,7 +11479,7 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::GridMapLayer</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/grid_map_layer.cpp" line="+234"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/grid_map_layer.cpp" line="+248"/>
         <source>Elevation field &apos;%1&apos; not found; using %2</source>
         <translation>未找到高程字段“%1”；将使用%2</translation>
     </message>
@@ -11219,7 +11547,7 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::MeshDiagnostics</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/mesh_loader.cpp" line="+304"/>
+        <location filename="../../pj_scene3D/widgets/src/mesh_loader.cpp" line="+357"/>
         <source>assimp returned no scene for %1</source>
         <translation>Assimp 未返回 %1 的场景</translation>
     </message>
@@ -11270,7 +11598,7 @@ Details: %1</source>
     </message>
     <message>
         <location line="+29"/>
-        <location line="+35"/>
+        <location line="+36"/>
         <source>model source exceeds the %1 MiB limit</source>
         <translation>模型源数据超出 %1 MiB 上限</translation>
     </message>
@@ -11290,7 +11618,7 @@ Details: %1</source>
         <translation>导入网格 %1 时发生未知异常</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>assimp failed to import %1 buffer</source>
         <translation>Assimp 无法导入 %1 缓冲区</translation>
     </message>
@@ -11310,7 +11638,7 @@ Details: %1</source>
         <translation>栅格地图 %1 × %2 超过此 GPU 的纹理或绘制限制</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/mesh_import.h" line="+91"/>
+        <location filename="../../pj_scene3D/widgets/src/mesh_import.h" line="+99"/>
         <source>mesh import threw: %1</source>
         <translation>网格导入时发生异常：%1</translation>
     </message>
@@ -11323,7 +11651,7 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::MeshMapLayer</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/mesh_map_layer.cpp" line="+215"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/mesh_map_layer.cpp" line="+227"/>
         <source>Mesh map decode failed: %1</source>
         <translation>模型网格地图解码失败：%1</translation>
     </message>
@@ -11431,7 +11759,7 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::OccupancyGridLayer</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/occupancy_grid_layer.cpp" line="+301"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/occupancy_grid_layer.cpp" line="+298"/>
         <source>Occupancy-grid payload is %1 MiB; the limit is %2 MiB</source>
         <translation>占据栅格的数据大小为 %1 MiB；上限为 %2 MiB</translation>
     </message>
@@ -11514,7 +11842,7 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::PointCloudLayer</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/pointcloud_layer.cpp" line="+107"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/pointcloud_layer.cpp" line="+103"/>
         <source>Cloud has %1 points; the limit is %2</source>
         <translation>点云包含 %1 个点；上限为 %2 个点</translation>
     </message>
@@ -11524,7 +11852,7 @@ Details: %1</source>
         <translation>点云的数据大小为 %1 MiB；上限为 %2 MiB</translation>
     </message>
     <message>
-        <location line="+367"/>
+        <location line="+336"/>
         <source>sphere</source>
         <translation>球体</translation>
     </message>
@@ -11574,7 +11902,7 @@ Details: %1</source>
         <translation>颜色设置：</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+36"/>
         <source>Invert colormap</source>
         <translation>反转色图</translation>
     </message>
@@ -11614,7 +11942,7 @@ Details: %1</source>
         <translation>范围外：</translation>
     </message>
     <message>
-        <location line="+409"/>
+        <location line="+407"/>
         <source>Malformed point cloud was rejected</source>
         <translation>已拒绝格式错误的点云</translation>
     </message>
@@ -11659,7 +11987,7 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::PosesInFrameLayer</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/poses_in_frame_layer.cpp" line="+309"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/poses_in_frame_layer.cpp" line="+310"/>
         <source>Pose payload is %1 MiB; the limit is %2 MiB</source>
         <translation>位姿数据大小为 %1 MiB；上限为 %2 MiB</translation>
     </message>
@@ -11737,12 +12065,12 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::RobotModelLayer</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/robot_model_layer.cpp" line="+297"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/robot_model_layer.cpp" line="+22"/>
         <source>Robot model</source>
         <translation>机器人模型</translation>
     </message>
     <message>
-        <location line="+340"/>
+        <location line="+345"/>
         <source>Topic</source>
         <translation>话题</translation>
     </message>
@@ -11843,7 +12171,7 @@ Details: %1</source>
         <translation>网格资源解析</translation>
     </message>
     <message>
-        <location line="+365"/>
+        <location line="+362"/>
         <source>Select the local URDF again; browser layouts cannot retain host-file access</source>
         <translation>请重新选择本地 URDF；浏览器布局无法保留对本机文件的访问权限</translation>
     </message>
@@ -11858,24 +12186,24 @@ Details: %1</source>
         <translation>robot_description 超出 %1 MiB 上限</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+45"/>
         <source>URDF: %1</source>
         <translation>URDF：%1</translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+63"/>
         <source>mesh would exceed the layer memory limit</source>
         <translation>网格将超出单图层的内存上限</translation>
     </message>
     <message numerus="yes">
-        <location line="+61"/>
+        <location line="+80"/>
         <source>  •  %n mesh load(s) failed (not drawn): %1</source>
         <translation>
             <numerusform>  •  %n 个网格加载失败（未绘制）：%1</numerusform>
         </translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+15"/>
         <source>  •  %1/%2 meshes  •  %3 packages unresolved</source>
         <translation>  •  %1/%2 个网格  •  %3 个包未解析</translation>
     </message>
@@ -11899,7 +12227,7 @@ Details: %1</source>
         </translation>
     </message>
     <message>
-        <location line="-563"/>
+        <location line="-596"/>
         <source>Open URDF</source>
         <translation>打开 URDF</translation>
     </message>
@@ -11909,18 +12237,8 @@ Details: %1</source>
         <translation>URDF 文件 (*.urdf *.xml);;所有文件 (*)</translation>
     </message>
     <message>
-        <location line="+26"/>
-        <source>Select the folder that contains your robot packages</source>
-        <translation type="vanished">选择包含机器人包的文件夹</translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Package &apos;%1&apos; not found under &apos;%2&apos; - expected a subdirectory named &apos;%1&apos;</source>
-        <translation type="vanished">在“%2”中未找到包“%1”；应包含名为“%1”的子目录</translation>
-    </message>
-    <message>
-        <location line="+49"/>
-        <location line="+258"/>
+        <location line="+84"/>
+        <location line="+262"/>
         <source>No parser for %1</source>
         <translation>没有适用于 %1 的解析器</translation>
     </message>
@@ -11960,7 +12278,7 @@ Details: %1</source>
         <translation>不支持“%1”格式；仅支持 URDF</translation>
     </message>
     <message numerus="yes">
-        <location line="+253"/>
+        <location line="+292"/>
         <source>  •  %n http ref(s) blocked (file-source URDF)</source>
         <translation>
             <numerusform>  •  已阻止 %n 个 HTTP 引用（URDF 来源为文件）</numerusform>
@@ -11974,20 +12292,24 @@ Details: %1</source>
         </translation>
     </message>
     <message>
+        <location line="-645"/>
         <source>Package &apos;%1&apos; not found under &apos;%2&apos; - expected a folder named &apos;%1&apos;</source>
         <translation>在“%2”下找不到软件包“%1”：应有名为“%1”的文件夹</translation>
     </message>
     <message>
+        <location line="-7"/>
         <source>Select your workspace or the folder that contains your robot packages</source>
         <translation>选择工作空间或包含机器人软件包的文件夹</translation>
     </message>
     <message numerus="yes">
+        <location line="+543"/>
         <source>  •  %n mesh file(s) on other origins blocked: enable pj_scene3d/allow_remote_model_fetch to allow</source>
         <translation>
             <numerusform>  •  已拦截 %n 个来自其他源的网格文件；启用 pj_scene3d/allow_remote_model_fetch 可放行</numerusform>
         </translation>
     </message>
     <message numerus="yes">
+        <location line="+112"/>
         <source>  •  %n network share ref(s) refused</source>
         <translation>
             <numerusform>  •  已拒绝 %n 个网络共享引用</numerusform>
@@ -11997,7 +12319,7 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::SceneEntitiesLayer</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/scene_entities_layer.cpp" line="-573"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/scene_entities_layer.cpp" line="-595"/>
         <source>SceneEntities could not be decoded: %1</source>
         <translation>无法解码 SceneEntities：%1</translation>
     </message>
@@ -12007,7 +12329,7 @@ Details: %1</source>
         <translation>对象解析器为 SceneEntities 返回了错误的类型</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+40"/>
         <source>SceneEntities payload is %1 MiB; the limit is %2 MiB</source>
         <translation>SceneEntities 数据大小为 %1 MiB；上限为 %2 MiB</translation>
     </message>
@@ -12043,7 +12365,7 @@ Details: %1</source>
         <translation>模型源数据超出 %1 MiB 上限</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+74"/>
         <source>model would exceed the %1 MiB layer memory limit</source>
         <translation>模型将超出单图层的 %1 MiB 内存上限</translation>
     </message>
@@ -12070,7 +12392,7 @@ Details: %1</source>
         </translation>
     </message>
     <message>
-        <location line="+153"/>
+        <location line="+155"/>
         <source>SceneEntities has more than %1 live model draws</source>
         <translation>SceneEntities 当前所需的模型绘制调用超过 %1 次</translation>
     </message>
@@ -12097,10 +12419,12 @@ Details: %1</source>
         <translation>线框：</translation>
     </message>
     <message>
+        <location line="-336"/>
         <source>cannot resolve the package:// reference</source>
         <translation>无法解析 package:// 引用</translation>
     </message>
     <message>
+        <location line="+1"/>
         <source>package &apos;%1&apos; not found in the mesh search folders</source>
         <translation>在网格搜索文件夹中找不到软件包“%1”</translation>
     </message>
@@ -12158,7 +12482,7 @@ Details: %1</source>
         <translation>体素栅格大小为 %1 x %2 x %3；此 GPU 支持的三维纹理每个维度最大为 %4</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/rhi/passes/model_rhi_pass.cpp" line="+296"/>
+        <location filename="../../pj_scene3D/widgets/rhi/passes/model_rhi_pass.cpp" line="+297"/>
         <source>Models need %1 draws and %2 triangles; the layer limits are %3 and %4</source>
         <translation>模型需要 %1 次绘制调用和 %2 个三角形；单图层的上限分别为 %3 和 %4</translation>
     </message>
@@ -12226,7 +12550,7 @@ Details: %1</source>
         <translation>无法创建栅格地图的着色器绑定</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/rhi/passes/marker_rhi_pass.cpp" line="+456"/>
+        <location filename="../../pj_scene3D/widgets/rhi/passes/marker_rhi_pass.cpp" line="+451"/>
         <source>Marker instance accounting overflowed the view limit</source>
         <translation>标记实例计数超出视图上限</translation>
     </message>
@@ -12246,12 +12570,12 @@ Details: %1</source>
         <translation>Scene3D 没有图形设备：Qt 无法为此窗口创建 QRhi</translation>
     </message>
     <message>
-        <location line="+478"/>
+        <location line="+518"/>
         <source>The view overlays (corner axes, HUD, frame labels) are unavailable</source>
         <translation>视图叠加内容（角落坐标轴、HUD、坐标系标签）不可用</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+155"/>
         <source>Scene3D cannot render with %1: its %2 could not be created</source>
         <translation>Scene3D 无法使用 %1 渲染：无法创建其 %2</translation>
     </message>
@@ -12266,7 +12590,7 @@ Details: %1</source>
         <translation>无法分配阴影实例缓冲区</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/rhi/scene_view_widget_rhi_quality.cpp" line="+173"/>
+        <location filename="../../pj_scene3D/widgets/rhi/scene_view_widget_rhi_quality.cpp" line="+174"/>
         <location line="+65"/>
         <source>Could not create the shadow receiver pipeline</source>
         <translation>无法创建阴影接收管线</translation>
@@ -12307,7 +12631,7 @@ Details: %1</source>
         <translation>无法创建阴影深度管线</translation>
     </message>
     <message>
-        <location line="+89"/>
+        <location line="+93"/>
         <source>The HDR depth replay is not ready for SSAO</source>
         <translation>HDR 深度重放尚未就绪，无法用于 SSAO</translation>
     </message>
@@ -12343,7 +12667,7 @@ Details: %1</source>
         <translation>无法为 EDL 网格遮罩保留深度重放</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+39"/>
         <source>This GPU does not support 4x multisample renderbuffers</source>
         <translation>此 GPU 不支持 4 倍多重采样渲染缓冲区</translation>
     </message>
@@ -12353,7 +12677,7 @@ Details: %1</source>
         <translation>此 GPU 不支持 RGBA16F/D32F/RGBA8 格式的 HDR 附件</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+31"/>
         <source>The %1 x %2 Scene3D view exceeds this GPU&apos;s %3-pixel texture limit</source>
         <translation>%1 x %2 的三维场景视图超出此 GPU 的纹理上限（%3 像素）</translation>
     </message>
@@ -12399,7 +12723,7 @@ Details: %1</source>
         <translation>无法创建 HDR 呈现管线</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/rhi/passes/meshmap_rhi_pass.cpp" line="+175"/>
+        <location filename="../../pj_scene3D/widgets/rhi/passes/meshmap_rhi_pass.cpp" line="+197"/>
         <source>Could not allocate the mesh-map vertex buffers</source>
         <translation>无法分配模型网格地图顶点缓冲区</translation>
     </message>
@@ -12409,7 +12733,7 @@ Details: %1</source>
         <translation>无法分配模型网格地图颜色缓冲区</translation>
     </message>
     <message>
-        <location line="+123"/>
+        <location line="+125"/>
         <source>Could not create the mesh-map uniform buffers</source>
         <translation>无法创建模型网格地图 uniform 缓冲区</translation>
     </message>
@@ -12419,6 +12743,7 @@ Details: %1</source>
         <translation>无法创建模型网格地图着色器绑定</translation>
     </message>
     <message>
+        <location filename="../../pj_scene3D/widgets/rhi/scene_view_widget_rhi_quality.cpp" line="-185"/>
         <source>Software rendering (%1): reduced 3D quality</source>
         <translation>软件渲染（%1）：3D 画质已降低</translation>
     </message>
@@ -12427,19 +12752,19 @@ Details: %1</source>
     <name>pj::scene3d::TrailLayer</name>
     <message>
         <location filename="../../pj_scene3D/widgets/src/layers/trail_layer.cpp" line="+45"/>
-        <location line="+136"/>
+        <location line="+178"/>
         <source>Trail: %1</source>
         <translation>轨迹：%1</translation>
     </message>
     <message>
-        <location line="-135"/>
-        <location line="+136"/>
+        <location line="-177"/>
+        <location line="+178"/>
         <source>Trail: topic %1</source>
         <translation>轨迹：话题 %1</translation>
     </message>
     <message>
-        <location line="+41"/>
-        <location line="+34"/>
+        <location line="+48"/>
+        <location line="+60"/>
         <source>waiting for TF</source>
         <translation>正在等待 TF</translation>
     </message>
@@ -12512,12 +12837,12 @@ Details: %1</source>
         <translation>URDF 材质引用超过浏览器字符串长度限制</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+71"/>
         <source>Unsupported format: xacro. Expand it with the arguments your launch file passes (`xacro robot.urdf.xacro name:=value &gt; robot.urdf`) and load the result, or record /robot_description: it holds the expanded robot.</source>
         <translation>不支持 xacro 格式。请使用启动文件传给 xacro 的参数展开文件（`xacro robot.urdf.xacro name:=value &gt; robot.urdf`），然后加载生成的 URDF；也可录制 /robot_description，它包含已展开的机器人模型。</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>robot_description too large (%1 MiB, limit 32 MiB)</source>
         <translation>robot_description 过大（%1 MiB，上限为 32 MiB）</translation>
     </message>
@@ -12582,15 +12907,17 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::UrlFetcher</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/url_fetcher.cpp" line="+104"/>
+        <location filename="../../pj_scene3D/widgets/src/url_fetcher.cpp" line="+111"/>
         <source>unsupported URL scheme &apos;%1&apos;</source>
         <translation>不支持的 URL 协议“%1”</translation>
     </message>
     <message>
+        <location line="-9"/>
         <source>network share refused: %1</source>
         <translation>已拒绝网络共享：%1</translation>
     </message>
     <message>
+        <location line="+16"/>
         <source>remote fetch is disabled</source>
         <translation>远程获取已禁用</translation>
     </message>
@@ -12598,7 +12925,7 @@ Details: %1</source>
 <context>
     <name>pj::scene3d::VoxelGridLayer</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/voxel_grid_layer.cpp" line="+311"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/voxel_grid_layer.cpp" line="+312"/>
         <source>Voxel-grid payload is %1 MiB; the limit is %2 MiB</source>
         <translation>体素栅格的数据大小为 %1 MiB；上限为 %2 MiB</translation>
     </message>

@@ -94,6 +94,11 @@ void LuaMimoTransform::rebuildInstance() {
     error_ = "no script engine";
     return;
   }
+  // Refused here, not when the class is read: a one-input class may keep the name for its own use.
+  if (klass_.join != "exact" && klass_.join != "hold") {
+    error_ = "filter class '" + klass_.id + "': `join` must be \"exact\" or \"hold\", got '" + klass_.join + "'";
+    return;
+  }
   auto made = engine_->createInstance(klass_, params_json_);
   if (!made.has_value()) {
     error_ = made.error();
@@ -150,6 +155,7 @@ bool LuaMimoTransform::calculate(
   if (!has_session_start_) {
     session_start_ns_ = time;
     has_session_start_ = true;
+    instance_->setTimeOrigin(session_start_ns_);
   }
   const double t_sec = static_cast<double>(time - session_start_ns_) * 1e-9;
 

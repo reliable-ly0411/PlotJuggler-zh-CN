@@ -13,7 +13,7 @@ PAIRS = (
     (BASE / "translations" / "ifw_zh_CN.ts",
      BASE / "translations" / "ifw_zh_TW.ts", 700),
     (BASE / "packages" / "io.plotjuggler.application" / "meta" / "zh_CN.ts",
-     BASE / "packages" / "io.plotjuggler.application" / "meta" / "zh_TW.ts", 14),
+     BASE / "packages" / "io.plotjuggler.application" / "meta" / "zh_TW.ts", 9),
 )
 PLACEHOLDERS = re.compile(r"%(?:L?[1-9][0-9]*|n)")
 RICH_TAGS = re.compile(r"</?(?:html|body|p|br|font|b|i|u|a|span)\b[^>]*>", re.I)
@@ -35,7 +35,7 @@ class TraditionalInstallerCatalogTest(unittest.TestCase):
         for source, translated, count in PAIRS:
             with self.subTest(path=str(translated)):
                 original = entries(ET.parse(source).getroot())
-                if count == 14:
+                if source.name == "zh_CN.ts":
                     original = [(key, msg) for key, msg in original if key[1] !=
                                 "Could not restart the installer. Close it and run it with --lang zh_CN or --lang en_US."]
                 target = entries(ET.parse(translated).getroot())

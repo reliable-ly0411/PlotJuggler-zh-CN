@@ -188,7 +188,8 @@ for (const receiver of ['detached', 'native-like', 'script-instance']) {
   assert.match(shown.warning, /中文:.*existing directory/);
   maintained = true;
   invoke();
-  assert.match(shown.warning, /中文:.*Existing installation detected/);
+  assert.match(shown.warning, /中文:.*Uninstall it first/);
+  assert.equal(context.targetDirectoryPage.complete, false);
   language = 'en_US';
   context.targetDirectoryPage.targetDirectory.text = 'C:/another isolated target';
   invoke();

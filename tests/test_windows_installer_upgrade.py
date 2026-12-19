@@ -68,7 +68,7 @@ class UpgradeTests(unittest.TestCase):
             self.assertIsNone(ET.parse(component/'meta/package.xml').getroot().find('Licenses'))
             self.assertFalse(ET.parse(stage/'config.xml').getroot().findtext('RunProgram'))
             script=(component/'meta/installscript.qs').read_text(encoding='utf-8')
-            self.assertIn('PJ_REPLACEMENT_VERIFIED',script)
+            self.assertIn('targetDirectoryPage.complete = !installed',script)
             self.assertIn('componentSelectionPageEntered',script)
             self.assertNotIn('__PJ_REPLACEMENT_HELPER_GZIP__',script)
 
@@ -78,7 +78,7 @@ class UpgradeTests(unittest.TestCase):
                 def wait(self, timeout):
                     return code
             def fake_launch(*args, **kwargs):
-                kwargs['stdout'].write(b'PJ_REPLACEMENT_BLOCKED:identity\nUPGRADE_CONTROLLER:guard-failed\n')
+                kwargs['stdout'].write(b'UPGRADE_CONTROLLER:blocked\nUPGRADE_CONTROLLER:guard-failed\n')
                 return Exited()
             with tempfile.TemporaryDirectory() as directory, patch.object(upgrade.subprocess,'Popen',side_effect=fake_launch):
                 with self.assertRaisesRegex(AssertionError,'not a production refusal'):
@@ -102,7 +102,13 @@ class UpgradeTests(unittest.TestCase):
                   targetPresent=False,toolPresent=False,oldKeyPresent=False,menu='C:/scope/menu/Group',status=0)
         records=[dict(base,kind=k) for k in ['introduction','target','components','start-menu','ready','installed','finished']]
         upgrade.validate_records(records,config,fixture,controller,json.loads)
-        upgrade.validate_records(records[:2],config,fixture,controller,json.loads,refused=True)
+        blocked = [dict(base, kind=k, targetPresent=True, toolPresent=True, oldKeyPresent=True)
+                   for k in ('introduction', 'blocked')]
+        upgrade.validate_records(blocked, config, fixture, controller, json.loads, refused=True)
+        for field in ('targetPresent', 'toolPresent', 'oldKeyPresent'):
+            with self.assertRaises(AssertionError):
+                upgrade.validate_records([blocked[0], dict(blocked[1], **{field: False})], config, fixture, controller,
+                                         json.loads, refused=True)
         with self.assertRaises(AssertionError):
             upgrade.validate_records(records,config,fixture,controller,json.loads,refused=True)
         for position,key,value in [(4,'oldKeyPresent',True),(4,'targetPresent',True),(4,'toolPresent',True),(4,'menu','C:/outside'),

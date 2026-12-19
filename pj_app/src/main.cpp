@@ -466,7 +466,7 @@ int main(int argc, char* argv[]) {
   QCommandLineParser parser;
   parser.setApplicationDescription(u"PlotJuggler 4"_s);
   parser.addHelpOption();
-  parser.addVersionOption();
+  const QCommandLineOption version_option = parser.addVersionOption();
   const QCommandLineOption language_option(
       u"language"_s,
       QCoreApplication::translate("AppLanguage", "Interface language for this session (zh_CN, zh_TW or en_US)."),
@@ -579,6 +579,12 @@ int main(int argc, char* argv[]) {
   parser.addOption(QCommandLineOption(
       u"mcp-bridge"_s, u"Speak MCP over stdio, forwarding to a running PlotJuggler with MCP on (for agents)."_s));
 #endif
+  // QCommandLineParser::showVersion() leaves through exit(), past ~QApplication: LeakSanitizer then reports the font
+  // caches Qt still holds and fails every sanitizer run of `--version`.
+  if (parser.parse(app.arguments()) && parser.isSet(version_option)) {
+    std::fputs(qPrintable(app.applicationName() + u' ' + app.applicationVersion() + u'\n'), stdout);
+    return EXIT_SUCCESS;
+  }
   parser.process(app);
 
   // The browser's settings boundary is already installed. Keep translators
@@ -772,7 +778,7 @@ int main(int argc, char* argv[]) {
   // environment guards exclude it: Emscripten's getenv() never sees the host's `CI`, so every headless-browser
   // suite would count as real users.
 #ifndef PJ_TARGET_WASM
-  // Picks the update channel (apt, the Windows maintenance tool, GitHub).
+  // Picks the update channel (apt, snap, the Windows maintenance tool, GitHub).
   window.setInstallation(QStringLiteral(PJ_INSTALLATION_STRING));
   // Deferred: QNetworkAccessManager needs the running event loop.
   if (!parser.isSet(screenshot_option) &&

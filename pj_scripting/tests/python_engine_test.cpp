@@ -9,6 +9,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -569,4 +570,93 @@ class T:
   EXPECT_FALSE(xf.calculateNextPoint(PJ::proc::Sample::scalar(0, PJ::VarValue{std::string("walking")})).has_value());
   EXPECT_TRUE(xf.failed());
   EXPECT_NE(xf.error().find("str"), std::string::npos) << xf.error();
+}
+
+// A class attribute `join = "hold"` is the node's join policy; any other text but "exact" fails a multi-input
+// transform.
+TEST(PythonEngine, JoinAttributeSetsTheJoinPolicy) {
+  const std::string source = R"PY(# pj-script: python
+class T:
+    id = "sum"
+    join = "hold"
+    @staticmethod
+    def create(params):
+        return T()
+    def calculate(self, time, a, b):
+        return a + b
+)PY";
+  auto engine = makePythonEngine();
+  EXPECT_EQ(LuaMimoTransform(engine, pythonClass(engine, source.c_str()), "{}", 1).joinPolicy(), PJ::JoinPolicy::kHold);
+
+  std::string exact = source;
+  exact.erase(exact.find("    join = \"hold\"\n"), 18);
+  EXPECT_EQ(LuaMimoTransform(engine, pythonClass(engine, exact.c_str()), "{}", 1).joinPolicy(), PJ::JoinPolicy::kExact);
+
+  // Only a str is the setting: a class that already has a method under the name still loads.
+  std::string method = source;
+  method.replace(method.find("    join = \"hold\"\n"), 18, "    def join(self, other):\n        return other\n");
+  EXPECT_EQ(
+      LuaMimoTransform(engine, pythonClass(engine, method.c_str()), "{}", 1).joinPolicy(), PJ::JoinPolicy::kExact);
+
+  std::string misspelt = source;
+  misspelt.replace(misspelt.find("hold"), 4, "nearest");
+  const LuaMimoTransform refused(engine, pythonClass(engine, misspelt.c_str()), "{}", 1);
+  ASSERT_TRUE(refused.failed());
+  EXPECT_NE(refused.error().find("`join` must be"), std::string::npos) << refused.error();
+}
+
+// `pj.time_origin` is the absolute time `time` counts from, an exact int: None in create(), the first sample's
+// nanoseconds after it, whatever the module rebinds.
+TEST(PythonEngine, TimeOriginIsTheFirstSampleExactly) {
+  constexpr const char* kOrigin = R"PY(# pj-script: python
+class T:
+    id = "origin_text"
+    name = "OriginText"
+    output = "string"
+    @staticmethod
+    def create(params):
+        if pj.time_origin is not None:
+            raise RuntimeError("pj.time_origin is set before the first sample")
+        return T()
+    def calculate(self, time, value, *args):
+        return str(pj.time_origin)
+)PY";
+  auto engine = makePythonEngine();
+  LuaSisoTransform xf(engine, pythonClass(engine, kOrigin), "{}");
+  // Past 2^53, so a float could not carry these nanoseconds.
+  const std::int64_t first = 1'780'000'000'000'000'123LL;
+  for (const std::int64_t ts : {first, first + 1'000}) {
+    auto out = xf.calculateNextPoint(PJ::proc::Sample::scalar(ts, PJ::VarValue{0.0}));
+    ASSERT_TRUE(out.has_value()) << xf.error();
+    EXPECT_EQ(std::get<std::string>(out->value()), std::to_string(first));
+  }
+  xf.reset();
+  const std::int64_t later = first + 5'000'000'007LL;
+  auto out = xf.calculateNextPoint(PJ::proc::Sample::scalar(later, PJ::VarValue{0.0}));
+  ASSERT_TRUE(out.has_value()) << xf.error();
+  EXPECT_EQ(std::get<std::string>(out->value()), std::to_string(later));
+}
+
+TEST(PythonEngine, MimoTimeOriginPlusTimeIsTheJoinedSampleTime) {
+  constexpr const char* kAbsolute = R"PY(# pj-script: python
+pj_seen_at_import = pj
+pj = None
+class T:
+    id = "absolute_seconds"
+    name = "AbsoluteSeconds"
+    @staticmethod
+    def create(params):
+        return T()
+    def calculate(self, time, value, *args):
+        return pj_seen_at_import.time_origin * 1e-9 + time
+)PY";
+  auto engine = makePythonEngine();
+  LuaMimoTransform xf(engine, pythonClass(engine, kAbsolute), "{}", 1);
+  std::vector<PJ::VarValue> output(1);
+  PJ::Timestamp out_time = 0;
+  const std::vector<PJ::VarValue> inputs{PJ::VarValue{1.0}, PJ::VarValue{2.0}};
+  for (const std::int64_t ts : {1'780'000'000'000'000'000LL, 1'780'000'000'142'857'143LL}) {
+    ASSERT_TRUE(xf.calculate(ts, PJ::Span<const PJ::VarValue>(inputs), out_time, output)) << xf.error();
+    EXPECT_NEAR(std::get<double>(output[0]), static_cast<double>(ts) * 1e-9, 1e-6);
+  }
 }
