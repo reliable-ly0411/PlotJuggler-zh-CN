@@ -1,7 +1,7 @@
 {
   "upstream_repository": "https://github.com/PlotJuggler/PlotJuggler",
   "upstream_branch": "main",
-  "upstream_commit": "a6889a2ff5c0c56b3cccb286cb1218a66829496d",
+  "upstream_commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
   "upstream_version_file": "versions.env",
   "baseline_recorded_utc": "2026-12-19",
   "localization_source_repository": "https://github.com/reliable-ly0411/PlotJuggler-zh-CN",
@@ -30,12 +30,12 @@
     "sdk_scope": "Host source rebuild; standalone release remains SDK 0.34.1 with unchanged tag, source manifest and assets."
   },
   "upstream_release": {
-    "tag": "4.2.1",
-    "tag_object": "4db96ffd40ef42ea4362ae3faa2a7ab6bd65946c",
-    "commit": "a6889a2ff5c0c56b3cccb286cb1218a66829496d",
-    "url": "https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1",
-    "body_sha256_lf": "7eece363dfd663990ddf4af34199fb689add55bb7a5ff039b8385188bf1ecda6",
-    "relationship": "Exact official 4.2.1 source baseline for the localized prerelease."
+    "tag": "4.2.2",
+    "tag_object": "856f38b214aeca8e1a4938d05bfab61cf26e8d4a",
+    "commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
+    "url": "https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2",
+    "body_sha256_lf": "8b0aec48d28476eeb5399f5d173a1bdf66ab423fd8b099442f8f60389dc037cb",
+    "relationship": "Exact official 4.2.2 source baseline for the localized prerelease."
   },
   "csv_path_fix": {
     "repository": "https://github.com/PlotJuggler/pj-official-plugins.git",
@@ -168,16 +168,16 @@
     "report": "docs/localization/SDK101-CANDIDATE-VALIDATION-20261117.md",
     "status": "Targeted DSO/source checks passed; original SDK 0.34.1 -O3 warning failure retained; complete acceptance pending."
   },
-  "upstream_tag": "4.2.1",
-  "upstream_tag_object": "4db96ffd40ef42ea4362ae3faa2a7ab6bd65946c",
+  "upstream_tag": "4.2.2",
+  "upstream_tag_object": "856f38b214aeca8e1a4938d05bfab61cf26e8d4a",
   "localization_candidate": {
-    "version": "4.2.1-zh.1.rc.2",
-    "tag": "v4.2.1-zh.1.rc.2",
+    "version": "4.2.2-zh.1.rc.1",
+    "tag": "v4.2.2-zh.1.rc.1",
     "development_base": "4c42836eb1b7c7c4ee789084947a6c8ca4bb8b59",
-    "previous_upstream_tag": "4.2.0",
-    "previous_upstream_commit": "bca28a7aadca75beed138bb3c2cc27184a65fea4",
-    "previous_localized_release": "v4.2.0-zh.1.rc.2",
-    "deb": "4.2.1~zh.1~rc.2-1",
-    "ifw": "4.2.1.1.0.2"
+    "previous_upstream_tag": "4.2.1",
+    "previous_upstream_commit": "a6889a2ff5c0c56b3cccb286cb1218a66829496d",
+    "previous_localized_release": "v4.2.1-zh.1.rc.2",
+    "deb": "4.2.2~zh.1~rc.1-1",
+    "ifw": "4.2.2.1.0.1"
   }
 }
