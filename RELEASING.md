@@ -2,7 +2,14 @@
 
 ## 当前发布入口
 
-本次候选对应上游 [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2)，汉化标签为 `v4.2.2-zh.1.rc.3`，不替换[正式版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest)。见[发布说明](docs/localization/RELEASE-4.2.2-zh.1.rc.3.md)及[安装与使用](docs/localization/INSTALL.zh-CN.md)。
+| 上游标签 | 汉化标签 | 使用说明 | 发布说明 |
+| --- | --- | --- | --- |
+| [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) | [`v4.2.2-zh.1.rc.3`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2-zh.1.rc.3) | [README](README-4.2.2-zh.1.rc.3.md) · [安装指南](docs/localization/INSTALL-4.2.2-zh.1.rc.3.md) | [改动与测试](docs/localization/RELEASE-4.2.2-zh.1.rc.3.md) |
+| [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) | [`v4.2.1-zh.1.rc.2`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1-zh.1.rc.2) | [README](README-4.2.1-zh.1.rc.2.md) · [安装指南](docs/localization/INSTALL-4.2.1-zh.1.rc.2.md) | [改动与测试](docs/localization/RELEASE-4.2.1-zh.1.rc.2.md) |
+
+[当前安装指南](docs/localization/INSTALL.zh-CN.md) · [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1) · [全部版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
+
+开发线的 `README.md` 在开头列出本仓库说明、版本和下载入口。每版的 `README-<版本>.md` 在开头概述该版汉化与插件。两者均以水平线分隔，之后完整保留对应上游提交的 README 原文。版本 README 与项目首页同放在根目录，以沿用上游图片和文档的相对路径。
 
 每版依次记录版本与来源、本版改动、下载与校验、安装与使用、测试结果、已知问题与备注。
 按版本核对上游源码与 SDK、简繁目录、插件锁和四种包名。区分本地双端定向测试与 CI 全平台验收，列出实际测试的平台、格式、日志类型与限制。未通过的候选不打标签、不上传附件。
