@@ -6,8 +6,8 @@
 
 ## 已发布版本与开发源码
 
-当前候选为 `4.2.2-zh.1.rc.1`，对应上游 [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) 和汉化标签 `v4.2.2-zh.1.rc.1`。
-[安装与使用](INSTALL.zh-CN.md) · [发布说明](RELEASE-4.2.2-zh.1.rc.1.md) · [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
+当前候选为 `4.2.2-zh.1.rc.2`，对应上游 [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) 和汉化标签 `v4.2.2-zh.1.rc.2`。
+[安装与使用](INSTALL.zh-CN.md) · [发布说明](RELEASE-4.2.2-zh.1.rc.2.md) · [正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
 
 本版使用 Qt `6.12.0` 和宿主 SDK `1.2.0`。打包清单列出 Ubuntu 版的 29 个插件和 Windows 版的 27 个插件，包括 BIN `1.3.0-pj4.rc.1`、CSV `1.0.7` 和 ULog `1.1.2`。
 
