@@ -24,8 +24,8 @@
 
 | 平台 | 格式 | 下载文件 |
 | --- | --- | --- |
-| Ubuntu 24.04 x86_64 | AppImage | [PlotJuggler-4.2.1+zh.1-x86_64-zh-CN.AppImage](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-x86_64-zh-CN.AppImage) |
-| Ubuntu 24.04 amd64 | DEB | [plotjuggler4_4.2.1+zh.1-1_amd64-zh-CN.deb](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/plotjuggler4_4.2.1%2Bzh.1-1_amd64-zh-CN.deb) |
+| Ubuntu 22.04 / 24.04 x86_64 | AppImage | [PlotJuggler-4.2.1+zh.1-x86_64-zh-CN.AppImage](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-x86_64-zh-CN.AppImage) |
+| Ubuntu 22.04 / 24.04 amd64 | DEB | [plotjuggler4_4.2.1+zh.1-1_amd64-zh-CN.deb](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/plotjuggler4_4.2.1%2Bzh.1-1_amd64-zh-CN.deb) |
 | Windows x64 | 便携 ZIP | [PlotJuggler-4.2.1+zh.1-Windows-x64-portable-zh-CN.zip](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-Windows-x64-portable-zh-CN.zip) |
 | Windows x64 | 离线安装器 | [PlotJuggler-4.2.1+zh.1-Windows-x64-zh-CN.exe](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-Windows-x64-zh-CN.exe) |
 
@@ -52,7 +52,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\PlotJuggler-4.2.1+zh.1-Windows-x6
 
 升级前请备份布局和配置。首次启动默认使用简体中文。可在首选项中切换至繁體中文（台灣）或 English，重启后生效。
 
-### Ubuntu 24.04
+### Ubuntu 22.04 / 24.04
 
 **AppImage** 可直接运行。在下载目录执行以下命令。
 

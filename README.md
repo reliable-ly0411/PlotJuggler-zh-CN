@@ -14,7 +14,7 @@ Windows 版支持预览和导入中文路径下的 ULog 日志。改进大日志
 
 ## 下载与校验
 
-| Ubuntu 24.04 x86_64 | Windows x64 | SHA-256 |
+| Ubuntu 22.04 / 24.04 x86_64 | Windows x64 | SHA-256 |
 | --- | --- | --- |
 | [AppImage](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-x86_64-zh-CN.AppImage) · [DEB](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/plotjuggler4_4.2.1%2Bzh.1-1_amd64-zh-CN.deb) | [便携 ZIP](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-Windows-x64-portable-zh-CN.zip) · [离线安装器](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-Windows-x64-zh-CN.exe) | [SHA256SUMS.txt](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/SHA256SUMS.txt) |
 

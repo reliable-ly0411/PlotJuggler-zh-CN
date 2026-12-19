@@ -86,6 +86,7 @@
 - 曲线列表可显示插件提供的字段说明和单位。同时打开布局和数据文件时，应用会复用布局中保存的加载器配置。
 - 统一简体中文与繁體中文（台灣）界面中日志面板对“播放位置之后的记录”的提示。继续支持 CSV 中文路径，并保留独立的 BIN 加载器。
 - Windows 版的 ULog 加载器 `1.1.2` 支持预览和导入中文目录或中文文件名下的日志，数据格式和插件标识保持不变。Ubuntu 版沿用上游 ULog 插件。
+- 正式版更新了已下架的 Linux 打包工具下载项，并在原生测试恢复配置前检查目录所有者。与候选版相比，应用、汉化目录及插件实现保持一致。
 
 本版使用 Qt `6.12.0` 和宿主 SDK `1.2.0`。两端的插件清单均包含 BIN `1.3.0-pj4.rc.1`、CSV `1.0.7` 和 ULog `1.1.2`。
 
@@ -93,8 +94,8 @@
 
 | 平台 | 格式 | 下载文件 |
 | --- | --- | --- |
-| Ubuntu 24.04 x86_64 | AppImage | [PlotJuggler-4.2.1+zh.1-x86_64-zh-CN.AppImage](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-x86_64-zh-CN.AppImage) |
-| Ubuntu 24.04 amd64 | DEB | [plotjuggler4_4.2.1+zh.1-1_amd64-zh-CN.deb](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/plotjuggler4_4.2.1%2Bzh.1-1_amd64-zh-CN.deb) |
+| Ubuntu 22.04 / 24.04 x86_64 | AppImage | [PlotJuggler-4.2.1+zh.1-x86_64-zh-CN.AppImage](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-x86_64-zh-CN.AppImage) |
+| Ubuntu 22.04 / 24.04 amd64 | DEB | [plotjuggler4_4.2.1+zh.1-1_amd64-zh-CN.deb](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/plotjuggler4_4.2.1%2Bzh.1-1_amd64-zh-CN.deb) |
 | Windows x64 | 便携 ZIP | [PlotJuggler-4.2.1+zh.1-Windows-x64-portable-zh-CN.zip](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-Windows-x64-portable-zh-CN.zip) |
 | Windows x64 | 离线安装器 | [PlotJuggler-4.2.1+zh.1-Windows-x64-zh-CN.exe](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.1%2Bzh.1/PlotJuggler-4.2.1%2Bzh.1-Windows-x64-zh-CN.exe) |
 
@@ -104,7 +105,7 @@
 
 升级前请备份布局和配置。首次启动默认使用简体中文。可在首选项中切换至繁體中文（台灣）或 English，重启后生效。
 
-- **Ubuntu 24.04**　为 AppImage 添加执行权限后直接运行，或执行 `sudo apt install ./plotjuggler4_4.2.1+zh.1-1_amd64-zh-CN.deb` 安装 DEB，再运行 `plotjuggler4`。
+- **Ubuntu 22.04 / 24.04**　为 AppImage 添加执行权限后直接运行，或执行 `sudo apt install ./plotjuggler4_4.2.1+zh.1-1_amd64-zh-CN.deb` 安装 DEB，再运行 `plotjuggler4`。
 - **Windows x64**　完整解压便携 ZIP，运行 `bin\PlotJuggler4.exe`。也可使用离线安装器，安装到独立的空目录。卸载会删除整个安装目录。
 - **导入日志**　打开 CSV、ArduPilot DataFlash（`.BIN`）或 PX4 ULog（`.ulg`）文件，展开左侧数据集，拖动数值字段到图表中。
 
