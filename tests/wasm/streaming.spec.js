@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 const { bootApp, waitForQtApp } = require('./support/app');
 const { dragQtCanvas } = require('./support/canvas');
 const { count, latest } = require('./support/console');
+const { messageBox } = require('./support/dialogs');
 const { downloadLayoutFromFileMenu } = require('./support/layout_actions');
 const { requestMultiPlotState } = require('./support/plot_probes');
 const {
@@ -303,6 +304,18 @@ test('dummy stream runs, plots, pauses, resumes, stops, and shuts down cleanly',
   await clickQt(page, screen, state.controls.menu);
   state = await waitForStreamingState(page, consoleMessages, value => value.controls.remove.x >= 0);
   await clickQt(page, screen, state.controls.remove);
+  // "Remove all Datasets" asks first; the stream runs until the user confirms.
+  let box;
+  await expect.poll(async () => {
+    box = await messageBox(page, screen, consoleMessages);
+    return box.present;
+  }, { timeout: 10000 }).toBe(true);
+  expect(box.title).toBe(tr('PJ::MainWindow', 'Remove all datasets'));
+  expect(consoleMessages.filter(message => message.includes('Dummy streamer stopped')).length).toBe(stopsBefore);
+  const removeAll = tr('PJ::MainWindow', 'Remove all');
+  expect(box.buttons.has(removeAll)).toBe(true);
+  const button = box.buttons.get(removeAll);
+  await page.mouse.click(button.x, button.y);
   await expect.poll(
     () => consoleMessages.filter(message => message.includes('Dummy streamer stopped')).length,
     { timeout: 15000 },
@@ -376,9 +389,12 @@ test('a stream preset starts its saved streams with no dialog and binds their cu
     expect(await openPreset(page, messages, server.url('live/layout.pj4.xml'))).toContain('PJ_WASM_LAYOUT_LOAD_OK');
     expect(count(messages, 'PJ_WASM_SOURCE_LAYOUT_DECISION')).toBe(0);
     await expect.poll(() => count(messages, 'Dummy streamer started'), { timeout: 15000 }).toBe(started + 2);
-    // Each curve waits for its own stream's topic, then draws it.
-    await expect.poll(() => plotTitles(page, messages), { timeout: 30000 })
-      .toEqual([['dummy/sin_cos/sin'], ['dummy/sin_cos/cos']]);
+    // Each curve waits for its own stream's topic, then draws it. Both streams publish dummy/sin_cos, so each title
+    // names its stream.
+    const tr = await uiTranslations(page);
+    const dummyName = tr('PJ::BundledPluginMetadata', 'Dummy Streamer');
+    const titles = [[`dummy/sin_cos/sin [${dummyName}]`], [`dummy/sin_cos/cos [${dummyName} (2)]`]];
+    await expect.poll(() => plotTitles(page, messages), { timeout: 30000 }).toEqual(titles);
     expect(await datasetCount(page, messages)).toBe(2);
     await page.evaluate(() => window.pjWasmReportLayoutDialogProbe());
     await expect.poll(() => latest(messages, 'PJ_WASM_LAYOUT_DIALOG present=')).toContain('present=0');
@@ -409,8 +425,7 @@ test('a stream preset starts its saved streams with no dialog and binds their cu
       expect(await datasetCount(page, messages), folder).toBe(2);
       expect(count(messages, STOPPING), folder).toBe(stopped);
     }
-    await expect.poll(() => plotTitles(page, messages), { timeout: 30000 })
-      .toEqual([['dummy/sin_cos/sin'], ['dummy/sin_cos/cos']]);
+    await expect.poll(() => plotTitles(page, messages), { timeout: 30000 }).toEqual(titles);
 
     // The next preset that loads replaces this one's streams.
     expect(await openPreset(page, messages, server.url('next/layout.pj4.xml'))).toContain('PJ_WASM_LAYOUT_LOAD_OK');

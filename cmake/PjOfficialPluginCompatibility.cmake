@@ -65,9 +65,8 @@ function(pj_apply_official_plugin_compatibility source_dir)
 endfunction()
 
 
-# CSV #397 and Log #391 are already part of the current upstream archive.
-# Prove every previously patched path instead of mutating the fetched input.
-# This also detects a stale or tampered FetchContent source override.
+# FetchContent source overrides bypass the archive hash. Check the active browser
+# entry points and the CSV and ULog contracts independently of archived patches.
 function(pj_verify_official_plugin_compatibility source_dir source_commit)
     set(_patch_dir "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../packaging/localization/plugin-patches/compatibility-candidates")
     file(READ "${_patch_dir}/provenance.json" _record)
@@ -75,14 +74,33 @@ function(pj_verify_official_plugin_compatibility source_dir source_commit)
     if(NOT "${source_commit}" STREQUAL "${_commit}")
         message(FATAL_ERROR "Official plugin compatibility commit mismatch")
     endif()
-    string(JSON _old_count LENGTH "${_record}" wasm_result_files_sha256)
+    set(_required
+        SDK_VERSION
+        cmake/PjWasmPlugin.cmake
+        common/utf8_path/include/pj_utf8_path/utf8_path.hpp
+        data_load_csv/CHANGELOG.md
+        data_load_csv/CMakeLists.txt
+        data_load_csv/csv_source.cpp
+        data_load_csv/manifest.json
+        data_load_csv/tests/csv_source_test.cpp
+        data_load_ulog/CMakeLists.txt
+        data_load_ulog/manifest.json
+        data_load_ulog/ulog_source.cpp
+        data_load_ulog/ulog_container.cpp
+        data_load_ulog/ulog_container.hpp
+        data_load_ulog/ulog_flatten.hpp
+        data_load_ulog/ulog_log_source.hpp
+        data_load_ulog/tests/ulog_source_test.cpp)
+    foreach(_entry IN LISTS PJ_WASM_OFFICIAL_PLUGIN_DIRS)
+        string(REGEX REPLACE "=.*" "" _dir "${_entry}")
+        list(APPEND _required "${_dir}/wasm.cmake")
+    endforeach()
+    list(LENGTH _required _required_count)
     string(JSON _count LENGTH "${_record}" wasm_adopted_upstream files_sha256)
-    if(_old_count LESS 1 OR NOT _count EQUAL _old_count)
+    if(NOT _count EQUAL _required_count)
         message(FATAL_ERROR "Official plugin compatibility adopted path set mismatch")
     endif()
-    math(EXPR _last "${_old_count} - 1")
-    foreach(_index RANGE 0 ${_last})
-        string(JSON _file MEMBER "${_record}" wasm_result_files_sha256 ${_index})
+    foreach(_file IN LISTS _required)
         string(JSON _expected GET "${_record}" wasm_adopted_upstream files_sha256 "${_file}")
         if(NOT EXISTS "${source_dir}/${_file}")
             message(FATAL_ERROR "Official plugin compatibility adopted file missing: ${_file}")

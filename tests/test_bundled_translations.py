@@ -87,7 +87,10 @@ class BundledTranslationTest(unittest.TestCase):
         self.assertIn('esc(PJ::marketplacePluginText(ext->id, ext->version, ext->description))', source)
         self.assertIn('meta << esc(displayCategory(ext->category))', source)
         self.assertIn('return category;', source)
-        self.assertIn('const ExtensionDiagnostic diagnostic = ext_mgr_->diagnostics().back();', source)
+        # A reference to the final diagnostic is safe only while its owning list lives.
+        self.assertRegex(source, r'const QList<ExtensionDiagnostic> diagnostics = ext_mgr_->diagnostics\(\);\s+'
+                                 r'const ExtensionDiagnostic& diagnostic = diagnostics\.constLast\(\);')
+        self.assertNotRegex(source, r'const ExtensionDiagnostic& \w+ = ext_mgr_->diagnostics\(\)\.')
 
     def test_literal_macros_never_wrap_runtime_translation(self):
         bad = re.compile(r'(?:QStringLiteral|QLatin1String|QT_TRANSLATE_NOOP)\s*\(\s*(?:QCoreApplication::translate|(?:QObject::)?tr)\s*\(')

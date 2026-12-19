@@ -52,7 +52,7 @@ FetchContent_Declare(fmt
 set(FASTFLOAT_TEST OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(FastFloat
     GIT_REPOSITORY https://github.com/fastfloat/fast_float.git
-    GIT_TAG v8.1.0
+    GIT_TAG v8.2.10
     GIT_SHALLOW TRUE
     OVERRIDE_FIND_PACKAGE
     SYSTEM)
@@ -68,7 +68,7 @@ set(GLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLM_BUILD_INSTALL OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(glm
     GIT_REPOSITORY https://github.com/g-truc/glm.git
-    GIT_TAG 1.0.1
+    GIT_TAG 1.0.3
     GIT_SHALLOW TRUE
     OVERRIDE_FIND_PACKAGE
     SYSTEM)
@@ -105,14 +105,10 @@ endif()
 
 # The official plugins' sources and their wasm.cmake files (PjWasmOfficialPlugins.cmake): a
 # source-only tarball, fetched whatever plugins are enabled.
-# Pin the reviewed upstream commit by immutable archive and hash. It contains
-# CSV #397 / Log #391 upstream; verify the adopted bytes without reapplying patches.
-# The newer upstream 4.2.1 archive removes widget_log; keep this fork pin
-# until its replacement is validated under the localized browser contract.
-set(_pj_official_plugins_commit ec172a436b801e00d23d5e66de00741e659b4efa)
+set(_pj_official_plugins_commit 62a67ebba8efbdaceabfca86e08c81dcd5164d5b)
 FetchContent_Declare(pj_official_plugins
     URL https://codeload.github.com/PlotJuggler/pj-official-plugins/tar.gz/${_pj_official_plugins_commit}
-    URL_HASH SHA256=28f740c36f313c6fbb9e435a9984b29644964c879e2f54b5be3e73420296b557
+    URL_HASH SHA256=a674c0232d8a15fcf2e56fbddc80c39dcc98a66d9143cc08e798eb89090c31d7
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     SOURCE_SUBDIR _pj_source_only_no_cmakelists)
 FetchContent_MakeAvailable(pj_official_plugins)
@@ -172,8 +168,8 @@ endif()
 if(PJ_WASM_WITH_ULOG)
     # data_load_ulog's pinned PX4 ULog reader (its CPM pin).
     FetchContent_Declare(ulog_cpp
-        URL https://github.com/PX4/ulog_cpp/archive/refs/tags/v1.0.1.zip
-        URL_HASH SHA256=bb556d4c515f12707be816061c6ca7c0a8125917a0c4911ef1770ed9e1a85cb0
+        URL https://github.com/PX4/ulog_cpp/archive/refs/tags/v1.1.0.zip
+        URL_HASH SHA256=723a2ad92ba39403eef3a7a3c476543cdae7c0b2f293bc074f658e6e393cdcda
         DOWNLOAD_EXTRACT_TIMESTAMP TRUE
         SYSTEM)
     FetchContent_MakeAvailable(ulog_cpp)
@@ -267,7 +263,7 @@ set(LZ4_BUILD_CLI OFF CACHE BOOL "" FORCE)
 set(LZ4_BUILD_LEGACY_LZ4C OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(lz4
     GIT_REPOSITORY https://github.com/lz4/lz4.git
-    GIT_TAG v1.9.4
+    GIT_TAG v1.10.0
     GIT_SHALLOW TRUE
     SOURCE_SUBDIR build/cmake
     OVERRIDE_FIND_PACKAGE
@@ -281,7 +277,7 @@ set(ZSTD_LEGACY_SUPPORT OFF CACHE BOOL "" FORCE)
 set(ZSTD_DISABLE_ASM ON CACHE BOOL "" FORCE)
 FetchContent_Declare(zstd
     GIT_REPOSITORY https://github.com/facebook/zstd.git
-    GIT_TAG v1.5.5
+    GIT_TAG v1.5.7
     GIT_SHALLOW TRUE
     SOURCE_SUBDIR build/cmake
     OVERRIDE_FIND_PACKAGE

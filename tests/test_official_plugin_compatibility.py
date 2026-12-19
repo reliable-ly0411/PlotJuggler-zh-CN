@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Exercise real git apply inside a host checkout's FetchContent directory."""
+"""Exercise browser plugin pin updates, source verification and archived patch application."""
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import unittest
 
@@ -105,25 +107,28 @@ class OfficialPluginAdoptionTests(unittest.TestCase):
         shutil.copy2(ROOT / 'cmake' / self.module.name, self.module)
         self.source = self.root / 'source'
         self.commit = 'a' * 40
-        paths = ('data_load_csv/test.cpp', 'widget_log/test.cpp')
-        self.old = dict.fromkeys(paths, hashlib.sha256(b'historical patch result').hexdigest())
+        shutil.copy2(ROOT / 'cmake/PjWasmOfficialPlugins.cmake', cmake)
+        relative = Path('packaging/localization/plugin-patches/compatibility-candidates/provenance.json')
+        self.record = json.loads((ROOT / relative).read_text(encoding='utf-8'))
+        paths = self.record['wasm_adopted_upstream']['files_sha256']
         self.files = {}
         for path in paths:
             output = self.source / path
-            output.parent.mkdir(parents=True)
+            output.parent.mkdir(parents=True, exist_ok=True)
             data = path.encode()
             output.write_bytes(data)
             self.files[path] = hashlib.sha256(data).hexdigest()
-        self.provenance = self.root / 'packaging/localization/plugin-patches/compatibility-candidates/provenance.json'
+        self.provenance = self.root / relative
         self.provenance.parent.mkdir(parents=True)
         self.script = self.root / 'verify.cmake'
 
     def verify(self, commit=None):
         self.provenance.write_text(json.dumps({
-            'wasm_result_files_sha256': self.old,
             'wasm_adopted_upstream': {'commit': self.commit, 'files_sha256': self.files},
         }), encoding='utf-8')
         self.script.write_text(
+            'cmake_minimum_required(VERSION 3.22)\n'
+            f'include("{self.module.parent.as_posix()}/PjWasmOfficialPlugins.cmake")\n'
             f'include("{self.module.as_posix()}")\n'
             f'pj_verify_official_plugin_compatibility("{self.source.as_posix()}" "{commit or self.commit}")\n',
             encoding='utf-8')
@@ -144,7 +149,7 @@ class OfficialPluginAdoptionTests(unittest.TestCase):
         self.assertIn('commit mismatch', result.stderr)
 
     def test_corrupt_or_missing_adopted_file_fails_without_mutation(self):
-        path = self.source / 'widget_log/test.cpp'
+        path = self.source / 'data_load_ulog/ulog_source.cpp'
         path.write_bytes(b'tampered')
         result = self.verify()
         self.assertNotEqual(result.returncode, 0)
@@ -157,10 +162,53 @@ class OfficialPluginAdoptionTests(unittest.TestCase):
         self.assertFalse(path.exists())
 
     def test_shortened_provenance_rejected(self):
-        del self.files['widget_log/test.cpp']
+        del self.files['data_load_csv/wasm.cmake']
         result = self.verify()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('adopted path set mismatch', result.stderr)
+
+    @unittest.skipUnless(os.name == 'posix' and shutil.which('bash'), 'POSIX updater')
+    def test_updater_refreshes_both_pins_only_with_complete_archive(self):
+        scripts = self.root / 'scripts'
+        scripts.mkdir()
+        tool = scripts / 'bump_wasm_plugins.sh'
+        shutil.copy2(ROOT / 'scripts' / tool.name, tool)
+        cmake = self.module.parent / 'PjWasmDependencies.cmake'
+        shutil.copy2(ROOT / 'cmake' / cmake.name, cmake)
+        self.provenance.write_text(json.dumps(self.record), encoding='utf-8')
+        old = self.record['wasm_adopted_upstream']['commit']
+        new = 'b' * 40
+        archive = self.root / 'pin.tar.gz'
+        curl = scripts / 'curl'
+        curl.write_text('#!/bin/sh\nwhile [ "$1" != "-o" ]; do shift; done\ncp "$ARCHIVE" "$2"\n', encoding='utf-8')
+        curl.chmod(0o755)
+        env = dict(os.environ, ARCHIVE=str(archive), PATH=str(scripts) + os.pathsep + os.environ['PATH'])
+
+        def update(commit):
+            return subprocess.run(['bash', str(tool), commit], cwd=self.root, env=env,
+                                  text=True, capture_output=True)
+
+        self.assertEqual(update(old).stdout.strip(), f'{old} {old}')
+        before = cmake.read_bytes(), self.provenance.read_bytes()
+        for complete in (False, True):
+            with tarfile.open(archive, 'w:gz') as tar:
+                for path in self.files:
+                    if not complete and path == 'data_load_ulog/wasm.cmake':
+                        continue
+                    entry = tarfile.TarInfo(f'pj-official-plugins-{new}/{path}')
+                    entry.size = len(path.encode())
+                    tar.addfile(entry, io.BytesIO(path.encode()))
+            result = update(new)
+            if not complete:
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('missing browser plugin file: data_load_ulog/wasm.cmake', result.stderr)
+                self.assertEqual(before, (cmake.read_bytes(), self.provenance.read_bytes()))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), f'{old} {new}')
+        self.assertIn('URL_HASH SHA256=' + hashlib.sha256(archive.read_bytes()).hexdigest(), cmake.read_text(encoding='utf-8'))
+        self.assertEqual(update(new).stdout.strip(), f'{new} {new}')
+        self.record['wasm_adopted_upstream'] = {'commit': new, 'files_sha256': self.files}
+        self.assertEqual(json.loads(self.provenance.read_text(encoding='utf-8')), self.record)
 
 
 if __name__ == '__main__':

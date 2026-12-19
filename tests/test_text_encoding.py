@@ -29,7 +29,7 @@ class TextEncodingTest(unittest.TestCase):
             return original(path, mode, buffering, encoding, errors, newline)
         with patch.object(Path, 'open', legacy_open):
             script = (ROOT / 'packaging/installer/packages/io.plotjuggler.application/meta/installscript.qs').read_text(encoding='utf-8')
-            self.assertIn('Existing installation detected —', script)
+            self.assertIn('Custom target-directory page —', script)
             with tempfile.TemporaryDirectory(prefix='pj-encoding-') as directory:
                 target = Path(directory) / 'unicode.json'
                 value = '中文 %1 — path [fixture]'

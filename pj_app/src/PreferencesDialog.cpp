@@ -578,7 +578,7 @@ PreferencesDialog::PreferencesDialog(Theme& theme, QWidget* parent)
       settings.setValue(AppLanguage::kPreferenceKey, language);
     }
     const bool precision_changed = ui_->scrubberFloatPrecision->value() != valuePrecision();
-    settings.setValue(QString::fromLatin1(kPrecisionSettingsKey), ui_->scrubberFloatPrecision->value());
+    setValuePrecision(ui_->scrubberFloatPrecision->value());
     settings.setValue(u"Preferences::use_opengl"_s, ui_->openglToggle->isChecked());
     settings.setValue(MainWindow::kCustomTitleBarKey, ui_->customTitleBarToggle->isChecked());
     settings.setValue(MainWindow::kSystemFileDialogKey, ui_->systemFileDialogToggle->isChecked());

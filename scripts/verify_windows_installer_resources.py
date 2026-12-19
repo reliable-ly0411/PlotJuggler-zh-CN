@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Probe synthetic IFW languages, then isolated synthetic install/replacement.
+"""Probe synthetic IFW languages, then isolated synthetic install, refusal and reinstall.
 
 The language fixture never installs. The separate upgrade fixture installs only
 its freshly generated inert receipt payload, through the production GUI slot.
@@ -10,8 +10,6 @@ from an explicit offline input or the download helper. This is not application
 packaging or installation acceptance.
 """
 import argparse
-import base64
-import gzip
 import hashlib
 import re
 from pathlib import Path
@@ -42,13 +40,6 @@ def stage_inputs(root, temporary):
     packages = temporary / 'packages'
     component = packages / 'io.plotjuggler.application'
     shutil.copytree(installer / 'packages/io.plotjuggler.application/meta', component / 'meta')
-    script = component / 'meta/installscript.qs'
-    source = script.read_text(encoding='utf-8')
-    marker = '__PJ_REPLACEMENT_HELPER_GZIP__'
-    if source.count(marker) != 1:
-        raise ValueError('Replacement supervisor placeholder missing or duplicated')
-    helper = base64.b64encode(gzip.compress((installer / 'replacement_guard.ps1').read_bytes(), mtime=0)).decode('ascii')
-    script.write_text(source.replace(marker, helper), encoding='utf-8')
     config = temporary / 'config.xml'
     shutil.copy2(installer / 'config.xml', config)
     for path in (config, component / 'meta/package.xml'):

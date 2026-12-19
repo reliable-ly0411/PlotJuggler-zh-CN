@@ -23,7 +23,7 @@ jobs:
     # Pinning this also lets CI and the installer share the same sccache objects
     # and Conan package IDs instead of maintaining two Windows toolchain graphs.
     runs-on: depot-windows-2022-4
-    # Windows is a required shipped target (CLAUDE.md). The job blocks on its
+    # Windows is a required shipped target (AGENTS.md). The job blocks on its
     # compile, its unit suite and its D3D11 display runners (the Windows gate of
     # the QRhi renderer, pj_scene3D/docs/TECHNICAL_NOTES.md, CI lanes).
     # Backstop against hangs (a deadlocked build otherwise holds the runner for
@@ -244,7 +244,7 @@ jobs:
           # release /MD runtime). Both overrides are scoped to cpython only and
           # Windows-CI-only; Linux links CPython statically.
           conan_log="${RUNNER_TEMP}/pj4-conan-install.log"
-          conan install . --output-folder=build --build=missing -r=plotjuggler-conan -r=conancenter \
+          conan install . --output-folder=build --build=missing -r=conancenter -r=plotjuggler-conan \
             --lockfile=conan.lock --lockfile-partial \
             -s build_type=RelWithDebInfo -s compiler.cppstd=20 \
             -o "cpython/*:shared=True" -s "cpython/*:build_type=Release" \

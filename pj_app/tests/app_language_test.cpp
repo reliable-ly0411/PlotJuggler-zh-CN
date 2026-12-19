@@ -226,9 +226,10 @@ class AppLanguageTest : public QObject {
     QCOMPARE(QCoreApplication::translate("PJ::PreferencesDialog", "UTC"), u"UTC"_s);
     QCOMPARE(QCoreApplication::translate("PreferencesContent", "Clock time zone:"), zone_label);
     const char* offset =
-        "Use time offset: show time relative to each dataset's start (axis begins at 0) "
+        "Use time offset: show time relative to the earliest loaded sample (axis begins at 0) "
         "instead of absolute time";
-    QVERIFY(QCoreApplication::translate("TimelineWidget", offset) != QString::fromUtf8(offset));
+    const QString offset_text = QCoreApplication::translate("TimelineWidget", offset);
+    QVERIFY(offset_text.contains(language == u"zh_CN"_s ? u"最早样本"_s : u"最早樣本"_s));
     QCOMPARE(QCoreApplication::translate("PJ::MainWindow", offset), QString::fromUtf8(offset));
     const char* clock = "Show time as clock time (HH:mm:ss) instead of seconds";
     const QString translated_clock = QCoreApplication::translate("TimelineWidget", clock);
@@ -240,6 +241,22 @@ class AppLanguageTest : public QObject {
     const QString browser_name = u"原始資料 %2 测试.bin"_s;
     QVERIFY(translated_error.arg(browser_name).contains(browser_name));
     QCOMPARE(QLocale(), data_locale);
+  }
+
+  void plotControlsUsePanelAndDesignerContexts() {
+    for (const QString& language : {u"zh_CN"_s, u"zh_TW"_s}) {
+      const PJ::AppLanguage selected(*QCoreApplication::instance(), language);
+      QVERIFY(selected.catalogLoaded());
+      const bool simplified = language == u"zh_CN"_s;
+      QCOMPARE(QCoreApplication::translate("PJ::PlotConfigPanel", "Line width 1.0"),
+               simplified ? u"线宽 1.0"_s : u"線寬 1.0"_s);
+      QCOMPARE(QCoreApplication::translate("PlotYRangePanel", "Y Range"),
+               simplified ? u"Y 轴范围"_s : u"Y 軸範圍"_s);
+      QCOMPARE(QCoreApplication::translate("PJ::PlotStatsPanel", "Samples Count"),
+               simplified ? u"样本数"_s : u"樣本數"_s);
+      QCOMPARE(QCoreApplication::translate("PJ::BatchLoadDialog", "%1 files (%2):").arg(u"CSV"_s).arg(3),
+               simplified ? u"CSV 文件（3 个）："_s : u"CSV 檔案（3 個）："_s);
+    }
   }
 
   void invalidSavedLanguageFallsBackWithoutOverwritingIt() {
@@ -474,7 +491,7 @@ class AppLanguageTest : public QObject {
               "decoded samples directly (no message format) are not recorded.",
               nullptr, -1),
           u"每次点击录制都会在此创建一个文件夹，为每个参与录制的数据源保存一个标准 MCAP 文件。录制内容为各数据流已订阅话题的原始消息；直接写入解码后样本的数据源（无消息格式）不会参与录制。"_s);
-      QCOMPARE(QCoreApplication::translate("PJ::MainWindow", "Sticks", nullptr, -1), u"针状线"_s);
+      QCOMPARE(QCoreApplication::translate("PJ::PlotConfigPanel", "Sticks", nullptr, -1), u"针状线"_s);
       QCOMPARE(QCoreApplication::translate("PJ::Scene3DConfigPanel", "Line grid", nullptr, -1), u"线条网格"_s);
       QCOMPARE(QCoreApplication::translate("pj::scene3d::RobotModelLayer", "Visual", nullptr, -1), u"视觉模型"_s);
       QCOMPARE(
@@ -768,7 +785,7 @@ class AppLanguageTest : public QObject {
               "decoded samples directly (no message format) are not recorded.",
               nullptr, -1),
           u"Every Record press creates one folder here holding one standard MCAP file per recorded source. Recordings capture the raw messages of the topics each stream is subscribed to; sources that write decoded samples directly (no message format) are not recorded."_s);
-      QCOMPARE(QCoreApplication::translate("PJ::MainWindow", "Sticks", nullptr, -1), u"Sticks"_s);
+      QCOMPARE(QCoreApplication::translate("PJ::PlotConfigPanel", "Sticks", nullptr, -1), u"Sticks"_s);
       QCOMPARE(QCoreApplication::translate("PJ::Scene3DConfigPanel", "Line grid", nullptr, -1), u"Line grid"_s);
       QCOMPARE(QCoreApplication::translate("pj::scene3d::RobotModelLayer", "Visual", nullptr, -1), u"Visual"_s);
       QCOMPARE(

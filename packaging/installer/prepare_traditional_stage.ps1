@@ -37,7 +37,7 @@ $catalogs = @(
   (Join-Path $root 'translations/ifw_zh_TW.ts'),
   (Join-Path $sourceMeta 'zh_TW.ts')
 )
-$expected = @(700,14)
+$expected = @(700,9)
 for ($i=0; $i -lt $catalogs.Count; ++$i) {
   [xml]$ts = Get-Content -LiteralPath $catalogs[$i] -Raw -Encoding UTF8
   $messages = @($ts.SelectNodes('/TS/context/message'))
@@ -82,13 +82,8 @@ $script = Get-Content -LiteralPath (Join-Path $meta 'installscript.qs') -Raw -En
 if (-not $script.Contains('function installerLanguageForIndex') -or -not $script.Contains('function installerLanguageIndex')) {
   throw 'Stage lacks three-language restart mapping'
 }
-# Real/synthetic builders substitute only this supervisor payload. An older
-# staged script must not be paired with a newer component dictionary.
 $sourceScript = Get-Content -LiteralPath (Join-Path $sourceMeta 'installscript.qs') -Raw -Encoding UTF8
-$guardPattern = '(?m)^var replacementGuard = "[^"]*";'
-$normalizedSource = [regex]::Replace($sourceScript.Replace("`r`n","`n"), $guardPattern, 'var replacementGuard = "STAGED";')
-$normalizedStage = [regex]::Replace($script.Replace("`r`n","`n"), $guardPattern, 'var replacementGuard = "STAGED";')
-if ($normalizedStage -cne $normalizedSource) { throw 'Staged installer script differs from the selected source' }
+if ($script.Replace("`r`n","`n") -cne $sourceScript.Replace("`r`n","`n")) { throw 'Staged installer script differs from the selected source' }
 [xml]$qrc = Get-Content -LiteralPath $qrcPath -Raw -Encoding UTF8
 $resource = $qrc.SelectSingleNode('/RCC/qresource[@prefix="/translations_new"]')
 if ($null -eq $resource -or $resource.SelectSingleNode('file[text()="ifw_zh_TW.qm"]')) { throw 'Unexpected or already prepared translation resources' }
