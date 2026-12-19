@@ -496,7 +496,21 @@ jobs:
         run: |
           mkdir -p reports
           source versions.env
-          docker run --rm -e EXPECTED_SOURCE_SHA="$GITHUB_SHA" -e EXPECTED_VERSION="$PJ_APP_VERSION" -v "$PWD:/src:ro" -v "$PWD/pkg:/pkg:ro" -v "$PWD/reports:/reports"             "${{ matrix.image }}" bash /src/packaging/localization/verify_linux.sh
+          # Clean containers use the same Ubuntu archives via the verified HTTPS mirror.
+          docker run --rm -i \
+            -e EXPECTED_SOURCE_SHA="$GITHUB_SHA" -e EXPECTED_VERSION="$PJ_APP_VERSION" \
+            -v "$PWD:/src:ro" -v "$PWD/pkg:/pkg:ro" -v "$PWD/reports:/reports" \
+            -v /etc/ssl/certs/ca-certificates.crt:/run/ubuntu-test-ca.pem:ro \
+            "${{ matrix.image }}" bash -se <<'BASH'
+          for entry in /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+            if [ -f "$entry" ]; then
+              sed -i -e 's@http://archive\.ubuntu\.com/ubuntu@https://mirrors.kernel.org/ubuntu@g' \
+                     -e 's@http://security\.ubuntu\.com/ubuntu@https://mirrors.kernel.org/ubuntu@g' "$entry"
+            fi
+          done
+          printf '%s\n' 'Acquire::https::CaInfo "/run/ubuntu-test-ca.pem";' 'Acquire::Retries "2";' 'APT::Update::Error-Mode "any";' 'Acquire::https::Timeout "25";' > /etc/apt/apt.conf.d/99-qa-transport
+          exec bash /src/packaging/localization/verify_linux.sh
+          BASH
       - uses: actions/upload-artifact@v4
         if: always()
         with:

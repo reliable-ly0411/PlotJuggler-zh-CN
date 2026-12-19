@@ -10,7 +10,7 @@
   "port_strategy": "Module-level port, preserving English source strings and independent plugin licensing; no merge of PJ3 history.",
   "stable_branch": "zh-CN-4.x",
   "development_branch": "zh-CN-4.x-dev",
-  "status": "prerelease",
+  "status": "release",
   "ardupilot_plugin": {
     "upstream_repository": "https://github.com/ArduPilot/plotjuggler-apbin-plugins",
     "upstream_branch": "main",
@@ -34,8 +34,8 @@
     "tag_object": "4db96ffd40ef42ea4362ae3faa2a7ab6bd65946c",
     "commit": "a6889a2ff5c0c56b3cccb286cb1218a66829496d",
     "url": "https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1",
-    "body_sha256_lf": "7eece363dfd663990ddf4af34199fb689add55bb7a5ff039b8385188bf1ecda6",
-    "relationship": "Exact official 4.2.1 source baseline for the localized prerelease."
+    "body_sha256_lf": "38b102c1e1e4c5a56074559a22e650407dbe53d29faa893fe75e9658bc812d71",
+    "relationship": "Exact official 4.2.1 source baseline for the localized stable release."
   },
   "csv_path_fix": {
     "repository": "https://github.com/PlotJuggler/pj-official-plugins.git",
@@ -171,13 +171,14 @@
   "upstream_tag": "4.2.1",
   "upstream_tag_object": "4db96ffd40ef42ea4362ae3faa2a7ab6bd65946c",
   "localization_candidate": {
-    "version": "4.2.1-zh.1.rc.2",
-    "tag": "v4.2.1-zh.1.rc.2",
-    "development_base": "4c42836eb1b7c7c4ee789084947a6c8ca4bb8b59",
+    "version": "4.2.1+zh.1",
+    "tag": "v4.2.1+zh.1",
+    "development_base": "35f948b69735dc551d38662138a1ed37725ff15b",
     "previous_upstream_tag": "4.2.0",
     "previous_upstream_commit": "bca28a7aadca75beed138bb3c2cc27184a65fea4",
-    "previous_localized_release": "v4.2.0-zh.1.rc.2",
-    "deb": "4.2.1~zh.1~rc.2-1",
-    "ifw": "4.2.1.1.0.2"
+    "previous_localized_release": "v4.2.1-zh.1.rc.2",
+    "deb": "4.2.1+zh.1-1",
+    "ifw": "4.2.1.1.1.0",
+    "prerelease_commit": "4654508c1934dd3d56f8345926f736613b6d6e54"
   }
 }

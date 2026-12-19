@@ -25,6 +25,8 @@ class FakeGitHub:
         self.calls = []
         self.comparison = {"status": "ahead", "behind_by": 0, "ahead_by": 9,
                            "merge_base_commit": {"sha": OLD}}
+        self.comparison.update(ahead_by=1, files=[], commits=[{"sha": NEW}])
+        self.commit_files = {}
         self.race = None
         self.write_error = None
         self.mutate_after_write = False
@@ -35,6 +37,9 @@ class FakeGitHub:
             if self.race:
                 self.refs[(sync.REPOSITORY, "main-3.x")] = self.race
             return self.comparison
+        if "/commits/" in path:
+            sha = path.split("/commits/", 1)[1].split("?", 1)[0]
+            return {"sha": sha, "files": self.commit_files.get(sha, [])}
         repository, branch = path[len("/repos/"):].split("/git/ref", 1)
         branch = branch.removeprefix("s").removeprefix("/heads/")
         if method == "PATCH":
@@ -63,6 +68,13 @@ class MirrorSyncTests(unittest.TestCase):
     def test_explicit_major_version_mapping(self):
         self.assertEqual(sync.BRANCHES, {"main-3.x": "main-3.x", "main": "main"})
         self.api.refs[(sync.UPSTREAM, "main")] = OTHER
+        original = self.api.request
+        def request(method, path, body=None):
+            data = original(method, path, body)
+            if "/compare/" in path and path.endswith(OTHER):
+                return {**data, "commits": [{"sha": OTHER}]}
+            return data
+        self.api.request = request
         report = sync.run(self.api, False)
         self.assertEqual([(r["branch"], r["upstream_branch"], r["upstream"])
                           for r in report["branches"]],
@@ -123,6 +135,39 @@ class MirrorSyncTests(unittest.TestCase):
         result = sync.sync_branch(self.api, "main-3.x", True)
         self.assertEqual(result["status"], "blocked")
         self.assertIn("changed during comparison", result["error"])
+        self.assertEqual(self.api.writes(), [])
+
+    def test_workflow_delta_is_deferred_before_write(self):
+        self.api.comparison["files"] = [
+            {"filename": ".github/workflows/linux-ci.yml"},
+            {"filename": "docs/archived.yml", "previous_filename": ".github/workflows/old.yml"},
+        ]
+        result = sync.sync_branch(self.api, "main", True)
+        self.assertEqual(result["status"], "manual_workflow_update_required")
+        self.assertEqual(result["workflow_changes"], [
+            ".github/workflows/linux-ci.yml", ".github/workflows/old.yml"])
+        self.assertEqual(self.api.writes(), [])
+
+    def test_reverted_workflow_delta_still_requires_manual_fast_forward(self):
+        self.api.comparison.update(ahead_by=2, commits=[{"sha": OTHER}, {"sha": NEW}])
+        self.api.commit_files[OTHER] = [{"filename": ".github/workflows/reverted.yml"}]
+        result = sync.sync_branch(self.api, "main", True)
+        self.assertEqual(result["status"], "manual_workflow_update_required")
+        self.assertEqual(self.api.writes(), [])
+
+    def test_truncated_file_listing_never_writes(self):
+        self.api.comparison["files"] = [{"filename": "src/a.cpp"}] * 300
+        self.assertEqual(sync.sync_branch(self.api, "main", True)["status"], "blocked")
+        self.assertEqual(self.api.writes(), [])
+
+    def test_truncated_commit_listing_never_writes(self):
+        self.api.comparison["ahead_by"] = 2
+        self.assertEqual(sync.sync_branch(self.api, "main", True)["status"], "blocked")
+        self.assertEqual(self.api.writes(), [])
+
+    def test_truncated_commit_files_never_write(self):
+        self.api.commit_files[NEW] = [{"filename": "src/a.cpp"}] * 100
+        self.assertEqual(sync.sync_branch(self.api, "main", True)["status"], "blocked")
         self.assertEqual(self.api.writes(), [])
 
     def test_protection_rejection_is_not_retried(self):

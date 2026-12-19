@@ -2,7 +2,11 @@
 
 ## 当前发布入口
 
-本次候选对应上游 [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1)，汉化标签为 `v4.2.1-zh.1.rc.2`，不替换[正式版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest)。见[发布说明](docs/localization/RELEASE-4.2.1-zh.1.rc.2.md)及[安装与使用](docs/localization/INSTALL.zh-CN.md)。
+| 上游标签 | 汉化标签 | 使用说明 | 发布说明 |
+| --- | --- | --- | --- |
+| [4.2.1](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) | [`v4.2.1+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1%2Bzh.1) | [README](README-4.2.1+zh.1.md) · [安装](docs/localization/INSTALL-4.2.1+zh.1.md) | [正式版说明](docs/localization/RELEASE-4.2.1+zh.1.md) |
+
+本版应用版本为 `4.2.1+zh.1`，Debian 版本为 `4.2.1+zh.1-1`，Windows IFW 组件版本为 `4.2.1.1.1.0`。发布前核对正式标签对应的源码和原包，验收结果以本版发布页为准。
 
 每版依次记录版本与来源、本版改动、下载与校验、安装与使用、测试结果、已知问题与备注。
 按版本核对上游源码与 SDK、简繁目录、插件锁和四种包名。区分本地双端定向测试与 CI 全平台验收，列出实际测试的平台、格式、日志类型与限制。未通过的候选不打标签、不上传附件。
