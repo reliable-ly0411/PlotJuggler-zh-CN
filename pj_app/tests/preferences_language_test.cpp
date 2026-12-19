@@ -295,6 +295,44 @@ TEST(PreferencesLanguageTest, LanguageSelectorHonorsBothSizeHintsAcrossFonts) {
   }
 }
 
+TEST(PreferencesLanguageTest, TelemetryLinksFitAtDefaultAndMinimumSizes) {
+  for (const QString& requested : {u"en_US"_s, u"zh_CN"_s, u"zh_TW"_s}) {
+    SCOPED_TRACE(requested.toStdString());
+    const PJ::AppLanguage running(*qApp, requested);
+    EXPECT_EQ(running.catalogLoaded(), requested != u"en_US"_s);
+    // The previous dialog saves its last size on destruction.
+    QSettings().remove(u"Preferences::dialog_geometry"_s);
+    PJ::Theme theme;
+    PJ::PreferencesDialog dialog(theme);
+    dialog.showPage(PJ::PreferencesDialog::kAppearancePage);
+    auto* scroll = dialog.findChild<QScrollArea*>(u"appearanceScrollArea"_s);
+    ASSERT_NE(scroll, nullptr);
+    dialog.show();
+    for (const bool minimum : {false, true}) {
+      SCOPED_TRACE(minimum ? "minimum" : "default");
+      if (minimum) {
+        dialog.resize(dialog.minimumSize());
+      }
+      QTest::qWait(20);
+      for (const QString& name : {u"labelTelemetry"_s, u"labelUsageStats"_s}) {
+        SCOPED_TRACE(name.toStdString());
+        auto* label = scroll->findChild<QLabel*>(name);
+        ASSERT_NE(label, nullptr);
+        scroll->ensureWidgetVisible(label, 0, 0);
+        QCoreApplication::processEvents();
+        EXPECT_TRUE(label->isVisible());
+        EXPECT_TRUE(label->wordWrap());
+        const int required = label->heightForWidth(label->width());
+        EXPECT_GT(required, 0);
+        EXPECT_GE(label->height(), required) << "width=" << label->width();
+        const QRect rect(label->mapTo(scroll->viewport(), QPoint()), label->size());
+        EXPECT_TRUE(scroll->viewport()->rect().contains(rect));
+      }
+    }
+    dialog.reject();
+  }
+}
+
 TEST(PreferencesLanguageTest, MinimumSizeKeepsTranslatedAppearanceControlsReachable) {
   for (const QString& requested : {u"en_US"_s, u"zh_CN"_s, u"zh_TW"_s}) {
     SCOPED_TRACE(requested.toStdString());

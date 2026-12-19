@@ -41,6 +41,14 @@
     "The layout still contains an ephemeral browser path and was not downloaded.": {
       "zh_CN": "布局仍包含临时浏览器路径，因此未下载。",
       "zh_TW": "版面配置仍包含暫時瀏覽器路徑，因此未下載。"
+    },
+    "Remove all datasets": {
+      "zh_CN": "移除所有数据集",
+      "zh_TW": "移除所有資料集"
+    },
+    "Remove all": {
+      "zh_CN": "全部移除",
+      "zh_TW": "全部移除"
     }
   },
   "PJ::PlotWidget": {
