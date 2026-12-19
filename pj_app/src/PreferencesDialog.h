@@ -34,6 +34,9 @@ class PreferencesDialog : public Dialog {
   // Selects the page and its nav row; call before exec().
   void showPage(int index);
 
+ protected:
+  void showEvent(QShowEvent* event) override;
+
  signals:
   // Emitted on OK after the recording and source-cache settings are written to QSettings; a running recording
   // keeps its options.

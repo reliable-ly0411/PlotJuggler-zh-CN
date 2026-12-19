@@ -627,6 +627,14 @@ PreferencesDialog::~PreferencesDialog() {
   delete ui_;
 }
 
+void PreferencesDialog::showEvent(QShowEvent* event) {
+  Dialog::showEvent(event);
+  // QFormLayout can measure rich text at a wider width than the label receives.
+  for (auto* label : {ui_->labelTelemetry, ui_->labelUsageStats}) {
+    label->setMinimumHeight(label->sizeHint().height());
+  }
+}
+
 void PreferencesDialog::showPage(int index) {
   for (std::size_t i = 0; i < nav_rows_.size(); ++i) {
     nav_rows_[i]->setSelected(static_cast<int>(i) == index);
