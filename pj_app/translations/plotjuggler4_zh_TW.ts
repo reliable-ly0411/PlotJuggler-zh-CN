@@ -5157,13 +5157,13 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::FileLoader</name>
     <message>
-        <location filename="../src/FileLoader.cpp" line="+1016"/>
+        <location filename="../src/FileLoader.cpp" line="+1020"/>
         <location line="+1"/>
         <source>Load Data</source>
         <translation>載入資料</translation>
     </message>
     <message>
-        <location line="+138"/>
+        <location line="+133"/>
         <location line="+3"/>
         <source>Replace Data</source>
         <translation>替換資料</translation>
@@ -5174,7 +5174,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>無法暫存選取的檔案。</translation>
     </message>
     <message>
-        <location line="+126"/>
+        <location line="+120"/>
         <source>File has no extension; cannot pick a plugin.</source>
         <translation>檔案沒有副檔名，無法選擇外掛程式。</translation>
     </message>
@@ -5226,12 +5226,12 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>createDataset 失敗：%1</translation>
     </message>
     <message>
-        <location line="-329"/>
+        <location line="-330"/>
         <source>Plugin &apos;%1&apos;: the saved configuration is not a JSON object and cannot be replayed.</source>
         <translation>外掛程式 &apos;%1&apos;：已儲存的組態不是 JSON 物件，無法重新套用。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Plugin &apos;%1&apos; rejected the layout&apos;s saved configuration: %2</source>
         <translation>外掛程式「%1」拒絕了版面配置中儲存的設定：%2</translation>
     </message>
@@ -5242,12 +5242,12 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
     </message>
     <message>
         <location line="+21"/>
-        <location line="+329"/>
+        <location line="+330"/>
         <source>Plugin &apos;%1&apos;: loadConfig failed: %2</source>
         <translation>外掛程式「%1」：loadConfig 失敗：%2</translation>
     </message>
     <message>
-        <location line="-284"/>
+        <location line="-285"/>
         <source>Plugin contract violation: %1. Reinstall the plugin from the Marketplace.</source>
         <translation>外掛程式介面契約違規：%1。請從擴充功能市場重新安裝此外掛程式。</translation>
     </message>
@@ -5267,30 +5267,30 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>無法替換資料集 %1：選取的設定會產生 %2 個資料集。</translation>
     </message>
     <message>
-        <location line="-919"/>
+        <location line="-903"/>
         <source>Plugin &apos;%1&apos;: saveConfig failed: %2 — layout save will skip plugin config</source>
         <translation>外掛程式「%1」：saveConfig 失敗：%2；儲存版面配置時將跳過外掛程式設定</translation>
     </message>
     <message>
-        <location line="+1087"/>
+        <location line="+1071"/>
         <source>Could not create the time domain for %1: %2</source>
         <translation>無法為 %1 建立時間域：%2</translation>
     </message>
     <message>
-        <location line="+253"/>
-        <location line="+339"/>
+        <location line="+256"/>
+        <location line="+337"/>
         <source>Loader metadata rejected: %1</source>
         <translation>載入器中繼資料被拒絕：%1</translation>
     </message>
     <message>
-        <location line="-304"/>
-        <location line="+177"/>
+        <location line="-302"/>
+        <location line="+176"/>
         <location line="+3"/>
         <source>Import discarded</source>
         <translation>匯入已丟棄</translation>
     </message>
     <message>
-        <location line="-176"/>
+        <location line="-175"/>
         <source>All %1 entries of &apos;%2&apos; failed to load:
 %3</source>
         <translation>「%2」的全部 %1 個條目均載入失敗：
@@ -5302,13 +5302,13 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>無法載入「%1」：檔案不可讀。</translation>
     </message>
     <message>
-        <location line="-184"/>
-        <location line="+326"/>
+        <location line="-187"/>
+        <location line="+328"/>
         <source>Plugin &apos;%1&apos;: start failed: %2</source>
         <translation>外掛程式「%1」：啟動失敗：%2</translation>
     </message>
     <message>
-        <location line="-1549"/>
+        <location line="-1535"/>
         <source>Plugin &apos;%1&apos; loaded no data</source>
         <translation>外掛「%1」未載入任何資料</translation>
     </message>
@@ -5318,17 +5318,17 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>瀏覽器已無法讀取「%1」：檔案開啟後已在磁碟上變更或刪除。從中載入的資料可能不完整；請重新開啟檔案以重新載入。</translation>
     </message>
     <message>
-        <location line="+1253"/>
+        <location line="+1240"/>
         <source>not a readable file.</source>
         <translation>不是可讀取的檔案。</translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+162"/>
         <source>Plugin &apos;%1&apos;: derived-series replay failed: %2</source>
         <translation>外掛程式「%1」：衍生序列重播失敗：%2</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+148"/>
         <source>Could not load &apos;%1&apos;: %2</source>
         <translation>無法載入 &apos;%1&apos;：%2</translation>
     </message>
@@ -5349,7 +5349,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
     </message>
     <message>
         <location line="-1022"/>
-        <location line="+388"/>
+        <location line="+389"/>
         <source>Plugin &apos;%1&apos;: %2</source>
         <translation>外掛程式「%1」：%2</translation>
     </message>
@@ -10690,7 +10690,7 @@ Details: %1</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/FileLoader.cpp" line="-1350"/>
+        <location filename="../src/FileLoader.cpp" line="-1335"/>
         <location line="+87"/>
         <location line="+7"/>
         <location filename="../src/MainWindow.cpp" line="-7121"/>

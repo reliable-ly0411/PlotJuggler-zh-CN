@@ -5157,13 +5157,13 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::FileLoader</name>
     <message>
-        <location filename="../src/FileLoader.cpp" line="+1016"/>
+        <location filename="../src/FileLoader.cpp" line="+1020"/>
         <location line="+1"/>
         <source>Load Data</source>
         <translation>加载数据</translation>
     </message>
     <message>
-        <location line="+138"/>
+        <location line="+133"/>
         <location line="+3"/>
         <source>Replace Data</source>
         <translation>替换数据</translation>
@@ -5174,7 +5174,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>无法暂存选中的文件。</translation>
     </message>
     <message>
-        <location line="+126"/>
+        <location line="+120"/>
         <source>File has no extension; cannot pick a plugin.</source>
         <translation>文件没有扩展名，无法选择插件。</translation>
     </message>
@@ -5226,12 +5226,12 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>createDataset 失败：%1</translation>
     </message>
     <message>
-        <location line="-329"/>
+        <location line="-330"/>
         <source>Plugin &apos;%1&apos;: the saved configuration is not a JSON object and cannot be replayed.</source>
         <translation>插件“%1”：已保存的配置不是 JSON 对象，无法重新应用。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Plugin &apos;%1&apos; rejected the layout&apos;s saved configuration: %2</source>
         <translation>插件“%1”拒绝了布局中保存的配置：%2</translation>
     </message>
@@ -5242,12 +5242,12 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
     </message>
     <message>
         <location line="+21"/>
-        <location line="+329"/>
+        <location line="+330"/>
         <source>Plugin &apos;%1&apos;: loadConfig failed: %2</source>
         <translation>插件“%1”：loadConfig 失败：%2</translation>
     </message>
     <message>
-        <location line="-284"/>
+        <location line="-285"/>
         <source>Plugin contract violation: %1. Reinstall the plugin from the Marketplace.</source>
         <translation>插件接口契约违规：%1。请从扩展市场重新安装此插件。</translation>
     </message>
@@ -5267,30 +5267,30 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>无法替换数据集 %1：选中的配置会生成 %2 个数据集。</translation>
     </message>
     <message>
-        <location line="-919"/>
+        <location line="-903"/>
         <source>Plugin &apos;%1&apos;: saveConfig failed: %2 — layout save will skip plugin config</source>
         <translation>插件“%1”：saveConfig 失败：%2；保存布局时将跳过插件配置</translation>
     </message>
     <message>
-        <location line="+1087"/>
+        <location line="+1071"/>
         <source>Could not create the time domain for %1: %2</source>
         <translation>无法为 %1 创建时间域：%2</translation>
     </message>
     <message>
-        <location line="+253"/>
-        <location line="+339"/>
+        <location line="+256"/>
+        <location line="+337"/>
         <source>Loader metadata rejected: %1</source>
         <translation>加载器元数据被拒绝：%1</translation>
     </message>
     <message>
-        <location line="-304"/>
-        <location line="+177"/>
+        <location line="-302"/>
+        <location line="+176"/>
         <location line="+3"/>
         <source>Import discarded</source>
         <translation>已放弃导入</translation>
     </message>
     <message>
-        <location line="-176"/>
+        <location line="-175"/>
         <source>All %1 entries of &apos;%2&apos; failed to load:
 %3</source>
         <translation>“%2”的全部 %1 个条目均加载失败：
@@ -5302,13 +5302,13 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>无法加载“%1”：文件不可读。</translation>
     </message>
     <message>
-        <location line="-184"/>
-        <location line="+326"/>
+        <location line="-187"/>
+        <location line="+328"/>
         <source>Plugin &apos;%1&apos;: start failed: %2</source>
         <translation>插件“%1”：启动失败：%2</translation>
     </message>
     <message>
-        <location line="-1549"/>
+        <location line="-1535"/>
         <source>Plugin &apos;%1&apos; loaded no data</source>
         <translation>插件“%1”未加载任何数据</translation>
     </message>
@@ -5318,17 +5318,17 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>浏览器无法再读取“%1”：该文件自打开后已在磁盘上更改或移除。从中加载的数据可能不完整，请重新打开以重新加载。</translation>
     </message>
     <message>
-        <location line="+1253"/>
+        <location line="+1240"/>
         <source>not a readable file.</source>
         <translation>不是可读取的文件。</translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+162"/>
         <source>Plugin &apos;%1&apos;: derived-series replay failed: %2</source>
         <translation>插件“%1”：派生序列重放失败：%2</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+148"/>
         <source>Could not load &apos;%1&apos;: %2</source>
         <translation>无法加载“%1”：%2</translation>
     </message>
@@ -5349,7 +5349,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
     </message>
     <message>
         <location line="-1022"/>
-        <location line="+388"/>
+        <location line="+389"/>
         <source>Plugin &apos;%1&apos;: %2</source>
         <translation>插件“%1”：%2</translation>
     </message>
@@ -10690,7 +10690,7 @@ Details: %1</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/FileLoader.cpp" line="-1350"/>
+        <location filename="../src/FileLoader.cpp" line="-1335"/>
         <location line="+87"/>
         <location line="+7"/>
         <location filename="../src/MainWindow.cpp" line="-7121"/>

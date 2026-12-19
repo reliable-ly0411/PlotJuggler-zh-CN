@@ -161,6 +161,15 @@ namespace {
 
 Q_LOGGING_CATEGORY(lcFileLoader, "pj.app.fileloader")
 
+QString loaderDisplayName(const RuntimeDataSourcePlugin& plugin) {
+  return bundledPluginText(
+      QString::fromStdString(plugin.id), QString::fromStdString(plugin.version), QString::fromStdString(plugin.name));
+}
+
+std::string loaderFilterName(const RuntimeDataSourcePlugin& plugin) {
+  return loaderDisplayName(plugin).toStdString();
+}
+
 // Awaits a callback-style question (a plugin dialog, the loader choice), which may also complete synchronously (no
 // dialog, a pinned answer). `start` opens it and returns a function that closes it, or an empty one when nothing stays
 // open. The shared state keeps a late callback off a coroutine frame destroyed during shutdown.
@@ -1003,12 +1012,7 @@ void FileLoader::openFromDialog(QWidget* dialog_parent) {
   loadFromBrowserPicker(dialog_parent, {});
   return;
 #else
-  const QString filter = extensions_.buildFileFilter([](const RuntimeDataSourcePlugin& source) {
-    return bundledPluginText(
-               QString::fromStdString(source.id), QString::fromStdString(source.version),
-               QString::fromStdString(source.name))
-        .toStdString();
-  });
+  const QString filter = extensions_.buildFileFilter(loaderFilterName);
   QSettings settings;
   const QString last_dir = settings.value(kLastDirKey, QString()).toString();
 
@@ -1057,7 +1061,7 @@ ExtensionLoaders FileLoader::extensionLoaders(
   for (const LoadedDataSource* match : matches) {
     loaders.choices.push_back({
         .manifest_id = QString::fromStdString(match->id),
-        .name = QString::fromStdString(match->name),
+        .name = loaderDisplayName(*match),
         .has_dialog = (match->capabilities & PJ_DATA_SOURCE_CAPABILITY_HAS_DIALOG) != 0,
     });
   }
@@ -1142,12 +1146,7 @@ void FileLoader::replaceFromDialog(DatasetId dataset_id, QWidget* dialog_parent)
 #ifdef PJ_TARGET_WASM
   loadFromBrowserPicker(dialog_parent, hints);
 #else
-  const QString filter = extensions_.buildFileFilter([](const RuntimeDataSourcePlugin& source) {
-    return bundledPluginText(
-               QString::fromStdString(source.id), QString::fromStdString(source.version),
-               QString::fromStdString(source.name))
-        .toStdString();
-  });
+  const QString filter = extensions_.buildFileFilter(loaderFilterName);
   QSettings settings;
   const QString last_dir = settings.value(kLastDirKey, QString()).toString();
   QString path;
@@ -1194,13 +1193,7 @@ void FileLoader::loadFromBrowserPicker(QWidget* dialog_parent, LoadHints hints) 
 void FileLoader::selectBrowserInput(
     QWidget* dialog_parent, BrowserSelectionCallback callback, FileSelectionService::Fingerprint fingerprint,
     const QString& name_filter) {
-  const QString filter = name_filter.isEmpty() ? extensions_.buildFileFilter([](const RuntimeDataSourcePlugin& source) {
-    return bundledPluginText(
-               QString::fromStdString(source.id), QString::fromStdString(source.version),
-               QString::fromStdString(source.name))
-        .toStdString();
-  })
-                                               : name_filter;
+  const QString filter = name_filter.isEmpty() ? extensions_.buildFileFilter(loaderFilterName) : name_filter;
   qCInfo(lcFileLoader).noquote() << "Opening browser file picker with filter:" << filter;
   FileSelectionService::selectAndStageFile(
       dialog_parent, filter, browser_file_store_,
@@ -1380,7 +1373,7 @@ FileLoader::BeginLoadTask FileLoader::beginLoad(LoadRequest request) {
         }
       } else {
         chosen = offered.preselected;
-        const QString picked_name = QString::fromStdString(findDataSourceByIdentity(matches, chosen, {})->name);
+        const QString picked_name = loaderDisplayName(*findDataSourceByIdentity(matches, chosen, {}));
         emitDiagnosticTo(
             diagnostic_sink_, DiagnosticLevel::kWarning, "File Loader", "loader-chosen",
             tr("%1 installed plugins open %2 files; '%3' loaded '%4'.")
@@ -1570,8 +1563,8 @@ FileLoader::BeginLoadTask FileLoader::beginLoad(LoadRequest request) {
         hints.record_saved_filepath && !isBrowserUploadIdentity(source_identity) ? detail::SavedFilepath::kRecord
                                                                                  : detail::SavedFilepath::kOmit);
     if (!rewritten.has_value()) {
-      (void)fail(
-          tr("Plugin '%1': the saved configuration is not a JSON object and cannot be replayed.").arg(source_name));
+      (void)fail(tr("Plugin '%1': the saved configuration is not a JSON object and cannot be replayed.")
+                     .arg(source_display_name));
       co_return;
     }
     std::string preset = std::move(*rewritten);
@@ -1767,7 +1760,7 @@ FileLoader::BeginLoadTask FileLoader::beginLoad(LoadRequest request) {
     ctx_->dialog_parent = request.dialog_parent;
     ctx_->source_name = source_name;
     ctx_->source_manifest_id = source_manifest_id;
-    ctx_->source_version = QString::fromStdString(source->version);
+    ctx_->source_version = source_version;
     ctx_->config = config;
     ctx_->dataset_id = dataset_id;
     ctx_->ticket = ticket;
@@ -1922,7 +1915,7 @@ FileLoader::BeginLoadTask FileLoader::beginLoad(LoadRequest request) {
       DataSourceHandle& iter_handle = iter_bound.handle;
       DataSourceRuntimeHost& iter_ingest = *iter_bound.host;
       if (!iter_handle.valid()) {
-        entry_failed(idx, iter_display, tr("Plugin '%1': createHandle failed.").arg(source_name));
+        entry_failed(idx, iter_display, tr("Plugin '%1': createHandle failed.").arg(source_display_name));
         continue;
       }
       iter_ingest.setDiagnosticSink(diagnostic_sink_, source_plugin_name, iter_display.toStdString());
@@ -1932,13 +1925,14 @@ FileLoader::BeginLoadTask FileLoader::beginLoad(LoadRequest request) {
       applyDefaultIngestPolicies(iter_ingest.policyResolver());
 
       if (auto status = iter_ingest.bind(iter_handle, QSettingsBackend::forPlugin(source_id)); !status) {
-        entry_failed(idx, iter_display, tr("Plugin '%1': %2").arg(source_name, QString::fromStdString(status.error())));
+        entry_failed(
+            idx, iter_display, tr("Plugin '%1': %2").arg(source_display_name, display_plugin_error(status.error())));
         continue;
       }
       if (auto status = iter_handle.loadConfig(cfg_i); !status) {
         entry_failed(
             idx, iter_display,
-            tr("Plugin '%1': loadConfig failed: %2").arg(source_name, QString::fromStdString(status.error())));
+            tr("Plugin '%1': loadConfig failed: %2").arg(source_display_name, display_plugin_error(status.error())));
         continue;
       }
 
@@ -2030,7 +2024,6 @@ FileLoader::BeginLoadTask FileLoader::beginLoad(LoadRequest request) {
         outcome = EntryOutcome::kDiscarded;
       } else if (cancel_action == 1) {
         iter_ingest.flushAll();
-        session_.publishDatasetRows(iter_dataset_id);  // after the last tick; an entry without a token has no end
         if (session_.datasetHoldsData(iter_dataset_id)) {
           fanout_loaded_ids.push_back(iter_dataset_id);
           capture_loader_metadata();
@@ -2041,45 +2034,48 @@ FileLoader::BeginLoadTask FileLoader::beginLoad(LoadRequest request) {
       } else if (!start_status) {
         report_entry_failed(
             idx, iter_display,
-            tr("Plugin '%1': start failed: %2").arg(source_name, QString::fromStdString(start_status.error())));
+            tr("Plugin '%1': start failed: %2").arg(source_display_name, display_plugin_error(start_status.error())));
         outcome = EntryOutcome::kFailed;
       } else {
         iter_ingest.flushAll();
-        session_.publishDatasetRows(iter_dataset_id);
         if (session_.datasetHoldsData(iter_dataset_id)) {
           fanout_loaded_ids.push_back(iter_dataset_id);
           capture_loader_metadata();
         } else {
-          report_entry_failed(idx, iter_display, noDataReason(source_name, iter_ingest));
+          report_entry_failed(idx, iter_display, noDataReason(source_display_name, iter_ingest));
           outcome = EntryOutcome::kFailed;
         }
       }
 
-      if (outcome == EntryOutcome::kCompleted || outcome == EntryOutcome::kKept) {
-        // Publish the final flush even when the producer never sent a progress
-        // tick. Queue before the entry's terminal: a synchronous observer may
-        // shut down the loader, which must only destroy a suspended/done frame.
-        QMetaObject::invokeMethod(
-            this,
-            [this, fanout_generation, iter_dataset_id]() {
-              if (fanout_generation != load_generation_) {
-                return;
-              }
-              const auto ids = session_.dataEngine().listTopics(iter_dataset_id);
-              session_.notifyIngest(QVector<TopicId>(ids.begin(), ids.end()), /*live=*/false);
-            },
-            Qt::QueuedConnection);
-      }
-
-      const IngestOutcome ingest_outcome =
-          outcome == EntryOutcome::kCompleted
-              ? IngestOutcome::kCompleted
-              : (outcome == EntryOutcome::kFailed ? IngestOutcome::kFailed : IngestOutcome::kCancelled);
-      if (const auto token_it = fanout_ingest_tokens_.find(iter_dataset_id); token_it != fanout_ingest_tokens_.end()) {
-        const IngestToken token = token_it->second;
-        // Erase first: an ingestEnded observer re-entering shutdown would end it a second time.
-        fanout_ingest_tokens_.erase(token_it);
-        postIngestTerminal(token, ingest_outcome);
+      // endIngest publishes the final rows, including derived data and TF. Only a producer without a token
+      // needs an explicit publish. Both can synchronously close the loader and destroy this coroutine, so
+      // suspend before notifying observers and finish the entry before reporting fileLoaded.
+      const bool kept = outcome == EntryOutcome::kCompleted || outcome == EntryOutcome::kKept;
+      if (kept || fanout_ingest_tokens_.contains(iter_dataset_id)) {
+        const IngestOutcome ingest_outcome =
+            outcome == EntryOutcome::kCompleted
+                ? IngestOutcome::kCompleted
+                : (outcome == EntryOutcome::kFailed ? IngestOutcome::kFailed : IngestOutcome::kCancelled);
+        CallbackAwaiter<bool> terminal_awaiter(
+            [this, fanout_generation, iter_dataset_id, ingest_outcome](std::function<void(bool)> complete) {
+              QMetaObject::invokeMethod(
+                  this,
+                  [this, fanout_generation, iter_dataset_id, ingest_outcome, complete = std::move(complete)]() {
+                    if (fanout_generation != load_generation_) {
+                      return;
+                    }
+                    // Leave the token available to shutdown until dispatch, then detach it before any signal.
+                    if (auto entry = fanout_ingest_tokens_.extract(iter_dataset_id); !entry.empty()) {
+                      session_.endIngest(entry.mapped(), ingest_outcome);
+                    } else {
+                      session_.publishDatasetRows(iter_dataset_id);
+                    }
+                    complete(true);  // CallbackAwaiter ignores this after a re-entrant shutdown.
+                  },
+                  Qt::QueuedConnection);
+              return std::function<void()>{};
+            });
+        co_await std::move(terminal_awaiter);
       }
 
       if (outcome == EntryOutcome::kFailed) {
@@ -2332,9 +2328,8 @@ void FileLoader::onWorkerFinished(std::uint64_t generation) {
   const QString source_name = ctx_->source_name;
   const QString source_display_name = bundledPluginText(ctx_->source_manifest_id, ctx_->source_version, source_name);
   const quint64 ticket = ctx_->ticket;
-  const IngestToken ingest_token = ctx_->ingest_token;
-  // Taken out of the context before any signal can re-enter joinForShutdown, which ends only a token still stored.
-  ctx_->ingest_token = {};
+  // Take the token before any signal can re-enter joinForShutdown, which ends only a token still stored.
+  IngestToken ingest_token = std::exchange(ctx_->ingest_token, {});
   IngestOutcome ingest_outcome = IngestOutcome::kCompleted;
   // A user stop (either mode) reports kCancelled, even where fileLoaded or fileLoadFailed follows. Each arm
   // terminalizes the ticket before its fileLoaded/fileLoadFailed, so a re-entrant shutdown cannot resolve it again.
@@ -2416,10 +2411,9 @@ void FileLoader::onWorkerFinished(std::uint64_t generation) {
       }
     }
     if (refill_ok) {
-      ingest_outcome = cancel == 1 ? IngestOutcome::kCancelled : IngestOutcome::kCompleted;
       emitLoadFinished(
           ticket, cancel == 1 ? LoadOutcome::kCancelled : LoadOutcome::kLoaded, path, dataset_id, {dataset_id});
-      finishLoadOnGui(/*fully_loaded=*/cancel == 0);
+      finishLoadOnGui(/*fully_loaded=*/cancel == 0, std::exchange(ingest_token, {}));
     }
   }
 
@@ -2463,7 +2457,7 @@ void FileLoader::refreshAfterReplacingRollback(DatasetId dataset_id) {
   }
 }
 
-void FileLoader::finishLoadOnGui(bool fully_loaded) {
+void FileLoader::finishLoadOnGui(bool fully_loaded, IngestToken token) {
   // Locals, not ctx_, past the loadCommitting emission: a slot may re-enter joinForShutdown, which resets ctx_.
   const DatasetId dataset_id = ctx_->dataset_id;
   const quint64 ticket = ctx_->ticket;
@@ -2508,7 +2502,6 @@ void FileLoader::finishLoadOnGui(bool fully_loaded) {
   // The plugin write host bypasses SessionManager::commitChunks: re-evaluate the time origin, and publish the rows,
   // or a curve bound to a refilled dataset keeps the empty window it re-indexed when the refill began.
   session_.refreshDatasetTimeReference(dataset_id);
-  session_.publishDatasetRows(dataset_id);
 #ifdef PJ_WASM_ENABLE_INGRESS_PROBE
   logSuccessfulLoad(session_.dataEngine(), catalog_, path, source_name, {dataset_id});
 #endif
@@ -2521,13 +2514,13 @@ void FileLoader::finishLoadOnGui(bool fully_loaded) {
   // After the source and runtime host are gone: proves the ObjectStore owns the file lease and the cold reader.
   probeColdObjectFetch(session_.objectStore(), dataset_id);
 #endif
-  // The plugin's terminal flush writes straight to DataEngine. Publish every
-  // surviving topic after commit/catalog finalization so already-bound adapters
-  // invalidate their sample and bounds caches. No lifecycle token is required.
-  // ctx_ is already gone: a publication observer may re-enter joinForShutdown
-  // without discarding the completed dataset or destroying a live load context.
-  const auto ids = session_.dataEngine().listTopics(dataset_id);
-  session_.notifyIngest(QVector<TopicId>(ids.begin(), ids.end()), /*live=*/false);
+  // Publish once, after retiring ctx_: a samplesIngested observer can shut down and immediately reuse this
+  // loader. With a token, endIngest already calls publishDatasetRows before signalling ingestEnded.
+  if (token.id != 0) {
+    session_.endIngest(token, fully_loaded ? IngestOutcome::kCompleted : IngestOutcome::kCancelled);
+  } else {
+    session_.publishDatasetRows(dataset_id);
+  }
   emit fileLoaded(path, QString(), source_name, QString::fromStdString(captured_config), source_manifest_id);
 }
 
@@ -2681,11 +2674,6 @@ void FileLoader::deliverPendingTerminal() {
   emit loadFinished(
       terminal.ticket, terminal.outcome, terminal.effective_path, terminal.dataset_id, terminal.produced,
       terminal.reason);
-}
-
-void FileLoader::postIngestTerminal(IngestToken token, IngestOutcome outcome) {
-  QMetaObject::invokeMethod(
-      this, [this, token, outcome]() { session_.endIngest(token, outcome); }, Qt::QueuedConnection);
 }
 
 void FileLoader::flushPendingTerminals() {

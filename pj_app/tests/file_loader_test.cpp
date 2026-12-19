@@ -2121,6 +2121,37 @@ TEST_F(FileLoaderTest, FanoutTerminalFlushPublishesEveryKeptEntryBeforeItsTermin
   EXPECT_NE(datasetNamed("terminal_fanout/terminal_second"), 0u);
 }
 
+// The last entry has no progress token. Both entries must reach bound curves exactly once before fileLoaded.
+TEST_F(FileLoaderTest, MixedFanoutPublishesTokenAndTokenlessEntriesBeforeFileLoaded) {
+  ASSERT_TRUE(installFanoutProbe());
+  const QString path = makeMockFile(u"mixed_terminal.fanoutprobe"_s);
+  IngestLifecycleRecorder lifecycle(session());
+  QObject context;
+  std::vector<PJ::TopicId> published;
+  QObject::connect(
+      &session(), &PJ::SessionManager::samplesIngested, &context,
+      [this, &published](const QVector<PJ::TopicId>& ids, bool live) {
+        EXPECT_FALSE(live);
+        ASSERT_EQ(ids.size(), 1);
+        const auto metadata = session().createReader().getMetadata(ids.front());
+        ASSERT_TRUE(metadata.has_value());
+        EXPECT_EQ(metadata->total_row_count, 3u);
+        published.push_back(ids.front());
+      });
+  std::vector<PJ::TopicId> at_loaded;
+  QObject::connect(loader_.get(), &PJ::FileLoader::fileLoaded, &context, [&]() { at_loaded = published; });
+  const auto hints = fanoutProbeHints(
+      uR"({"__pj_fanout":["{\"display_suffix\":\"terminal\"}","{\"display_suffix\":\"terminal_nostart\"}"]})"_s);
+  ASSERT_TRUE(loadAndWait(path, hints));
+  pj_app_test::flushQueuedEvents();
+  ASSERT_EQ(at_loaded.size(), 2u);
+  EXPECT_NE(at_loaded.front(), at_loaded.back());
+  EXPECT_EQ(published, at_loaded);
+  EXPECT_EQ(lifecycle.began.size(), 1u);
+  EXPECT_EQ(lifecycle.ended.size(), 1u);
+  EXPECT_FALSE(session().hasActiveIngests());
+}
+
 TEST_F(FileLoaderTest, TerminalPublicationCanShutDownAndImmediatelyReuseLoader) {
   ASSERT_TRUE(installFanoutProbe());
   const QString path = makeMockFile(u"terminal_shutdown.fanoutprobe"_s);

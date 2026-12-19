@@ -413,11 +413,6 @@ class FileLoader : public QObject {
   void deliverPendingTerminal();
   // Synchronous, FIFO: joinForShutdown only.
   void flushPendingTerminals();
-  // Ends a fan-out entry's ingest from a queued call: an ingestEnded observer may call joinForShutdown, which
-  // destroys the coroutine frame the fan-out loop runs in. Drop the token from fanout_ingest_tokens_ first, or
-  // shutdown ends it a second time.
-  void postIngestTerminal(IngestToken token, IngestOutcome outcome);
-
   // Emits queueDrained when the queue empties with no prologue or worker left.
   void startNext();
   // The loaders `matches` (catalog order) offer for `extension`, preselecting this session's pin, else the last pick,
@@ -434,7 +429,7 @@ class FileLoader : public QObject {
   // Queued from the worker: joins it, commits or rolls back, then startNext().
   void onWorkerFinished(std::uint64_t generation);
   // fully_loaded=false (a keep-stop) commits the same way but skips loadCommitting. Resets ctx_.
-  void finishLoadOnGui(bool fully_loaded);
+  void finishLoadOnGui(bool fully_loaded, IngestToken token);
   // Rolls the refill back (guard destructor), refreshes, emits fileLoadFailed. Resets ctx_.
   void failReplacingLoad(DatasetId dataset_id, const QString& path, const QString& reason);
   // After a RefillGuard rollback: rebuilds the catalog and drops the private TF generation.
