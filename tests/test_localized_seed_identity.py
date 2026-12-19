@@ -18,7 +18,7 @@ spec.loader.exec_module(identity)
 class LocalizedSeedIdentityTest(unittest.TestCase):
     def test_exact_predecessors_and_registry_provenance(self):
         entries = json.loads(identity.LOCK.read_text(encoding='utf-8'))['builds']
-        self.assertEqual(len(entries), 20)
+        self.assertEqual(len(entries), 21)
         registry = {x['id']: x for x in json.loads((PACKAGING / 'registry-lock.json').read_text(encoding='utf-8'))['extensions']}
         keys = set()
         for entry in entries:
@@ -35,6 +35,16 @@ class LocalizedSeedIdentityTest(unittest.TestCase):
             else:
                 self.assertEqual(entry['source_commit'], '09487081b7dc144c1bfaf674c4a08769e12538ad')
                 self.assertTrue(entry['url'].endswith('/v4.0.0-zh.1.rc.2'))
+
+    def test_ulog_marker_migrates_only_the_exact_windows_registry_dll(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            (directory / 'ulog_source_plugin.dll').write_bytes(b'localized ULog')
+            for version, platform, expected in [
+                    ('1.1.2', 'Windows', ['327ccdb0e264db1448448392eb43c5c813e2efbcec84ce83d890cf4920065d9d']),
+                    ('1.1.2', 'Linux', []), ('1.1.3', 'Windows', [])]:
+                marker = identity.write_identity(directory, {'id': 'ulog-loader', 'version': version}, platform)
+                self.assertEqual(marker['legacy_sha256'], expected)
 
     def test_new_marker_hashes_actual_bytes_and_selects_exact_platform(self):
         with tempfile.TemporaryDirectory() as temporary:

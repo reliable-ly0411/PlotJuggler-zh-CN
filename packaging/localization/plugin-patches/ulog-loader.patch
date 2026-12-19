@@ -1,0 +1,161 @@
+diff --git a/data_load_ulog/CMakeLists.txt b/data_load_ulog/CMakeLists.txt
+--- a/data_load_ulog/CMakeLists.txt
++++ b/data_load_ulog/CMakeLists.txt
+@@ -4,9 +4,15 @@
+ include(${CMAKE_CURRENT_LIST_DIR}/../cmake/EmbedManifest.cmake)
+ include(${CMAKE_CURRENT_LIST_DIR}/../cmake/EmbedUi.cmake)
+ 
++set(PJ_ULOG_CPP_ARCHIVE "" CACHE FILEPATH "Optional local ulog_cpp v1.0.1 ZIP")
++set(_ulog_cpp_url "https://github.com/PX4/ulog_cpp/archive/refs/tags/v1.0.1.zip")
++if(PJ_ULOG_CPP_ARCHIVE)
++  set(_ulog_cpp_url "${PJ_ULOG_CPP_ARCHIVE}")
++endif()
+ CPMAddPackage(
+   NAME ulog_cpp
+-  URL https://github.com/PX4/ulog_cpp/archive/refs/tags/v1.0.1.zip
++  URL_HASH SHA256=bb556d4c515f12707be816061c6ca7c0a8125917a0c4911ef1770ed9e1a85cb0
++  URL "${_ulog_cpp_url}"
+ )
+ 
+ # Ensure ulog_cpp is statically linked into the plugin .so.
+diff --git a/data_load_ulog/ulog_file.hpp b/data_load_ulog/ulog_file.hpp
+new file mode 100644
+--- /dev/null
++++ b/data_load_ulog/ulog_file.hpp
+@@ -0,0 +1,12 @@
++#pragma once
++
++#include <filesystem>
++#include <fstream>
++#include <string>
++
++namespace ulog_detail {
++// The host supplies UTF-8. A narrow stream path uses the Windows ANSI code page.
++inline std::ifstream openUlogFile(const std::string& filepath) {
++  return std::ifstream(std::filesystem::path(std::u8string(filepath.begin(), filepath.end())), std::ios::binary);
++}
++}  // namespace ulog_detail
+diff --git a/data_load_ulog/ulog_params_dialog.cpp b/data_load_ulog/ulog_params_dialog.cpp
+--- a/data_load_ulog/ulog_params_dialog.cpp
++++ b/data_load_ulog/ulog_params_dialog.cpp
+@@ -3,7 +3,6 @@
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstring>
+-#include <fstream>
+ #include <nlohmann/json.hpp>
+ #include <pj_plugins/sdk/widget_data.hpp>
+ #include <string>
+@@ -13,6 +12,7 @@
+ #include <vector>
+ 
+ #include "ulog_container.hpp"
++#include "ulog_file.hpp"
+ // Generated at configure time
+ #include "ulog_manifest.hpp"
+ #include "ulog_params_ui.hpp"
+@@ -124,7 +124,7 @@
+     return;
+   }
+ 
+-  std::ifstream file(filepath_, std::ios::binary);
++  auto file = ulog_detail::openUlogFile(filepath_);
+   if (!file.is_open()) {
+     return;
+   }
+diff --git a/data_load_ulog/ulog_source.cpp b/data_load_ulog/ulog_source.cpp
+--- a/data_load_ulog/ulog_source.cpp
++++ b/data_load_ulog/ulog_source.cpp
+@@ -2,7 +2,6 @@
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstring>
+-#include <fstream>
+ #include <map>
+ #include <memory>
+ #include <nlohmann/json.hpp>
+@@ -14,6 +13,7 @@
+ #include <vector>
+ 
+ #include "ulog_container.hpp"
++#include "ulog_file.hpp"
+ #include "ulog_flatten.hpp"
+ #include "ulog_manifest.hpp"
+ #include "ulog_params_dialog.hpp"
+@@ -160,7 +160,7 @@
+       return PJ::unexpected(std::string("no filepath configured"));
+     }
+ 
+-    std::ifstream file(filepath_, std::ios::binary);
++    auto file = ulog_detail::openUlogFile(filepath_);
+     if (!file.is_open()) {
+       return PJ::unexpected(std::string("cannot open file: ") + filepath_);
+     }
+diff --git a/data_load_ulog/tests/ulog_source_test.cpp b/data_load_ulog/tests/ulog_source_test.cpp
+--- a/data_load_ulog/tests/ulog_source_test.cpp
++++ b/data_load_ulog/tests/ulog_source_test.cpp
+@@ -1,9 +1,11 @@
+ #include <gtest/gtest.h>
+ 
+ #include <algorithm>
++#include <chrono>
+ #include <cstddef>
+ #include <cstdint>
+ #include <cstring>
++#include <filesystem>
+ #include <fstream>
+ #include <memory>
+ #include <string>
+@@ -12,6 +14,7 @@
+ #include <vector>
+ 
+ #include "../ulog_container.hpp"
++#include "../ulog_file.hpp"
+ #include "../ulog_flatten.hpp"
+ 
+ namespace {
+@@ -132,6 +135,44 @@
+   const auto& buf = builder.data();
+   reader.readChunk(buf.data(), static_cast<int>(buf.size()));
+   return container;
++}
++
++TEST(ULogFilePaths, Utf8BinaryOpen) {
++  namespace fs = std::filesystem;
++  const auto root = fs::temp_directory_path() /
++                    ("pj_ulog_" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
++  ASSERT_TRUE(fs::create_directory(root));
++  struct Cleanup {
++    fs::path dir;
++    ~Cleanup() {
++      std::error_code ignored;
++      fs::remove_all(dir, ignored);
++    }
++  } cleanup{root};
++  ULogBuilder builder;
++  builder.writeHeader();
++  builder.writeFlagBits();
++  builder.writeParameterInt("TEST", 0x001a0a0d);
++  const auto& bytes = builder.data();
++  for (const auto* relative : {u8"sample.ulg", u8"样例.ulg", u8"飞行 日志/sample.ulg"}) {
++    const auto path = root / fs::path(relative);
++    fs::create_directories(path.parent_path());
++    const auto utf8 = path.u8string();
++    const std::string filepath(reinterpret_cast<const char*>(utf8.data()), utf8.size());
++    ASSERT_FALSE(ulog_detail::openUlogFile(filepath).is_open());
++    {
++      std::ofstream output(path, std::ios::binary);
++      output.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
++      output.close();
++      ASSERT_TRUE(output.good());
++    }
++    auto input = ulog_detail::openUlogFile(filepath);
++    ASSERT_TRUE(input.is_open()) << filepath;
++    std::vector<uint8_t> actual(bytes.size());
++    input.read(reinterpret_cast<char*>(actual.data()), static_cast<std::streamsize>(actual.size()));
++    ASSERT_TRUE(input.good());
++    EXPECT_EQ(actual, bytes);
++  }
+ }
+ 
+ TEST(ULogSourceTest, InvalidDataReportsFatalError) {

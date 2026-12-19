@@ -122,10 +122,15 @@ def build_one(item, lock, work, prefix, platform):
     # Never invoke external Assistant CLIs or a real server from release tests.
     for name in ['ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'CLAUDE_CODE_OAUTH_TOKEN']:
         env.pop(name, None)
+    cmake_options = []
+    if identifier == 'ulog-loader' and env.get('PJ_ULOG_CPP_ARCHIVE'):
+        archive = Path(env['PJ_ULOG_CPP_ARCHIVE']).resolve(strict=True)
+        # The same URL_HASH in the patch covers local and downloaded archives.
+        cmake_options.append('-DPJ_ULOG_CPP_ARCHIVE=' + archive.as_posix())
     run(['cmake', '-S', source, '-B', build / 'native', '-G', 'Ninja',
          '-DCMAKE_TOOLCHAIN_FILE=' + str(build / 'conan_toolchain.cmake'),
          '-DCMAKE_PREFIX_PATH=' + str(build), '-DCMAKE_BUILD_TYPE=Release',
-         '-DPJ_BUILD_PLUGIN=' + item['module']], env=env)
+         '-DPJ_BUILD_PLUGIN=' + item['module'], *cmake_options], env=env)
     if platform == 'Windows':
         commands = subprocess.check_output(['ninja', '-C', str(build / 'native'), '-t', 'commands', item['target']],
                                            text=True, encoding='utf-8')
@@ -156,6 +161,14 @@ def build_one(item, lock, work, prefix, platform):
         expected |= {'CsvRuntimeLanguage_' + name for name in ['zh_CN', 'zh_TW', 'en_US', 'unknown', 'empty']}
         expected |= {'LocalizedDisplay_' + name for name in ['zh_CN', 'zh_TW', 'en_US', 'unknown', 'empty']}
         assert selected == expected, (selected, expected)
+    if identifier == 'ulog-loader':
+        test_selection = ['-R', '^(LocalizedDisplay_.*|ulog_source_test)$']
+        listing = subprocess.check_output(['ctest', '--test-dir', build / 'native', '--show-only=json-v1',
+                                           *test_selection], env=env, text=True, encoding='utf-8')
+        selected = [test['name'] for test in json.loads(listing)['tests']]
+        expected = {'ulog_source_test', *('LocalizedDisplay_' + language for language in
+                                          ['zh_CN', 'zh_TW', 'en_US', 'unknown', 'empty'])}
+        assert len(selected) == len(expected) and set(selected) == expected, (selected, expected)
     run(['ctest', '--test-dir', build / 'native', '--no-tests=error', '--output-on-failure', '--timeout', '120',
          '--output-junit', str(build / 'offline-tests.xml'), *test_selection], env=env)
     run([sys.executable, '-X', 'utf8', source / 'scripts/release_tools.py', 'verify-version-consistency',
@@ -200,6 +213,10 @@ def build_one(item, lock, work, prefix, platform):
                 dst = notices / 'source-dependencies' / dep.name / candidate.name
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(candidate, dst)
+    if identifier == 'ulog-loader':
+        license_path = notices / 'source-dependencies/ulog_cpp-src/LICENSE'
+        assert digest(license_path) == '49d76a018cc5126421027894e5cd49423d7fee7821949ac072d20682ab57923b', (
+            'Missing or changed ulog_cpp v1.0.1 BSD-3-Clause notice')
     notice_files = [{'path': p.relative_to(prefix).as_posix(), 'sha256': digest(p)}
                     for p in sorted(notices.rglob('*')) if p.is_file()]
     files = [{'path': p.relative_to(prefix).as_posix(), 'sha256': digest(p)}
@@ -210,6 +227,7 @@ def build_one(item, lock, work, prefix, platform):
             'conan_graph_sha256': digest(graph), 'conan_lock_sha256': digest(build / 'conan.lock'),
             'dependencies': dependencies, 'files': files, 'license_files': notice_files,
             'test_policy': ('CSV parser/path/runtime-ABI and display allowlist; no external services' if identifier == 'csv-loader' else
+                            'ULog reader, UTF-8 file paths and display checks' if identifier == 'ulog-loader' else
                             'pure-model Assistant allowlist; other upstream tests exclude live/smoke; no external AI'),
             'ctest_selection': test_selection,
             'upstream_update_notice': 'Marketplace updates may replace this localized build; ID/version are preserved for compatibility.'}
