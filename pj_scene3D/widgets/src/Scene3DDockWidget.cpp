@@ -59,6 +59,7 @@
 #include "pj_tf/tf_buffer.h"
 #include "pj_widgets/ComboBox.h"
 #include "pj_widgets/FrameworkTokens.h"
+#include "pj_widgets/OwnedMenu.h"
 #include "pj_widgets/RenderingWarningLabel.h"
 #include "pj_widgets/SvgButton.h"
 #include "urdf_package_resolver.h"
@@ -480,6 +481,7 @@ Scene3DDockWidget::Scene3DDockWidget(QWidget* parent) : SceneDockWidget(parent) 
 
   frame_overlay_combo_ = new ComboBox(this);
   frame_overlay_combo_->setObjectName(u"scene3dFixedFrameCombo"_s);
+  frame_overlay_combo_->setAccessibleName(tr("Fixed frame"));
   frame_overlay_combo_->setFocusPolicy(Qt::ClickFocus);
   frame_overlay_combo_->raise();
   refreshFrameOverlayCombo();
@@ -489,6 +491,7 @@ Scene3DDockWidget::Scene3DDockWidget(QWidget* parent) : SceneDockWidget(parent) 
   // ADS's native-window flags. addItems() precedes connect() so the constructor does not call into a half-built view.
   camera_model_combo_ = new ComboBox(this);
   camera_model_combo_->setObjectName(u"cameraModelCombo"_s);
+  camera_model_combo_->setAccessibleName(tr("Camera model"));
   camera_model_combo_->setFocusPolicy(Qt::ClickFocus);
   camera_model_combo_->addItems({tr("Orbit"), tr("XYOrbit"), tr("Fly"), tr("Top-down ortho")});
   camera_model_combo_->raise();
@@ -948,7 +951,7 @@ QWidget* Scene3DDockWidget::createSceneView() {
         auto* menu = new QMenu(this);
         menu->setObjectName(u"scene3dFrameMenu"_s);
         menu->setAttribute(Qt::WA_DeleteOnClose);
-        menu->addAction(tr("Create trail for '%1'").arg(frame), this, [this, frame]() {
+        menu->addAction(tr("Create trail for '%1'").arg(PJ::literalMenuText(frame)), this, [this, frame]() {
           addTrailLayer(pj::scene3d::TrailSource::tfFrame(frame));
         });
         menu->addAction(tr("Set as fixed frame"), this, [this, frame]() { setFixedFrame(frame); });

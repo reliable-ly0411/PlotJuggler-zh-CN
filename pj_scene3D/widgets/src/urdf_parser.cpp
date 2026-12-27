@@ -125,7 +125,7 @@ bool parseGeometry(
 }
 
 // Reads a <color rgba> element; nullopt when the element is null or "rgba" fails to parse. The default
-// {0.7,0.7,0.7,1.0} lives here so both callers share the same fallback.
+// {0.7,0.7,0.7,1.0} lives here so all callers share the same fallback.
 std::optional<glm::vec4> readColorRgba(const QDomElement& color_el) {
   if (color_el.isNull()) {
     return std::nullopt;
@@ -181,6 +181,30 @@ bool parseGeomElement(
   return error.empty();
 }
 
+// Adds the named color a <visual> gives inline to `materials`, for the elements read after it to reference by name; a
+// name already there keeps its color. Returns the error when a limit is exceeded. Not for a <collision>: urdfdom reads
+// no material there.
+[[nodiscard]] std::optional<std::string> defineVisualMaterial(
+    const QDomElement& visual, const UrdfParseLimits* limits, std::unordered_map<std::string, glm::vec4>& materials) {
+  const QDomElement mat = visual.firstChildElement(u"material"_s);
+  const QByteArray name_bytes = mat.attribute(u"name"_s).toUtf8();
+  const auto rgba = readColorRgba(mat.firstChildElement(u"color"_s));
+  if (name_bytes.isEmpty() || !rgba) {
+    return std::nullopt;
+  }
+  if (limits != nullptr && limits->max_string_bytes != 0U &&
+      static_cast<std::size_t>(name_bytes.size()) > limits->max_string_bytes) {
+    return QCoreApplication::translate("pj::scene3d::UrdfParser", "URDF material name exceeds the browser string limit")
+        .toStdString();
+  }
+  materials.try_emplace(name_bytes.toStdString(), *rgba);
+  if (limits != nullptr && limits->max_materials != 0U && materials.size() > limits->max_materials) {
+    return QCoreApplication::translate("pj::scene3d::UrdfParser", "URDF exceeds the browser material limit")
+        .toStdString();
+  }
+  return std::nullopt;
+}
+
 JointType jointTypeFromString(const QString& type) {
   if (type == "fixed"_L1) {
     return JointType::kFixed;
@@ -203,33 +227,47 @@ JointType jointTypeFromString(const QString& type) {
   return JointType::kOther;
 }
 
-}  // namespace
-
-bool looksLikeXacro(const std::string& xml, const std::string& filename) {
-  if (!filename.empty()) {
-    const QString f = QString::fromStdString(filename);
-    if (f.endsWith(QLatin1String(".xacro"), Qt::CaseInsensitive)) {
-      return true;
+// Tag name of the first xacro element in document order, empty when there is none. Only elements count: a generated
+// URDF keeps its source's comments, a commented-out <xacro:include> among them. The document is parsed without
+// namespace processing, so the tag name carries the prefix and the prefix needs no xmlns declaration.
+QString firstXacroTag(const QDomElement& root) {
+  for (QDomElement el = root; !el.isNull();) {
+    if (el.tagName().startsWith("xacro:"_L1)) {
+      return el.tagName();
     }
+    QDomElement next = el.firstChildElement();
+    while (next.isNull() && !el.isNull()) {  // no child: the next sibling of the nearest ancestor that has one
+      next = el.nextSiblingElement();
+      if (next.isNull()) {
+        el = el.parentNode().toElement();
+      }
+    }
+    el = next;
   }
-  // A `<xacro:` element opener. An `xmlns:xacro` namespace declaration ALONE is
-  // not treated as xacro — a plain (already-expanded) URDF may legitimately
-  // carry the namespace attribute and must still parse.
-  return QString::fromStdString(xml).contains(QLatin1String("<xacro:"));
+  return {};
 }
+
+std::string xacroError(const QString& evidence) {
+  //: %1 describes the file suffix or the first xacro element. Keep the command and /robot_description verbatim.
+  return QCoreApplication::translate(
+             "pj::scene3d::UrdfParser",
+             "Unsupported format: xacro (%1). Only a fully expanded URDF can be loaded: run "
+             "`xacro robot.urdf.xacro name:=value > robot.urdf` with the arguments your launch file passes. "
+             "A recorded /robot_description normally holds the expanded robot.")
+      .arg(evidence)
+      .toStdString();
+}
+
+}  // namespace
 
 std::pair<std::optional<RobotModel>, std::string> parseUrdf(
     const std::string& xml, UrdfPackageResolver* resolver, const std::string& urdf_dir, bool source_is_url,
     const std::string& filename, const UrdfParseLimits* limits, const QMap<QString, QUrl>& package_url_roots,
     bool remote_only) {
-  if (looksLikeXacro(xml, filename)) {
+  if (QString::fromStdString(filename).endsWith(".xacro"_L1, Qt::CaseInsensitive)) {
     return {
         std::nullopt,
-        QCoreApplication::translate(
-            "pj::scene3d::UrdfParser",
-            "Unsupported format: xacro. Expand it with the arguments your launch file passes "
-            "(`xacro robot.urdf.xacro name:=value > robot.urdf`) and load the result, or record "
-            "/robot_description: it holds the expanded robot.").toStdString()};
+        xacroError(QCoreApplication::translate("pj::scene3d::UrdfParser", "the file name ends in .xacro"))};
   }
   if (xml.size() > kMaxUrdfBytes) {
     const double size_mib = static_cast<double>(xml.size()) / (1024.0 * 1024.0);
@@ -266,6 +304,11 @@ std::pair<std::optional<RobotModel>, std::string> parseUrdf(
     return {
         std::nullopt,
         QCoreApplication::translate("pj::scene3d::UrdfParser", "Parse error: empty document").toStdString()};
+  }
+  // A xacro element is never skipped: the robot would be drawn without the part it stands for.
+  if (const QString xacro_tag = firstXacroTag(root); !xacro_tag.isEmpty()) {
+    return {
+        std::nullopt, xacroError(QCoreApplication::translate("pj::scene3d::UrdfParser", "found <%1>").arg(xacro_tag))};
   }
   const QString root_tag = root.tagName();
   if (root_tag != "robot"_L1) {
@@ -337,6 +380,9 @@ std::pair<std::optional<RobotModel>, std::string> parseUrdf(
         }
         ++geometry_count;
         link.visuals.push_back(std::move(g));
+        if (auto material_error = defineVisualMaterial(v, limits, materials)) {
+          return {std::nullopt, std::move(*material_error)};
+        }
       } else if (!error.empty()) {
         return {std::nullopt, std::move(error)};
       }

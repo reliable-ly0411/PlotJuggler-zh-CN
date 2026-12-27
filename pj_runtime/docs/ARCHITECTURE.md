@@ -347,8 +347,10 @@ after every worker is joined and every host gone.
   host keeps the backend as long as that registry. An owner that keeps the host alive past the plugin handle
   therefore keeps every service the plugin can reach, its settings store included, alive up to its destructor.
 - **DSO keepalive.** A `shared_ptr<void>` from `DataSourceHandle::libraryOwner()` is
-  threaded into every lazy payload anchor and fetch closure, deferring `dlclose` until the
-  last one drops, so a decode worker never calls plugin code in an unmapped library.
+  threaded into every payload anchor, fetch closure and lazy object a DataSource plugin
+  pushes, deferring `dlclose` until the last one drops, so a decode worker never calls that
+  plugin's code in an unmapped library. Objects a parser pushes lazily, and the fetchers and
+  anchors of toolbox parser ingest, hold no library (Known gaps).
 - **Advertised topics** (`notify_available_topics`): each topic is classified up front via
   `ExtensionCatalogService::classifyParserObjectRoute` (object route only; no
   `bind(registry)` needed), falling back to the type name for `FrameTransforms` /
@@ -1030,18 +1032,18 @@ of the module: its files keep their own SPDX and copyright lines.
   ([TECHNICAL_NOTES.md](./TECHNICAL_NOTES.md) "Qt's browser network backend keeps every response body").
 - Localized `-zh.N[.rc.N]`, `-zh.N.dev.N` and stable `+zh.N` builds use only
   this fork's GitHub release list and manual download route, never upstream
-  APT or IFW update services. Stable installs accept only stable same-major
-  localized releases whose tag and GitHub prerelease flag agree. Build metadata
-  does not increase version precedence; published package fixes require a real
-  version increment. Candidate installs may discover the corresponding stable
-  release. Historical binaries retain their historical update parser.
+  APT or IFW update services. Only same-major localized releases whose tag and
+  GitHub prerelease flag agree are eligible. Stable installs accept only stable
+  releases. Candidate installs may discover the corresponding stable release.
+  Build metadata does not increase version precedence. Published package fixes
+  require a real version increment. Historical binaries retain their original
+  update parser.
 - For other builds, `UpdateChecker` asks the install's channel (`PJ_INSTALLATION`): `deb` runs
   `apt-cache policy plotjuggler4`, `snap` runs `snap refresh --list`, `windows` runs
   `maintenancetool check-updates`, anything else (and a fallback) asks GitHub's latest
   release; probes need `QT_CONFIG(process)`.
   It emits at most one result signal and routes every failure to `checkFailed`, so the
   shell can stay silent at startup.
-- Localized builds use only this fork's same-major download-only release feed. Stable `+zh.N` installs reject prereleases; development snapshots never route through upstream IFW/APT. Build metadata alone is not an upgrade.
 - `TelemetryPing`: the payload is built in `TelemetryPing.cpp`; its privacy contract is
   enforced by `telemetry_ping_test`'s allowed-key set, updated together with
   [docs/TELEMETRY.md](../../docs/TELEMETRY.md). An unstamped installation (`source`, the
@@ -1074,6 +1076,10 @@ of the module: its files keep their own SPDX and copyright lines.
 - Streaming pause: an in-flight push can strand a frame in the pause buffer across the resume flush.
 - A lazy object fetch returning zero bytes counts as a failure (the SDK's push glue has no failure signal), so a
   legitimately empty payload (an empty `FrameTransforms` set) is reported lost.
+- Objects a parser pushes lazily do not keep the parser's library mapped: that needs a
+  `MessageParserHandle::libraryOwner()` in the SDK.
+- Toolbox parser ingest keeps no library mapped: `ToolboxRuntimeHost` passes an empty keepalive, though the stored
+  fetchers and payload anchors are the toolbox plugin's code. That needs a `ToolboxHandle::libraryOwner()` in the SDK.
 - A same-provider parser retype of a streaming topic to another builtin object type keeps the topic's original
   object metadata until the stream restarts.
 - The bundled-plugin trust tier rests on id, version and DSO signature; there are no authenticated install receipts.

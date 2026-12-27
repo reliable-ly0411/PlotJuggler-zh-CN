@@ -237,6 +237,7 @@
 #include "pj_widgets/GraphicsApi.h"
 #include "pj_widgets/IngestProgressWidget.h"
 #include "pj_widgets/MessageBox.h"
+#include "pj_widgets/OwnedMenu.h"
 #ifndef PJ_TARGET_WASM
 #include "pj_widgets/RasterStreamView.h"
 #endif
@@ -5328,7 +5329,7 @@ void MainWindow::onRebuildExtensionsMenu() {
           QString::fromStdString(plugin.name));
       const QString version = QString::fromStdString(plugin.version);
       const QString label = version.isEmpty() ? name : u"%1 (%2)"_s.arg(name, version);
-      QAction* action = menu->addAction(label);
+      QAction* action = menu->addAction(literalMenuText(label));
       action->setEnabled(false);  // informational; the Marketplace manages them
       added_any = true;
     }
@@ -5447,7 +5448,7 @@ void MainWindow::onRebuildToolboxMenu() {
         toolbox.name.empty()
             ? id
             : bundledPluginText(id, QString::fromStdString(toolbox.version), QString::fromStdString(toolbox.name));
-    QAction* action = menu->addAction(name);
+    QAction* action = menu->addAction(literalMenuText(name));
     if (manifest.is_object()) {
       if (auto desc = manifest.find("description"); desc != manifest.end() && desc->is_string()) {
         action->setToolTip(bundledPluginText(
@@ -11031,12 +11032,15 @@ void MainWindow::refreshMcpIndicator() {
         tr("An AI agent is controlling PlotJuggler through MCP. Click to see what it is running and stop it. Turn "
            "this off in Preferences → Appearance."));
 #endif
-    statusBar()->addPermanentWidget(mcp_agent_button_);
     connect(mcp_agent_button_, &QToolButton::clicked, this, &MainWindow::showMcpJobs);
   }
   const QString who = mcp_active_client_.isEmpty() ? tr("AI agents") : tr("AI agent: %1").arg(mcp_active_client_);
   mcp_agent_button_->setText(
       jobs.empty() ? who : tr("%1 · %n running", nullptr, static_cast<int>(jobs.size())).arg(who));
+  if (mcp_agent_button_->parentWidget() == this) {
+    // Shows it, so only once it has its text: WidgetTuner names a button without any after its tooltip.
+    statusBar()->addPermanentWidget(mcp_agent_button_);
+  }
   // Only the button: the bar also carries other messages (undo failures). It stays while anything runs.
   mcp_agent_button_->setVisible(!mcp_active_client_.isEmpty() || !jobs.empty());
 }

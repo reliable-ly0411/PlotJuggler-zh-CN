@@ -2,35 +2,43 @@
 
 本仓库是 [PlotJuggler](https://github.com/PlotJuggler/PlotJuggler) 的非官方中文分支。桌面应用支持简体中文、繁體中文（台灣）和 English，附带独立的 [ArduPilot DataFlash BIN 加载器](https://github.com/reliable-ly0411/plotjuggler-apbin-plugins)。
 
-日常使用请下载[中文正式版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest)。本版基于[上游 4.2.3](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3)（[源码 `f4532d08bfac`](https://github.com/PlotJuggler/PlotJuggler/commit/f4532d08bfacf78af5490265890ca76c5f8f5b11)），不改变正式版的 Latest 标记。
+日常使用可下载正式版 [`v4.2.2+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1)（[Latest](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest)）。如需试用上游 4.2.3 的新功能，请选择预发布版 [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1)。
 
-| 汉化标签 | 版本状态与主要改动 | 本仓库说明 |
-| --- | --- | --- |
-| [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1) | 中文预发布版 · 暂停实时显示与回看、流式内存上限及繁中术语修订 | [README](README-4.2.3-zh.1.rc.1.md) · [安装指南](docs/localization/INSTALL-4.2.3-zh.1.rc.1.md) · [发布说明](docs/localization/RELEASE-4.2.3-zh.1.rc.1.md) |
-| [`v4.2.2+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1) | 中文正式版 · 图表统计、批量导入及数据集管理 | [README](README-4.2.2+zh.1.md) · [安装指南](docs/localization/INSTALL-4.2.2+zh.1.md) · [发布说明](docs/localization/RELEASE-4.2.2+zh.1.md) |
-| [`v4.2.1+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1%2Bzh.1) | 中文正式版 · Windows 中文路径下的 ULog 导入 | [README](README-4.2.1+zh.1.md) · [安装指南](docs/localization/INSTALL-4.2.1+zh.1.md) · [发布说明](docs/localization/RELEASE-4.2.1+zh.1.md) |
-| [`v4.2.2-zh.1.rc.3`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2-zh.1.rc.3) | 历史预发布版 · 图表统计与导入完成通知修复 | [README](README-4.2.2-zh.1.rc.3.md) · [安装指南](docs/localization/INSTALL-4.2.2-zh.1.rc.3.md) · [发布说明](docs/localization/RELEASE-4.2.2-zh.1.rc.3.md) |
-| [`v4.2.1-zh.1.rc.2`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1-zh.1.rc.2) | 历史预发布版 · Windows ULog 中文路径修复 | [README](README-4.2.1-zh.1.rc.2.md) · [安装指南](docs/localization/INSTALL-4.2.1-zh.1.rc.2.md) · [发布说明](docs/localization/RELEASE-4.2.1-zh.1.rc.2.md) |
-
-[`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 是开发线，[`zh-CN-4.x`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x) 是稳定线，[`main`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/main) 镜像上游源码。使用 Qt 5 插件请查看 [3.x 维护分支](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN)和 [3.x 中文预发布版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17)。
+开发线 `4.2.3-zh.2.dev.1` 同步到上游 [`main` 的 `b15104fc`](https://github.com/PlotJuggler/PlotJuggler/commit/b15104fc1e663c7dc1a7a88a348e5f1d359b4011)，包含正式标签 [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) 之后的 18 个提交。该开发版本未发布，没有对应的标签或安装包。
 
 ## 下载与安装中文版
 
-暂停实时显示时，播放也会暂停，可拖动时间轴回看。应用会继续接收并缓冲新数据。要停止接收，请停止数据流。
-
-下表对应中文预发布版 `4.2.3-zh.1.rc.1`。下载链接在发布后生效。请以对应发布页列出的系统版本、测试结果和附件为准。
-
-本版中文 Linux 包面向 Ubuntu 24.04 x86_64，不支持 Ubuntu 22.04。下方上游 README 的系统要求与安装渠道仅适用于上游版本。
+下表为预发布版 `4.2.3-zh.1.rc.1` 的四个原包，基于上游 [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/commit/f4532d08bfacf78af5490265890ca76c5f8f5b11)。Linux 包不支持 Ubuntu 22.04，使用该系统请查看 [4.2.2+zh.1 安装指南](docs/localization/INSTALL-4.2.2+zh.1.md)。Windows 离线安装器未签名。
 
 | Ubuntu 24.04 x86_64 | Windows x64 | SHA-256 |
 | --- | --- | --- |
 | [AppImage](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.3-zh.1.rc.1/PlotJuggler-4.2.3-zh.1.rc.1-x86_64-zh-CN.AppImage) · [DEB](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.3-zh.1.rc.1/plotjuggler4_4.2.3.zh.1.rc.1-1_amd64-zh-CN.deb) | [便携 ZIP](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.3-zh.1.rc.1/PlotJuggler-4.2.3-zh.1.rc.1-Windows-x64-portable-zh-CN.zip) · [离线安装器](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.3-zh.1.rc.1/PlotJuggler-4.2.3-zh.1.rc.1-Windows-x64-zh-CN.exe) | [SHA256SUMS.txt](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/download/v4.2.3-zh.1.rc.1/SHA256SUMS.txt) |
 
-请从同一版本下载所选文件和校验清单。试用前备份布局与配置。首次启动默认使用简体中文，在首选项中切换语言后重启生效。
+请下载同版校验清单，核对所选文件的 SHA-256。试用前备份布局与配置。详见[安装指南](docs/localization/INSTALL-4.2.3-zh.1.rc.1.md)和[测试结果](docs/localization/RELEASE-4.2.3-zh.1.rc.1.md#测试结果)。
+
+## 中文版历史与文档
+
+| 上游来源 | 汉化标签与下载 | 版本与主要改动 | 本仓库文档 |
+| --- | --- | --- | --- |
+| [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) | [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1) | 预发布版 · 暂停回看与流式内存上限 | [README](README-4.2.3-zh.1.rc.1.md) · [安装指南](docs/localization/INSTALL-4.2.3-zh.1.rc.1.md) · [发布说明](docs/localization/RELEASE-4.2.3-zh.1.rc.1.md) |
+| [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) | [`v4.2.2+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1) | 正式版（Latest）· 图表统计与批量导入 | [README](README-4.2.2+zh.1.md) · [安装指南](docs/localization/INSTALL-4.2.2+zh.1.md) · [发布说明](docs/localization/RELEASE-4.2.2+zh.1.md) |
+| [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) | [`v4.2.2-zh.1.rc.3`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2-zh.1.rc.3) | 预发布版 · 图表统计与导入完成通知 | [README](README-4.2.2-zh.1.rc.3.md) · [安装指南](docs/localization/INSTALL-4.2.2-zh.1.rc.3.md) · [发布说明](docs/localization/RELEASE-4.2.2-zh.1.rc.3.md) |
+| [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) | [`v4.2.1+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1%2Bzh.1) | 正式版 · Windows 中文路径下的 ULog 导入 | [README](README-4.2.1+zh.1.md) · [安装指南](docs/localization/INSTALL-4.2.1+zh.1.md) · [发布说明](docs/localization/RELEASE-4.2.1+zh.1.md) |
+| [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) | [`v4.2.1-zh.1.rc.2`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1-zh.1.rc.2) | 预发布版 · Windows ULog 中文路径修复 | [README](README-4.2.1-zh.1.rc.2.md) · [安装指南](docs/localization/INSTALL-4.2.1-zh.1.rc.2.md) · [发布说明](docs/localization/RELEASE-4.2.1-zh.1.rc.2.md) |
+| [`4.2.0`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.0) | [`v4.2.0-zh.1.rc.2`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.2) | 预发布版 · 补译 7 个插件，改进安装提示 | [README](README-4.2.0-zh.1.rc.2.md) · [安装指南](docs/localization/INSTALL-4.2.0-zh.1.rc.2.md) · [发布说明](docs/localization/RELEASE-4.2.0-zh.1.rc.2.md) |
+| [`4.2.0`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.0) | [`v4.2.0-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.0-zh.1.rc.1) | 预发布版 · 对齐上游正式标签，支持多数据集布局 | [README](README-4.2.0-zh.1.rc.1.md) · [安装指南](docs/localization/INSTALL-4.2.0-zh.1.rc.1.md) · [发布说明](docs/localization/RELEASE-4.2.0-zh.1.rc.1.md) |
+| [4.1.0 后快照 `a7814caa`](https://github.com/PlotJuggler/PlotJuggler/commit/a7814caa0c20c6115613e71638fe61ccadd6131c) | [`v4.1.1-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.1-zh.1.rc.1) | 预发布版 · 开发快照，源码版本为 `4.2.0` | [README](README-4.1.1-zh.1.rc.1.md) · [安装指南](docs/localization/INSTALL-4.1.1-zh.1.rc.1.md) · [发布说明](docs/localization/RELEASE-4.1.1-zh.1.rc.1.md) |
+| [`4.1.0`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.1.0) | [`v4.1.0+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1) | 正式版 · 繁體中文（台灣）与便携 ZIP | [README](README-4.1.0+zh.1.md) · [安装指南](docs/localization/INSTALL-4.1.0+zh.1.md) · [发布说明](docs/localization/releases/4.1.0+zh.1/RELEASE.md) |
+
+## 源码与开发
+
+开发线为控件添加了无障碍名称，修正了菜单中文件名和插件名含 `&` 时的显示问题，并改进了 3D 场景的光照与点云显示。暂停时将主题拖入新建的 3D 视图，视图会立即调整到合适的范围。这些变化不在已发布的 `4.2.3-zh.1.rc.1` 中。
+
+[`zh-CN-4.x-dev`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x-dev) 是开发线，[`zh-CN-4.x`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN-4.x) 是稳定线，[`main`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/main) 镜像上游源码。使用 Qt 5 插件请查看 [3.x 维护分支](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/tree/zh-CN)和 [3.x 中文预发布版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v3.18.1-rc.17)。
 
 [安装与使用](docs/localization/INSTALL.zh-CN.md) · [汉化与插件](docs/localization/README.zh-CN.md) · [源码构建](docs/BUILDING.md) · [全部发布](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases) · [反馈问题](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues)
 
-以下为[上游 PlotJuggler 4.2.3 的 README](https://github.com/PlotJuggler/PlotJuggler/blob/f4532d08bfacf78af5490265890ca76c5f8f5b11/README.md) 原文。下方的 CI 徽章、下载链接和安装命令属于上游项目。
+以下为[上游 PlotJuggler `b15104fc` 的 README](https://github.com/PlotJuggler/PlotJuggler/blob/b15104fc1e663c7dc1a7a88a348e5f1d359b4011/README.md) 原文。下方的 CI 徽章、系统要求、下载链接和安装命令属于上游项目。
 
 ---
 

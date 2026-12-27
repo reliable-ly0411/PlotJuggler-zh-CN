@@ -7,13 +7,7 @@ C ABI, and the `PJ::proc` data-processor substrate that `pj_scripting` builds fi
 it only through the C ABI. Timestamps are absolute int64 nanoseconds. How it works:
 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
-## Layout
-- `include/pj_datastore/` — public headers (engine/writer/reader/query/chunk, `object_store` (+ its internal `ordered_entries` value type, + `resident_payload_pool` — the byte-bounded FIFO window behind `pushLazyWithSeed`), `sequential_uid` (`SequentialUID`: a stable entry identity, allocated process-wide and never reused after eviction), `merge_result` / `replace_result` (the outcomes of `DataEngine::mergeDatasets` / `replaceDatasetFrom`, in anchor / primary topic ids), `saturating_time` (`saturatingAdd`/`saturatingSub`: Timestamp arithmetic that clamps at the int64 limits), `marker_topic_metadata` (the metadata a plot-markers topic is identified by, and the stamp `ObjectStore` gives a legacy `__markers__/<key>` write on registration), `incremental_engine` + `builtin_transforms`, `plugin_data_host`, `colormap_registry`, `arrow_import`, low-level buffer/column_buffer/encoding/topic_storage/type_registry, plus the data-processor substrate `data_processor`/`sample`/`processor_siso_adapter`/`processor_detail` — namespace `PJ::proc`).
-- `src/` — implementations, one `.cpp` per header.
-- `tests/` — GTest suites grouped by layer (see `CMakeLists.txt` for the live set). `plugin_host_write_test.cpp` and `plugin_host_read_test.cpp` cover the current scalar host wrappers, catalog snapshots, and Arrow stream/read ABI, including nulls and schema evolution.
-- `benchmarks/` — `read_benchmark`, `ingest_benchmark`, `concurrency_benchmark` (writer commit against a GUI reader walk under the engine lock; prints numbers, not a unit test).
-- `examples/` — `parquet_import` (gated by `PJ_BUILD_PARQUET_IMPORT_EXAMPLE`).
-- `docs/` — see table below.
+## Invariants
 
 - Every `DataEngine` access holds `lockEngine()`. `getTopicStorage()`, `typeRegistry()`, `getDataset()`,
   `getTimeDomain()`, and `commitRows()` do not lock: hold the lock while using what they return, or a worker commit
@@ -70,11 +64,18 @@ it only through the C ABI. Timestamps are absolute int64 nanoseconds. How it wor
 ## Tests
 
 `./test.sh -R '^pj_datastore_tests\.'` runs the main runner (one process per case). Separate executables:
-`chunk_test` (death tests), `engine_concurrency_test` and `engine_thread_safety_test` (the ThreadSanitizer entry
+`chunk_test` (death tests), `builder_allocation_test` (replaces the global operator new to count allocations; not in
+sanitizer builds), `engine_concurrency_test` and `engine_thread_safety_test` (the ThreadSanitizer entry
 points of `build.sh` and CI, 90 s timeout), plus the sanitizer self-tests (`sanitizer_selftest`,
-`sanitizer_msan_selftest`, `sanitizer_race_selftest`). `plugin_host_write_test.cpp` and `plugin_host_read_test.cpp` are not
-built: they exercise a read/write ABI the SDK no longer has. `benchmarks/` prints numbers (read, ingest, writer
-against a GUI reader); `examples/parquet_import` builds with `PJ_BUILD_PARQUET_IMPORT_EXAMPLE`.
+`sanitizer_msan_selftest`, `sanitizer_race_selftest`).
+
+The main runner includes `plugin_host_write_test.cpp` and `plugin_host_read_test.cpp`. They cover the scalar host
+wrappers, catalog snapshots, Arrow stream writes and series reads through the ABI, including nulls and schema
+evolution.
+
+`benchmarks/` prints numbers (read, ingest, writer
+against a GUI reader, the heap a load leaves in `builder_heap_benchmark`); `examples/parquet_import` builds with
+`PJ_BUILD_PARQUET_IMPORT_EXAMPLE`.
 
 ## Docs
 

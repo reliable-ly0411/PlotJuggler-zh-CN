@@ -497,7 +497,12 @@
         <translation>...</translation>
     </message>
     <message>
-        <location line="+94"/>
+        <location line="+10"/>
+        <source>Plot name</source>
+        <translation>绘图名称</translation>
+    </message>
+    <message>
+        <location line="+87"/>
         <source>Split horizontally</source>
         <translation>水平拆分</translation>
     </message>
@@ -700,7 +705,12 @@
         <translation>重新加载先前的数据</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+23"/>
+        <source>Streaming source</source>
+        <translation>流式数据源</translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>Start streaming</source>
         <translation>开始接收数据流</translation>
     </message>
@@ -740,7 +750,12 @@
         <translation>数据流缓冲（秒）</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+29"/>
+        <source>Cloud source</source>
+        <translation>云端数据源</translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>Open cloud browser</source>
         <translation>浏览云端文件</translation>
     </message>
@@ -4823,12 +4838,12 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
 <context>
     <name>PJ::CustomWidgetPickerMenu</name>
     <message>
-        <location filename="../src/ui/CustomWidgetPickerMenu.cpp" line="+79"/>
+        <location filename="../src/ui/CustomWidgetPickerMenu.cpp" line="+80"/>
         <source>No custom widgets installed.</source>
         <translation>未安装自定义控件。</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+8"/>
         <source>%1 (from %2)</source>
         <translation>%1（来自 %2）</translation>
     </message>
@@ -5054,7 +5069,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
         <translation>粘贴</translation>
     </message>
     <message>
-        <location filename="../tests/wasm_acceptance_probes.inc" line="+1511"/>
+        <location filename="../tests/wasm_acceptance_probes.inc" line="+1513"/>
         <location filename="../../pj_plotting/widget/src/DockWidget.cpp" line="+5"/>
         <source>Split Horizontally</source>
         <translation>水平拆分</translation>
@@ -5750,7 +5765,7 @@ for example when the stream is already rectified.</source>
 <context>
     <name>PJ::LeftPanel</name>
     <message>
-        <location filename="../src/ui/LeftPanel.cpp" line="+78"/>
+        <location filename="../src/ui/LeftPanel.cpp" line="+79"/>
         <source>(no recent layouts)</source>
         <translation>（没有最近使用的布局）</translation>
     </message>
@@ -5832,7 +5847,7 @@ for example when the stream is already rectified.</source>
 <context>
     <name>PJ::LogView</name>
     <message>
-        <location filename="../../pj_log/widget/src/LogView.cpp" line="+331"/>
+        <location filename="../../pj_log/widget/src/LogView.cpp" line="+332"/>
         <source>Show the entries after the playhead, greyed</source>
         <translation>以灰色显示播放位置之后的记录</translation>
     </message>
@@ -5875,7 +5890,7 @@ for example when the stream is already rectified.</source>
 <context>
     <name>PJ::MainWindow</name>
     <message>
-        <location filename="../src/MainWindow.cpp" line="+528"/>
+        <location filename="../src/MainWindow.cpp" line="+529"/>
         <source>PlotJuggler 4 Layout (*.pj4.xml)</source>
         <translation>PlotJuggler 4 布局 (*.pj4.xml)</translation>
     </message>
@@ -7133,7 +7148,7 @@ for example when the stream is already rectified.</source>
         <translation>AI 智能体正在通过 MCP 控制 PlotJuggler。点击可查看并停止其任务。可在“偏好设置 → 外观”中关闭此功能。</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>AI agents</source>
         <translation>AI 智能体</translation>
     </message>
@@ -7145,17 +7160,17 @@ for example when the stream is already rectified.</source>
         </translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>The MCP server could not listen on 127.0.0.1, so AI agents cannot reach PlotJuggler.</source>
         <translation>MCP 服务器无法监听 127.0.0.1，因此 AI 智能体无法连接 PlotJuggler。</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>AI agent: %1</source>
         <translation>AI 智能体：%1</translation>
     </message>
     <message>
-        <location line="-3210"/>
+        <location line="-3209"/>
         <source>The layout&apos;s derived objects could not be restored: %1 The previous workspace was restored.</source>
         <translation>无法恢复布局中的派生对象：%1。已恢复之前的工作区。</translation>
     </message>
@@ -7170,7 +7185,7 @@ for example when the stream is already rectified.</source>
         <translation>图例位置：左键依次切换右上 → 左上 → 左下 → 右下，然后在右上角关闭显示，再开始下一轮。右键切换当前角落图例的显示或隐藏。</translation>
     </message>
     <message>
-        <location line="+873"/>
+        <location line="+876"/>
         <source>Toolbox</source>
         <translation>工具箱</translation>
     </message>
@@ -7205,7 +7220,7 @@ for example when the stream is already rectified.</source>
         <translation>未连接到 AI 智能体中继 %1：它必须是本机（127.0.0.1）上的 http 地址。</translation>
     </message>
     <message>
-        <location line="-7022"/>
+        <location line="-7025"/>
         <source>Drop the URDF file onto a 3D view.</source>
         <translation>将 URDF 文件拖到 3D 视图上。</translation>
     </message>
@@ -9284,7 +9299,7 @@ Details: %1</source>
 <context>
     <name>PJ::RecentFilesMenu</name>
     <message>
-        <location filename="../../pj_widgets/src/RecentFilesMenu.cpp" line="+19"/>
+        <location filename="../../pj_widgets/src/RecentFilesMenu.cpp" line="+21"/>
         <source>Clear Recent</source>
         <translation>清空最近记录</translation>
     </message>
@@ -9342,7 +9357,7 @@ Details: %1</source>
 <context>
     <name>PJ::Scene3DConfigPanel</name>
     <message>
-        <location filename="../src/ui/Scene3DConfigPanel.cpp" line="+256"/>
+        <location filename="../src/ui/Scene3DConfigPanel.cpp" line="+258"/>
         <source>Topics</source>
         <translation>话题</translation>
     </message>
@@ -9378,12 +9393,12 @@ Details: %1</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+653"/>
+        <location line="+663"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location line="-644"/>
+        <location line="-654"/>
         <source>Recenter the camera on the followed frame</source>
         <translation>将相机重新对准所跟随的坐标系</translation>
     </message>
@@ -9544,8 +9559,8 @@ Details: %1</source>
 <context>
     <name>PJ::Scene3DDockWidget</name>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/Scene3DDockWidget.cpp" line="+370"/>
-        <location line="+367"/>
+        <location filename="../../pj_scene3D/widgets/src/Scene3DDockWidget.cpp" line="+371"/>
+        <location line="+369"/>
         <location line="+272"/>
         <location line="+1226"/>
         <location line="+3"/>
@@ -9553,7 +9568,17 @@ Details: %1</source>
         <translation>三维视图</translation>
     </message>
     <message>
-        <location line="-1745"/>
+        <location line="-1757"/>
+        <source>Fixed frame</source>
+        <translation>固定坐标系</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Camera model</source>
+        <translation>相机模式</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>Orbit</source>
         <translation>环绕</translation>
     </message>
@@ -9639,7 +9664,7 @@ Details: %1</source>
         <translation>正在计算…</translation>
     </message>
     <message>
-        <location line="+799"/>
+        <location line="+820"/>
         <source>This view shows dataset %1; a topic from dataset %2 cannot be added to it.</source>
         <translation>此视图显示数据集 %1；无法向其中添加数据集 %2 的话题。</translation>
     </message>
@@ -9650,12 +9675,12 @@ Details: %1</source>
         <translation>#%1</translation>
     </message>
     <message>
-        <location line="-622"/>
+        <location line="-637"/>
         <source>this view cannot show it</source>
         <translation>当前视图无法显示此对象</translation>
     </message>
     <message>
-        <location line="+547"/>
+        <location line="+562"/>
         <source>&lt;%1&gt; &quot;%2&quot; was skipped: %3</source>
         <translation>已跳过 &lt;%1&gt;“%2”：%3</translation>
     </message>
@@ -9676,6 +9701,16 @@ Details: %1</source>
         <location filename="../../pj_widgets/src/Search.cpp" line="+49"/>
         <source>Filter...</source>
         <translation>筛选…</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Filter</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Clear filter</source>
+        <translation>清除筛选条件</translation>
     </message>
 </context>
 <context>
@@ -9945,7 +9980,7 @@ Details: %1</source>
 <context>
     <name>PJ::TabbedPlotWidget</name>
     <message>
-        <location filename="../../pj_plotting/widget/src/TabbedPlotWidget.cpp" line="+315"/>
+        <location filename="../../pj_plotting/widget/src/TabbedPlotWidget.cpp" line="+318"/>
         <source>Toggle left panel</source>
         <translation>显示或隐藏左侧面板</translation>
     </message>
@@ -10262,7 +10297,12 @@ Details: %1</source>
         <translation>固定 Y 轴上限。取消勾选后，上限随数据自动调整</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+6"/>
+        <source>Y axis maximum</source>
+        <translation>Y 轴上限</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>Min:</source>
         <translation>最小值：</translation>
     </message>
@@ -10271,11 +10311,16 @@ Details: %1</source>
         <source>Fix the bottom of the Y axis; unchecked, it follows the data</source>
         <translation>固定 Y 轴下限。取消勾选后，下限随数据自动调整</translation>
     </message>
+    <message>
+        <location line="+6"/>
+        <source>Y axis minimum</source>
+        <translation>Y 轴下限</translation>
+    </message>
 </context>
 <context>
     <name>PreferencesContent</name>
     <message>
-        <location filename="../src/PreferencesDialog.ui" line="+521"/>
+        <location filename="../src/PreferencesDialog.ui" line="+560"/>
         <source>System file dialog:</source>
         <translation>系统文件对话框：</translation>
     </message>
@@ -10285,7 +10330,7 @@ Details: %1</source>
         <translation>使用系统自带的文件对话框打开和保存文件，而不使用 PlotJuggler 的对话框（保存布局仍使用 PlotJuggler 的对话框）。它不会因断开的网络驱动器而卡住，但也不会跟随应用的主题。</translation>
     </message>
     <message>
-        <location line="-351"/>
+        <location line="-390"/>
         <source>Language:</source>
         <translation>界面语言：</translation>
     </message>
@@ -10295,37 +10340,37 @@ Details: %1</source>
         <translation>界面语言更改将在重启 PlotJuggler 后生效。</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Theme:</source>
         <translation>主题：</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+34"/>
         <source>Icon size:</source>
         <translation>图标大小：</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+37"/>
         <source>Icon padding:</source>
         <translation>图标边距：</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+37"/>
         <source>Layout padding:</source>
         <translation>布局边距：</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+37"/>
         <source>Layout spacing:</source>
         <translation>布局间距：</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+38"/>
         <source>Float precision:</source>
         <translation>浮点数精度：</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+23"/>
         <source>Remove the system window frame and draw PlotJuggler&apos;s own title bar instead. Takes effect the next time PlotJuggler starts.</source>
         <translation>移除系统窗口边框，改用 PlotJuggler 自绘标题栏。下次启动 PlotJuggler 时生效。</translation>
     </message>
@@ -10335,7 +10380,7 @@ Details: %1</source>
         <translation>无边框窗口（需重启）：</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+20"/>
         <source>Render plots on a GPU-accelerated canvas (faster); off uses the software raster canvas. Applies to newly created plots; existing plots keep their current canvas.</source>
         <translation>使用 GPU 加速画布渲染图表（速度更快）；关闭后使用软件光栅画布。仅适用于新建图表，现有图表保留当前画布。</translation>
     </message>
@@ -10345,7 +10390,7 @@ Details: %1</source>
         <translation>GPU 画布：</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+20"/>
         <source>What to show on startup: a random meme, or a clean branded banner.</source>
         <translation>启动时显示的内容：随机趣味图片，或简洁的品牌横幅。</translation>
     </message>
@@ -10355,7 +10400,7 @@ Details: %1</source>
         <translation>启动画面：</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+23"/>
         <source>On startup, quietly check GitHub for a newer PlotJuggler release and show a notification if one is available.</source>
         <translation>启动时在后台检查 GitHub 上是否有 PlotJuggler 新版本，并在有更新时显示通知。</translation>
     </message>
@@ -10375,7 +10420,12 @@ Details: %1</source>
         <translation>匿名使用统计（&lt;a href=&quot;https://github.com/PlotJuggler/PlotJuggler/blob/main/docs/TELEMETRY.md#what-is-sent&quot;&gt;发送内容&lt;/a&gt;）：</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+13"/>
+        <source>Anonymous usage statistics</source>
+        <translation>匿名使用统计</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Once a day, send anonymous counters of which features and plugins were used: how often a plugin opened a file, streamed, decoded or created a panel, and which plugins are installed. Plugins that are not public are never named. Never any personal data, file names, paths, or topic names.</source>
         <translation>每天发送一次匿名功能和插件使用计数：插件打开文件、接收流数据、解码或创建面板的次数，以及已安装的插件。非公开插件不会上传名称。不会发送个人信息、文件名、路径或主题名。</translation>
     </message>
@@ -10385,7 +10435,12 @@ Details: %1</source>
         <translation>匿名功能使用情况（&lt;a href=&quot;https://github.com/PlotJuggler/PlotJuggler/blob/main/docs/TELEMETRY.md#daily-usage-report&quot;&gt;发送内容&lt;/a&gt;）：</translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+13"/>
+        <source>Anonymous feature usage</source>
+        <translation>匿名功能使用情况</translation>
+    </message>
+    <message>
+        <location line="+50"/>
         <source>Serve the Model Context Protocol on this computer only (127.0.0.1, behind a secret token), so AI agents such as Claude Code or Codex can open files, read series, and draw in their own tabs. The status bar names an agent while it is active. Shows whether outside agents may connect now (also when allowed with --mcp); on by default; applies on OK. An agent a toolbox plugin starts itself gets its own private access and does not need this.</source>
         <translation>仅在本机提供模型上下文协议服务（127.0.0.1，使用秘密令牌保护），让 Claude Code 或 Codex 等 AI 智能体能够打开文件、读取序列，并在各自的标签页中绘图。智能体活动时，状态栏会显示其名称。此开关显示当前是否允许外部智能体连接（包括通过 --mcp 允许的连接）；默认开启，点击“确定”后生效。工具箱插件自行启动的智能体拥有独立的私有访问权限，无需开启此项。</translation>
     </message>
@@ -10395,7 +10450,7 @@ Details: %1</source>
         <translation>允许 AI 智能体控制 PlotJuggler（MCP 服务器）：</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+26"/>
         <location line="+16"/>
         <source>Memory that the images, point clouds and other objects of all live streams may use together. Past it, the oldest are dropped first, even inside the streaming buffer length. While streaming is paused, the data that keeps arriving may use as much again. Applies at once to running streams.</source>
         <translation>所有实时数据流的图像、点云等对象共享此内存上限。超出上限时，即使仍在缓冲时长内，也会先丢弃最早的对象。暂停数据流时，继续到达的数据最多可额外占用同样大小的内存。更改立即应用于正在运行的数据流。</translation>
@@ -10406,7 +10461,7 @@ Details: %1</source>
         <translation>图像和点云的流式内存上限（MiB）：</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+58"/>
         <source>Rescale a plot&apos;s vertical axis to fit its curves whenever a curve is added or removed (the shared time axis is left unchanged).</source>
         <translation>添加或移除曲线时，自动调整图表纵轴以适应曲线范围（共享时间轴保持不变）。</translation>
     </message>
@@ -10416,12 +10471,12 @@ Details: %1</source>
         <translation>自动缩放图表：</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+20"/>
         <source>Curves color sequence:</source>
         <translation>曲线配色顺序：</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+20"/>
         <source>Automatic re-runs a changed marker rule on its own, at the reload rate below. Manual only flags it as needing a refresh, reachable from the dataset&apos;s &quot;Refresh derived&quot; action.</source>
         <translation>自动模式按下方的重新加载频率自动重新运行已更改的标记规则。手动模式仅将其标记为需要刷新，可通过数据集的“刷新派生标记”操作进行刷新。</translation>
     </message>
@@ -10431,7 +10486,7 @@ Details: %1</source>
         <translation>派生标记：</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+20"/>
         <location line="+16"/>
         <source>How often Automatic mode is allowed to re-run a changed marker rule.</source>
         <translation>自动模式重新运行已更改标记规则的最高频率。</translation>
@@ -10447,7 +10502,7 @@ Details: %1</source>
         <translation> Hz</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+10"/>
         <source>Time zone of the clock times shown while the date-time toggle (bottom left) is on.</source>
         <translation>启用左下角的日期时间开关时，时钟时间所使用的时区。</translation>
     </message>
@@ -10462,22 +10517,47 @@ Details: %1</source>
         <translation>即将推出</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+82"/>
+        <source>Add robot package folder</source>
+        <translation>添加机器人软件包文件夹</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Remove robot package folder</source>
+        <translation>移除机器人软件包文件夹</translation>
+    </message>
+    <message>
+        <location line="+44"/>
         <source>Local folders with custom plugins:</source>
         <translation>自定义插件的本地文件夹：</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <location line="+20"/>
+        <source>Add plugin folder</source>
+        <translation>添加插件文件夹</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Remove plugin folder</source>
+        <translation>移除插件文件夹</translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>List of default folders (in order of precedence):</source>
         <translation>默认文件夹列表（按优先级排列）：</translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+15"/>
         <source>Marketplace registry URL:</source>
         <translation>扩展清单 URL：</translation>
     </message>
     <message>
-        <location line="+74"/>
+        <location line="+32"/>
+        <source>Custom registry URL</source>
+        <translation>自定义扩展清单 URL</translation>
+    </message>
+    <message>
+        <location line="+48"/>
         <source>Every Record press creates one folder here holding one standard MCAP file per recorded source. Recordings capture the raw messages of the topics each stream is subscribed to; sources that write decoded samples directly (no message format) are not recorded.</source>
         <translation>每次点击录制都会在此创建一个文件夹，为每个参与录制的数据源保存一个标准 MCAP 文件。录制内容为各数据流已订阅话题的原始消息；直接写入解码后样本的数据源（无消息格式）不会参与录制。</translation>
     </message>
@@ -10492,7 +10572,7 @@ Details: %1</source>
         <translation>默认：应用数据文件夹 / recordings</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+21"/>
         <location line="+16"/>
         <source>Memory EACH recorded source may hold in flight. Once a source fills it, that source drops its largest queued messages rather than holding on to them. Recording several sources can hold this much for each of them.</source>
         <translation>每个录制数据源允许占用的待写入内存。某个数据源用满配额后，会丢弃其队列中最大的消息。录制多个数据源时，每个数据源均可分别占用此额度。</translation>
@@ -10508,7 +10588,7 @@ Details: %1</source>
         <translation>每次录制为每个数据源保存一个 MCAP 文件。录制不会降低数据流速度。将鼠标悬停在设置上可查看详情。</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+13"/>
         <source>Local copies of cloud downloads, so a saved layout can restore them instantly and offline. Disposable: a missing entry is simply re-downloaded. A new folder takes effect the next time PlotJuggler starts.</source>
         <translation>保存云端下载的本地副本，让已保存的布局能够快速离线恢复。缓存可随时清理，缺失的条目会重新下载。新的文件夹设置将在下次启动 PlotJuggler 时生效。</translation>
     </message>
@@ -10523,7 +10603,7 @@ Details: %1</source>
         <translation>默认：应用数据文件夹 / source_cache</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+21"/>
         <source>Disk space the source cache may occupy. Oldest artifacts are removed first when the budget is exceeded; artifacts a loaded dataset still reads are never removed. A new budget takes effect the next time PlotJuggler starts.</source>
         <translation>数据源缓存可占用的磁盘空间。超出配额时优先移除最旧的文件；已加载数据集仍在读取的文件不会被移除。新的配额将在下次启动 PlotJuggler 时生效。</translation>
     </message>
@@ -10538,7 +10618,7 @@ Details: %1</source>
         <translation>数据源缓存可占用的磁盘空间。超出配额时优先移除最旧的文件；已加载数据集仍在读取的文件不会被移除。</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+19"/>
         <location line="+16"/>
         <source>When on, each cloud download is also saved into the source cache so a saved layout can restore it offline. Applies immediately; turning it off never removes existing cached copies, and they keep restoring.</source>
         <translation>启用后，每次云端下载都会同时写入数据源缓存，以便已保存的布局离线恢复。立即生效；关闭此选项不会移除已有缓存，已有缓存仍可用于恢复。</translation>
@@ -10564,12 +10644,12 @@ Details: %1</source>
         <translation>确定</translation>
     </message>
     <message>
-        <location line="-400"/>
+        <location line="-429"/>
         <source>Add your ROS workspace or any folder that holds robot packages: packages are found in its subfolders. The folders in $ROS_PACKAGE_PATH and $AMENT_PREFIX_PATH, and /opt/ros/&lt;distro&gt;/share, are searched too.</source>
         <translation>添加 ROS 工作空间或任一包含机器人软件包的文件夹：程序会在其子文件夹中查找软件包，也会搜索 $ROS_PACKAGE_PATH、$AMENT_PREFIX_PATH 指定的文件夹及 /opt/ros/&lt;distro&gt;/share。</translation>
     </message>
     <message>
-        <location line="-31"/>
+        <location line="-39"/>
         <source>Folders searched for robot packages (package://):</source>
         <translation>搜索机器人软件包的文件夹（package://）：</translation>
     </message>
@@ -10966,9 +11046,24 @@ Details: %1</source>
         <translation>第三方许可条款</translation>
     </message>
     <message>
-        <location filename="../../pj_scene3D/widgets/src/layers/robot_model_layer.cpp" line="+278"/>
+        <location filename="../../pj_scene3D/widgets/src/layers/robot_model_layer.cpp" line="+269"/>
         <source>remote fetch is disabled</source>
         <translation>远程获取已禁用</translation>
+    </message>
+    <message>
+        <location filename="../../pj_plotting/widget/src/TabbedPlotWidget.cpp" line="-640"/>
+        <source>Tab name</source>
+        <translation>标签页名称</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Close tab</source>
+        <translation>关闭标签页</translation>
+    </message>
+    <message>
+        <location line="+192"/>
+        <source>Add tab</source>
+        <translation>添加标签页</translation>
     </message>
 </context>
 <context>
@@ -11100,7 +11195,12 @@ Details: %1</source>
         <translation>将时间显示为时钟时间（HH:mm:ss），而非秒数</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+16"/>
+        <source>Current time</source>
+        <translation>当前时间</translation>
+    </message>
+    <message>
+        <location line="+72"/>
         <source>Loop</source>
         <translation>循环</translation>
     </message>
@@ -11110,7 +11210,12 @@ Details: %1</source>
         <translation>开始或停止回放（空格键）</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+16"/>
+        <source>Playback position</source>
+        <translation>播放位置</translation>
+    </message>
+    <message>
+        <location line="+63"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
@@ -11133,7 +11238,12 @@ Details: %1</source>
 <context>
     <name>TitleBar</name>
     <message>
-        <location filename="../src/TitleBar.ui" line="+136"/>
+        <location filename="../src/TitleBar.ui" line="+51"/>
+        <source>PlotJuggler</source>
+        <translation>PlotJuggler</translation>
+    </message>
+    <message>
+        <location line="+88"/>
         <source>UPDATE</source>
         <translation>更新</translation>
     </message>
@@ -11826,7 +11936,7 @@ Details: %1</source>
         <translation>此跳转时间窗口内的占据栅格更新超出 %1 MiB 上限</translation>
     </message>
     <message>
-        <location line="+158"/>
+        <location line="+164"/>
         <source>Layer needs %1 occupancy cells; only %2 remain in this view&apos;s budget</source>
         <translation>图层需要 %1 个占据栅格单元格；此视图的剩余配额仅为 %2 个</translation>
     </message>
@@ -12059,7 +12169,17 @@ Details: %1</source>
         <translation>仅显示 X 轴箭头：</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+12"/>
+        <source>Override color</source>
+        <translation>自定义颜色</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Color</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>Override color:</source>
         <translation>自定义颜色：</translation>
     </message>
@@ -12183,7 +12303,7 @@ Details: %1</source>
         <translation>网格资源解析</translation>
     </message>
     <message>
-        <location line="+362"/>
+        <location line="+364"/>
         <source>Select the local URDF again; browser layouts cannot retain host-file access</source>
         <translation>请重新选择本地 URDF；浏览器布局无法保留对本机文件的访问权限</translation>
     </message>
@@ -12193,7 +12313,7 @@ Details: %1</source>
         <translation>浏览器仅支持使用 http(s) 的 URDF URL</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+71"/>
         <source>robot_description exceeds the %1 MiB limit</source>
         <translation>robot_description 超出 %1 MiB 上限</translation>
     </message>
@@ -12239,7 +12359,7 @@ Details: %1</source>
         </translation>
     </message>
     <message>
-        <location line="-596"/>
+        <location line="-597"/>
         <source>Open URDF</source>
         <translation>打开 URDF</translation>
     </message>
@@ -12250,12 +12370,12 @@ Details: %1</source>
     </message>
     <message>
         <location line="+84"/>
-        <location line="+262"/>
+        <location line="+263"/>
         <source>No parser for %1</source>
         <translation>没有适用于 %1 的解析器</translation>
     </message>
     <message>
-        <location line="-36"/>
+        <location line="-35"/>
         <source>Fetching %1</source>
         <translation>正在获取 %1</translation>
     </message>
@@ -12270,7 +12390,7 @@ Details: %1</source>
         <translation>读取 URDF 失败：%1</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+58"/>
         <source>Waiting for %1...</source>
         <translation>正在等待 %1…</translation>
     </message>
@@ -12304,7 +12424,7 @@ Details: %1</source>
         </translation>
     </message>
     <message>
-        <location line="-645"/>
+        <location line="-646"/>
         <source>Package &apos;%1&apos; not found under &apos;%2&apos; - expected a folder named &apos;%1&apos;</source>
         <translation>在“%2”下找不到软件包“%1”：应有名为“%1”的文件夹</translation>
     </message>
@@ -12314,7 +12434,7 @@ Details: %1</source>
         <translation>选择工作空间或包含机器人软件包的文件夹</translation>
     </message>
     <message numerus="yes">
-        <location line="+543"/>
+        <location line="+544"/>
         <source>  •  %n mesh file(s) on other origins blocked: enable pj_scene3d/allow_remote_model_fetch to allow</source>
         <translation>
             <numerusform>  •  已拦截 %n 个来自其他源的网格文件；启用 pj_scene3d/allow_remote_model_fetch 可放行</numerusform>
@@ -12421,7 +12541,17 @@ Details: %1</source>
         <translation>不透明度：</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+12"/>
+        <source>Override color</source>
+        <translation>自定义颜色</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Color</source>
+        <translation>颜色</translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <source>Override color:</source>
         <translation>自定义颜色：</translation>
     </message>
@@ -12431,7 +12561,7 @@ Details: %1</source>
         <translation>线框：</translation>
     </message>
     <message>
-        <location line="-336"/>
+        <location line="-338"/>
         <source>cannot resolve the package:// reference</source>
         <translation>无法解析 package:// 引用</translation>
     </message>
@@ -12592,12 +12722,12 @@ Details: %1</source>
         <translation>Scene3D 无法使用 %1 渲染：无法创建其 %2</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+133"/>
         <source>A scene pipeline has no HDR variant on this GPU</source>
         <translation>此 GPU 上某个场景管线没有 HDR 变体</translation>
     </message>
     <message>
-        <location line="+274"/>
+        <location line="+275"/>
         <source>Could not allocate the shadow instance buffer</source>
         <translation>无法分配阴影实例缓冲区</translation>
     </message>
@@ -12816,7 +12946,7 @@ Details: %1</source>
         <translation>线宽（像素）：</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+54"/>
         <source>Past color:</source>
         <translation>过去轨迹颜色：</translation>
     </message>
@@ -12849,12 +12979,7 @@ Details: %1</source>
         <translation>URDF 材质引用超过浏览器字符串长度限制</translation>
     </message>
     <message>
-        <location line="+71"/>
-        <source>Unsupported format: xacro. Expand it with the arguments your launch file passes (`xacro robot.urdf.xacro name:=value &gt; robot.urdf`) and load the result, or record /robot_description: it holds the expanded robot.</source>
-        <translation>不支持 xacro 格式。请使用启动文件传给 xacro 的参数展开文件（`xacro robot.urdf.xacro name:=value &gt; robot.urdf`），然后加载生成的 URDF；也可录制 /robot_description，它包含已展开的机器人模型。</translation>
-    </message>
-    <message>
-        <location line="+10"/>
+        <location line="+119"/>
         <source>robot_description too large (%1 MiB, limit 32 MiB)</source>
         <translation>robot_description 过大（%1 MiB，上限为 32 MiB）</translation>
     </message>
@@ -12870,22 +12995,40 @@ Details: %1</source>
         <translation>解析错误：文档为空</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+10"/>
         <source>Format &apos;%1&apos; is not supported — only URDF</source>
         <translation>不支持格式“%1”，仅支持 URDF</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="-114"/>
+        <location line="+128"/>
         <source>URDF exceeds the browser material limit</source>
         <translation>URDF 超过浏览器材质数量限制</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-133"/>
+        <location line="+141"/>
         <source>URDF material name exceeds the browser string limit</source>
         <translation>URDF 材质名称超过浏览器字符串长度限制</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-86"/>
+        <source>Unsupported format: xacro (%1). Only a fully expanded URDF can be loaded: run `xacro robot.urdf.xacro name:=value &gt; robot.urdf` with the arguments your launch file passes. A recorded /robot_description normally holds the expanded robot.</source>
+        <extracomment>%1 describes the file suffix or the first xacro element. Keep the command and /robot_description verbatim.</extracomment>
+        <translation>不支持 xacro 格式（%1）。只能加载完全展开的 URDF。请使用启动文件传给 xacro 的参数运行 `xacro robot.urdf.xacro name:=value &gt; robot.urdf`。录制的 /robot_description 话题通常包含已展开的机器人模型。</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>the file name ends in .xacro</source>
+        <translation>文件名以 .xacro 结尾</translation>
+    </message>
+    <message>
+        <location line="+41"/>
+        <source>found &lt;%1&gt;</source>
+        <translation>发现 &lt;%1&gt;</translation>
+    </message>
+    <message>
+        <location line="+46"/>
         <source>URDF exceeds the browser link limit</source>
         <translation>URDF 超过浏览器连杆数量限制</translation>
     </message>
@@ -12896,7 +13039,7 @@ Details: %1</source>
     </message>
     <message>
         <location line="+13"/>
-        <location line="+18"/>
+        <location line="+21"/>
         <source>URDF exceeds the browser geometry limit</source>
         <translation>URDF 超过浏览器几何体数量限制</translation>
     </message>
@@ -12987,7 +13130,7 @@ Details: %1</source>
         <translation>无法打包体素栅格的字段布局</translation>
     </message>
     <message>
-        <location line="+87"/>
+        <location line="+92"/>
         <source>Layer needs %1 voxels; only %2 remain in this view&apos;s budget</source>
         <translation>图层需要 %1 个体素；此视图的剩余配额仅为 %2 个</translation>
     </message>

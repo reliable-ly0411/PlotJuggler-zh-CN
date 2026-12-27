@@ -73,9 +73,11 @@ resource; the dock (`Scene3DDockWidget`, an `IDataWidget` on `pj_scene_common`'s
   `object_topic_metadata.h`, `grid_geometry.h`, `marker_geometry.h`, `cube_mesh.h`, `ssao_kernel.h`, `layers/*.h`.
 - `widgets/rhi/`: the view, `rhi_scene_pass.h` (the pass vocabulary and frame contract), one class per family in
   `passes/`, shaders and committed `.qsb` packs in `shaders/`; the shared cube GLSL in `widgets/shaders/cube/`.
-- `widgets/testing/`: `SceneViewTestAccess`, the only way tests, benchmarks and browser probes read the view's
+- `widgets/testing/`: `SceneViewTestAccess`, the only way demos, tests, benchmarks and browser probes read the view's
   internals.
-- `demos/` (`PJ_BUILD_DEMOS`): point-cloud conversion and topology benchmarks, the line clip's GPU cost
+- `demos/` (`PJ_BUILD_DEMOS`): `scene3d_mesh_viewer` for interactive and batch URDF and point-cloud comparisons
+  (see “Rendering effects and comparison viewer” in [ARCHITECTURE.md](docs/ARCHITECTURE.md)), point-cloud conversion and topology
+  benchmarks, the line clip's GPU cost
   (`line_clip_rhi_benchmark`). `wasm_probe/`: an opt-in browser
   capability probe, not product code.
 - `THIRDPARTY.md`: licences of derived GLSL; a derived shader snippet names its source in a header comment.
@@ -99,8 +101,8 @@ Never mix hooked and plain sources in one runner: the hook macro changes public 
   '^(pj_scene3d_|pointcloud_golden_test\.|scene3d_rhi_|scene3d_frame_benchmark\.|scene3d_shader_constants_test)'
 ```
 
-The QRhi runners self-skip without a display: add `--display` (a private Xvfb, serial, never `-j`) to run them; `-R '^pj_scene3d_'` selects only the headless runners. Keep this module's docs in
-step with any behaviour change.
+On Linux, `--display` uses a private Xvfb. Run display tests serially (never `-j`) because overlapping windows
+stall presentation.
 
 ## Diagnostic localization
 
@@ -108,9 +110,9 @@ URDF parsing, mesh-loading and GPU-limit status templates use Qt translations.
 Model names, paths, XML tokens and third-party exception details remain verbatim;
 translations do not change model validation or the stored data.
 
-`--display` runs a private Xvfb, serially (never `-j`: overlapping windows stall presentation).
-
 ## Docs
+
+Keep this module's docs in step with any behaviour change.
 
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): behaviour contracts, the renderer (passes, frame contract,
   pipeline registry, quality stages, shadows, caches, failure state, lifecycle, WebAssembly), the layers, cameras,

@@ -82,7 +82,9 @@ void sizeTrailingButton(QToolButton* button) {
 // One [label | field | trailing] row. A real grid column, not an in-cell spacer, keeps fields and trailing buttons
 // aligned across rows. `trailing` may be null.
 void addGridRow(QGridLayout* grid, int& row, const QString& label, QWidget* field, QWidget* trailing = nullptr) {
-  grid->addWidget(new QLabel(label + u":"_s), row, 0);
+  auto* name = new QLabel(label + u":"_s);
+  name->setBuddy(field);
+  grid->addWidget(name, row, 0);
   grid->addWidget(field, row, 1);
   if (trailing != nullptr) {
     grid->addWidget(trailing, row, 2);
@@ -917,6 +919,16 @@ void Scene3DConfigPanel::addRobotRow(uint32_t topic_id_value, const QString& lab
           robot, &pj::scene3d::RobotModelLayer::statusTextChanged, name, [name, tooltip](const QString& status_text) {
             name->setToolTip(status_text.isEmpty() ? tooltip : status_text);
           });
+      // The stylesheets colour a `pjStatus` name like a topic row's warning, so the mark follows a theme switch.
+      const auto mark = [name](bool warn) {
+        name->setProperty("pjStatus", warn ? QVariant(u"warning"_s) : QVariant());
+        name->style()->unpolish(name);  // a dynamic-property change does not re-apply QSS by itself
+        name->style()->polish(name);
+      };
+      mark(!robot->warning().isEmpty());
+      connect(robot, &pj::scene3d::Scene3DLayer::statusWarningChanged, name, [mark, robot]() {
+        mark(!robot->warning().isEmpty());
+      });
     }
   }
 }

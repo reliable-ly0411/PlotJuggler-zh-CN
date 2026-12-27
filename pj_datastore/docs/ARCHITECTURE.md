@@ -50,6 +50,13 @@ rows in one chunk builder per topic and commits them with `DataWriter::commitRow
   the builders after it hold whole chunks, sealed in the writer and committed as they are. `commitChunks(flushAll())`
   is the other path: one chunk per builder, stored as given.
 
+- **A row in progress stays writable.** `commitRows()` commits batches already set aside but defers the entire
+  builder that holds the unfinished row. `flush()` and `flushAll()` return pending batches as chunks and seal any
+  completed rows in that builder. They keep the active row's timestamp, values and unset columns for `finishRow()`.
+  Only a mid-row flush rebuilds the completed prefix. Untouched columns keep their statistics. For columns written
+  in the active row, the writer rescans the prefix, skipping nulls when counting value runs. Numeric extrema include
+  infinities and exclude NaNs. With no ordered values, both extrema are absent.
+
 - Rows arrive one at a time (columns not set become null) or as column batches; Arrow C streams go through
   `arrow_import` into the batch path. The two forms must not mix within a row.
 - **Columns appear at any time.** This is the normal case: variable-length sequences flatten to `data[0]`, `data[1]`,
@@ -230,14 +237,6 @@ between.
 
 ## Derived series (IncrementalEngine)
 
-**`DataWriter`** — High-level write facade bound to a `DataEngine`. Manages one `TopicChunkBuilder` and a pending chunk list per topic. Key operations:
-- `registerTopic()` / `registerScalarSeries()` — topic creation
-- `ensureColumn()` — dynamic column addition for schemaless topics. Rejects if a row is in progress (for new columns only). Seals any pending builder before modifying column layout.
-- `expandArray()` — variable-length array expansion. Seals current builder, adds new `ColumnDescriptor`s, updates `TopicStorage`. Clamps to `array_expansion_limit`.
-- `appendColumns()` — bulk ingest with auto-chunking: splits batches that exceed `max_chunk_rows`, calling `appendTimestamps` / `appendColumn` / `finishBulkAppend` / `autoSeal` per sub-batch.
-- `flush()` / `flushAll()` — returns auto-sealed chunks and seals completed rows for `commitChunks()`. An in-progress row is retained with its timestamp, values and unset columns so it can still be finished. Only this mid-row flush path rebuilds the completed prefix to exclude unfinished values and column statistics; ordinary flushes seal directly. Untouched columns retain their statistics. For columns written in the active row, the completed prefix is rescanned: nulls do not form value runs, numeric extrema include infinities and exclude NaNs (no ordered values means absent extrema).
-- `autoSeal()` — called when builder is full (`rowCount >= max_chunk_rows`). Seals builder, moves chunk to `pending_chunks_`.
-
 `IncrementalEngine` runs a graph of transforms over engine topics and writes their outputs as engine topics. A SISO
 node maps one single-column input to one output; a MIMO node maps N single-column inputs to M outputs and fires by
 its operator's `JoinPolicy`: where every input has a sample at exactly the same timestamp (`kExact`, the default), or
@@ -413,7 +412,8 @@ and parser object write, and toolbox object read.
   and the curves bound to it; different metadata is an error.
 - The store owns a lazy push's `fetch_ctx` only once the push succeeds, and then destroys it exactly once, when the
   entry is dropped; a rejected push leaves it with the plugin. Calls into one context are serialized, because the ABI
-  keeps the returned buffer valid only until the next call.
+  keeps the returned buffer valid only until the next call. The fetch and destroy functions are plugin code, so each
+  entry also holds the library keepalive its write host was built with, if any, and releases it after the destroy.
 - A toolbox object read returns an owning handle per entry, valid until the plugin releases it even if the store drops
   the entry.
 

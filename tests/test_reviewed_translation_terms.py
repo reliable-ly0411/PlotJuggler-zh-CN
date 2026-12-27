@@ -68,6 +68,48 @@ class ReviewedTranslationTermsTest(unittest.TestCase):
                 self.assertEqual(messages[context, source, '', False].findtext('translation'), expected)
                 self.assertFalse(check_translation(source, expected))
 
+    def test_accessible_names_match_controls_and_visible_labels(self):
+        for locale, frame, camera, time, position in (
+                ('zh_CN', '固定坐标系', '相机模式', '当前时间', '播放位置'),
+                ('zh_TW', '固定座標系', '相機模式', '目前時間', '播放位置')):
+            path = ROOT / f'pj_app/translations/plotjuggler4_{locale}.ts'
+            messages = catalog_messages(ET.parse(path).getroot())
+
+            def translated(context, source):
+                return messages[context, source, '', False].findtext('translation')
+
+            # Camera model selects Orbit, Fly, etc. The timeline edit and scrubber have distinct names.
+            for context, source, expected in (
+                    ('PJ::Scene3DDockWidget', 'Fixed frame', frame),
+                    ('PJ::Scene3DDockWidget', 'Camera model', camera),
+                    ('TimelineWidget', 'Current time', time),
+                    ('TimelineWidget', 'Playback position', position),
+                    ('QObject', 'Close tab', translated('QObject', 'Close Tab')),
+                    ('PJ::Search', 'Filter', translated('PJ::Search', 'Filter...').rstrip('…'))):
+                with self.subTest(locale=locale, context=context, source=source):
+                    self.assertEqual(translated(context, source), expected)
+            for layer in ('PosesInFrameLayer', 'SceneEntitiesLayer'):
+                context = f'pj::scene3d::{layer}'
+                with self.subTest(locale=locale, context=context):
+                    self.assertEqual(translated(context, 'Override color'),
+                                     translated(context, 'Override color:').rstrip('：'))
+
+    def test_xacro_diagnostic_preserves_command_topic_and_reason(self):
+        command = '`xacro robot.urdf.xacro name:=value > robot.urdf`'
+        source = ('Unsupported format: xacro (%1). Only a fully expanded URDF can be loaded: run '
+                  f'{command} with the arguments your launch file passes. A recorded /robot_description '
+                  'normally holds the expanded robot.')
+        for locale in ('zh_CN', 'zh_TW'):
+            path = ROOT / f'pj_app/translations/plotjuggler4_{locale}.ts'
+            messages = catalog_messages(ET.parse(path).getroot())
+            for key, tokens in ((source, ('%1', command, '/robot_description', 'URDF')),
+                                ('the file name ends in .xacro', ('.xacro',)),
+                                ('found <%1>', ('<%1>',))):
+                with self.subTest(locale=locale, source=key):
+                    text = messages['pj::scene3d::UrdfParser', key, '', False].findtext('translation')
+                    for token in tokens:
+                        self.assertEqual(text.count(token), 1, token)
+
     def test_marketplace_registry_is_an_extension_catalog(self):
         for locale, word in (('zh_CN', '扩展清单'), ('zh_TW', '擴充功能清單')):
             catalog = ET.parse(ROOT / f'pj_app/translations/plotjuggler4_{locale}.ts').getroot()

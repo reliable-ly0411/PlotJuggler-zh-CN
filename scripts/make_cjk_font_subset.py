@@ -121,7 +121,8 @@ def main() -> int:
     from fontTools import subset
 
     punctuation = ''.join(map(chr, range(0x3000, 0x3040))) + ''.join(map(chr, range(0xFF00, 0xFFF0))) + '“”‘’…—·'
-    text = set(catalog_text() + gb2312_level1() + punctuation + '中文简体繁體')
+    # Keep 紅 for user file and series names supported in earlier browser builds.
+    text = set(catalog_text() + gb2312_level1() + punctuation + '中文简体繁體紅')
     # Latin comes from the bundled PlotJuggler Sans, first in the family list.
     text = ''.join(sorted(c for c in text if ord(c) > 0x7F))
     options = subset.Options()

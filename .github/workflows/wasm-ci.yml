@@ -1,8 +1,5 @@
-# WebAssembly platform check: nightly on the default branch (skipped when it has
-# not moved), on PRs that touch the browser build itself, and on demand from the
-# Actions tab (or `gh workflow run "WASM CI" --ref <branch>`) before merging a
-# risky shared-code change or cutting a release. Two configurations of the same
-# sources prove the advertised feature matrix:
+# Manual, non-publishing WebAssembly check. Both configurations share one
+# Depot runner and one compiler cache, and build in sequence.
 #
 #   1. Production — the shipped defaults (Scene2D/Scene3D and browser Python
 #      ON), probes OFF: the app must configure, build, package deterministically
@@ -18,14 +15,11 @@
 #      It is packaged twice: without presets (deploy/, every spec) and with the
 #      samples (deploy-presets/, which presets.spec.js serves itself and whose
 #      deployed files the deployment contract checks).
-#
-# The fork keeps this workflow manual and non-publishing.
+
 name: WASM CI
 
 on:
   workflow_dispatch:
-  # Wasm breakage is invisible to the standard PR checks (native CI stays green
-  # The fork runs the browser build and tests on manual dispatch.
 
 concurrency:
   group: wasm-ci-${{ github.ref }}
@@ -40,14 +34,11 @@ jobs:
 
   wasm:
     needs: changed
-    # !cancelled(): on PR and manual runs the gate is skipped, which would
-    # otherwise skip this job too. Drafts wait: marking one ready runs it.
+    # The scheduled gate is skipped on manual runs. Keep this job eligible.
     if: >-
       ${{ !cancelled() && !github.event.pull_request.draft &&
       (github.event_name != 'schedule' || needs.changed.outputs.changed == 'true') }}
     runs-on: depot-ubuntu-22.04-4
-    # Generous first-run ceiling (cold Qt+emsdk+ccache); warm runs are expected
-    # in the 20-30 minute band. Tighten once real timings accumulate.
     timeout-minutes: 120
     steps:
       - name: Use HTTPS for github.com submodules
@@ -128,21 +119,19 @@ jobs:
           .emsdk/emsdk activate "${PJ_EMSCRIPTEN_VERSION}"
 
       - name: Restore WebAssembly compiler cache
-        # restore/save split rather than actions/cache: the implicit post-job
-        # save fires on every run and the SHA-keyed entry is never an exact
-        # hit, so each run persisted a new blob of up to max_size (4 G below)
-        # into billed Depot Cache storage. See linux-ci.yml's "Save ccache".
+        # Separate restore and save to limit writes to billed Depot Cache storage.
+        # em++ is a launcher whose contents can stay the same across SDK versions.
         id: ccache_restore
         uses: actions/cache/restore@v5
         with:
           path: ~/.cache/ccache
-          key: ccache-wasm-ci-${{ github.sha }}
+          key: ccache-wasm-ci-emsdk-${{ steps.versions.outputs.emscripten }}-combined-${{ github.sha }}
           restore-keys: |
-            ccache-wasm-ci-
+            ccache-wasm-ci-emsdk-${{ steps.versions.outputs.emscripten }}-combined-
 
       - name: Configure compiler cache
         run: |
-          ccache --set-config=max_size=4G
+          ccache --set-config=max_size=200M
           ccache --set-config=compression=true
           ccache --set-config=compiler_check=content
           ccache --set-config=hash_dir=false
@@ -158,14 +147,20 @@ jobs:
           path: ~/.cache/pj-wasm-cpython
           key: wasm-cpython-${{ hashFiles('cmake/PjWasmPython.cmake', 'cmake/wasm_python/**') }}-emsdk-${{ steps.versions.outputs.emscripten }}
 
+      - name: Build Emscripten's zlib port
+        # Scene2D's find_package(ZLIB 1.3.1 EXACT) resolves against Emscripten's
+        # lazily materialized sysroot zlib port; build it before configuring.
+        shell: bash
+        run: |
+          set -euo pipefail
+          source .emsdk/emsdk_env.sh >/dev/null
+          embuilder build zlib
+
       - name: Build production package (shipped defaults, probes off)
         shell: bash
         run: |
           set -euo pipefail
           source .emsdk/emsdk_env.sh >/dev/null
-          # Scene2D's find_package(ZLIB 1.3.1 EXACT) resolves against Emscripten's
-          # lazily materialized sysroot zlib port; build it before configuring.
-          embuilder build zlib
           cmake -S . -B build-wasm-prod -G Ninja \
             -DCMAKE_TOOLCHAIN_FILE="${PWD}/.qt-wasm/${PJ_QT_VERSION}/wasm_multithread/lib/cmake/Qt6/qt.toolchain.cmake" \
             -DQT_HOST_PATH="${PWD}/.qt-wasm/${PJ_QT_VERSION}/gcc_64" \
@@ -236,21 +231,19 @@ jobs:
             -DPJ_WASM_PYTHON_CACHE_DIR="${HOME}/.cache/pj-wasm-cpython"
           cmake --build build-wasm-probe \
             --target pj_app pj_scene3d_wasm_capability_probe --parallel 4
-          ccache --show-stats
+
+      - name: Compiler cache statistics
+        if: always() && steps.ccache_restore.outcome == 'success'
+        run: ccache --show-stats
 
       - name: Save WebAssembly compiler cache
-        # Re-seed only when the restore found nothing at all. This workflow has
-        # no push trigger, so a push-only gate would let the cache decay to
-        # permanently cold; conversely saving every run persisted a fresh blob
-        # of up to 4 G into billed Depot Cache storage. Cold-only bounds it to
-        # roughly one blob per Depot retention period while staying
-        # self-healing: whichever run finds an empty cache repopulates it.
-        # always(): the browser suites below are irrelevant to object validity.
-        if: always() && steps.ccache_restore.outputs.cache-matched-key == ''
+        # This fork has no nightly runs. Seed a cold cache only after a successful
+        # restore step and both builds. Exact and prefix hits need no new entry.
+        if: success() && steps.ccache_restore.outcome == 'success' && steps.ccache_restore.outputs.cache-matched-key == ''
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/ccache
-          key: ccache-wasm-ci-${{ github.sha }}
+          key: ccache-wasm-ci-emsdk-${{ steps.versions.outputs.emscripten }}-combined-${{ github.sha }}
 
       - name: Retained Scene3D capability probe (Chromium)
         shell: bash

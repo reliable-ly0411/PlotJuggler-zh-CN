@@ -16,6 +16,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QComboBox>
+#include <QCursor>
 #include <QDockWidget>
 #include <QGroupBox>
 #include <QHeaderView>
@@ -26,6 +27,7 @@
 #include <QMenu>
 #include <QMenuBar>
 #include <QPlainTextEdit>
+#include <QRegularExpression>
 #include <QScrollBar>
 #include <QStyleHints>
 #include <QTabBar>
@@ -113,14 +115,20 @@ QString ownName(const QWidget* w) {
   return name.startsWith(u"qt_"_s) ? QString() : name;
 }
 
+/// The label `text` shows: without its mnemonic markers, "&&" as the '&' it stands for. Some platform themes add
+/// markers ("&OK"), so a script reads the same everywhere.
+QString withoutMnemonics(const QString& text) {
+  static const QRegularExpression marker(u"&(.|$)"_s, QRegularExpression::DotMatchesEverythingOption);
+  return QString(text).replace(marker, u"\\1"_s);
+}
+
 /// What the user reads on `w`.
 QString shownText(QWidget* w) {
   if (w->isWindow() || qobject_cast<QDockWidget*>(w) != nullptr) {
     return w->windowTitle().remove(u"[*]"_s);
   }
   if (auto* button = qobject_cast<QAbstractButton*>(w)) {
-    // Without mnemonic markers, which some platform themes add ("&OK"): a script reads the same everywhere.
-    return button->text().isEmpty() ? button->toolTip() : QString(button->text()).remove(u'&');
+    return button->text().isEmpty() ? button->toolTip() : withoutMnemonics(button->text());
   }
   if (auto* label = qobject_cast<QLabel*>(w)) {
     return label->text();
@@ -189,9 +197,8 @@ std::string flagList(const std::vector<std::string>& flags) {
   return out + ")";
 }
 
-/// A menu action's text without its mnemonic markers.
 QString actionText(const QAction* action) {
-  return action->text().remove(u'&');
+  return withoutMnemonics(action->text());
 }
 
 Qt::KeyboardModifiers parseModifiers(const std::string& text) {
@@ -745,6 +752,10 @@ json UiDriver::drag(const json& args) {
     mouse(stamp + step, along(double(step) / kDragSteps), button, Qt::NoButton, QEvent::MouseMove, mods);
   }
   mouse(stamp + kDragSteps, along(1.0), Qt::NoButton, button, QEvent::MouseButtonRelease, mods);
+  // The docking library looks for the drop target under QCursor::pos(), which queued input does not move. Only after
+  // the whole drag is queued: the window system reports this move with no button down, and that report would end the
+  // drag if it arrived before the release.
+  QCursor::setPos(to_global.toPoint());
   return textResult(
       "dragged from " + at(from) + " to " + at(along(1.0)) + " of its window; the press landed on " + hit);
 }

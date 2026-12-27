@@ -1,7 +1,7 @@
 {
   "upstream_repository": "https://github.com/PlotJuggler/PlotJuggler",
   "upstream_branch": "main",
-  "upstream_commit": "f4532d08bfacf78af5490265890ca76c5f8f5b11",
+  "upstream_commit": "b15104fc1e663c7dc1a7a88a348e5f1d359b4011",
   "upstream_version_file": "versions.env",
   "baseline_recorded_utc": "2026-12-27",
   "localization_source_repository": "https://github.com/reliable-ly0411/PlotJuggler-zh-CN",
@@ -10,7 +10,7 @@
   "port_strategy": "Module-level port, preserving English source strings and independent plugin licensing; no merge of PJ3 history.",
   "stable_branch": "zh-CN-4.x",
   "development_branch": "zh-CN-4.x-dev",
-  "status": "prerelease",
+  "status": "development",
   "ardupilot_plugin": {
     "upstream_repository": "https://github.com/ArduPilot/plotjuggler-apbin-plugins",
     "upstream_branch": "main",
@@ -34,7 +34,8 @@
     "tag_object": "adbbc22b7fabb984e2fb45745ccbbef8997a17c7",
     "commit": "f4532d08bfacf78af5490265890ca76c5f8f5b11",
     "url": "https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3",
-    "body_sha256_lf": "fb9ee092530092eff7acc63fd8eb3970628bbaf39180ef06e1406234b44556a1"
+    "body_sha256_lf": "fb9ee092530092eff7acc63fd8eb3970628bbaf39180ef06e1406234b44556a1",
+    "relationship": "Most recent official release. Development includes the subsequent main commits listed in latest_sync."
   },
   "csv_path_fix": {
     "repository": "https://github.com/PlotJuggler/pj-official-plugins.git",
@@ -58,10 +59,10 @@
   },
   "host_sdk_version": "1.2.0",
   "qt_version": "6.12.0",
-  "previous_upstream_commit": "023325d8ded68731916dec9e0e25bc0080b4b5ba",
+  "previous_upstream_commit": "f4532d08bfacf78af5490265890ca76c5f8f5b11",
   "integration_parents": {
-    "development": "1068a8ce87d6cf21fc259643c6a86be276fb4453",
-    "upstream": "f4532d08bfacf78af5490265890ca76c5f8f5b11"
+    "development": "48da159facd1e080e756306031ee4d0e6107963b",
+    "upstream": "b15104fc1e663c7dc1a7a88a348e5f1d359b4011"
   },
   "published_localization_release": {
     "version": "4.0.0-zh.1.rc.4",
@@ -70,19 +71,31 @@
     "note": "Historical released package scope; not an acceptance claim for the new development snapshot."
   },
   "latest_sync": {
-    "previous_upstream_commit": "023325d8ded68731916dec9e0e25bc0080b4b5ba",
-    "development_parent": "1068a8ce87d6cf21fc259643c6a86be276fb4453",
+    "previous_upstream_commit": "f4532d08bfacf78af5490265890ca76c5f8f5b11",
+    "development_parent": "48da159facd1e080e756306031ee4d0e6107963b",
     "upstream_commits": [
-      "55256df7ba5bb7001f14a5fb6c08b429b7bb0cff",
-      "d382d304132aa8aec6ac0174fef03b6a9128e524",
-      "c6b380b34f0babaa80c6ffe450feb3bdb6400a93",
-      "783a0d3f8607acae5776043b26140c8e8571843d",
-      "fdf552f22036e9ad3d4306f00131dd3f072c1372",
-      "f4532d08bfacf78af5490265890ca76c5f8f5b11"
+      "8fd5d05cfc4d30968f8187758a889a205ac80610",
+      "3cb2671e0c8c474f2fab1cc04d597bdd1e4fbd98",
+      "217d71d389005410b2405a463a6dcd970fb53565",
+      "29bcb33c9ef4c81e29397d8d59a896642c941d38",
+      "5ff5ed05ccd4560cc02b1b3a15eddfbcc6b5f4e7",
+      "e687b32afe58e87557abe013e3f4683dab3c2b01",
+      "b2e8b145134612a476a7a160fc74101198928b74",
+      "d5bcd599b97d1b0a988b89f5620635fc7995afb7",
+      "6c1ae8e698c4b50940c8609ad9d680417341ef1c",
+      "1f775fa5fb4e2a31e3c9ad6c668b950c48bcdc2d",
+      "11e2e475f6d813e8e2ff42f32067a1baf7526c1f",
+      "9b3aed9b2b7fec4941bb2a9a2e31899cc066e139",
+      "178266979f73d76c004d235514000c1078bfa232",
+      "5851303aa83bad40393a64c000d92e8904d581eb",
+      "da8407615b6150a9bafb28e792c067e3467afae8",
+      "5929e91a0b65a4448b9d34e616af578b83c9c3e0",
+      "6e2e16efdc258988eb78f5becc5f31f4632acc41",
+      "b15104fc1e663c7dc1a7a88a348e5f1d359b4011"
     ],
-    "upstream_commit_count": 6,
-    "version": "4.2.3-zh.1.rc.1",
-    "status": "Localized release candidate based on the official 4.2.3 tag."
+    "upstream_commit_count": 18,
+    "version": "4.2.3-zh.2.dev.1",
+    "status": "Development snapshot only."
   },
   "forward_port_source": "0113492d7a7f96e486de1f9adcde6e43893ab630",
   "official_plugin_source_sync": {
@@ -113,16 +126,6 @@
   "upstream_tag": "4.2.3",
   "upstream_tag_object": "adbbc22b7fabb984e2fb45745ccbbef8997a17c7",
   "previous_localization_candidate": {
-    "version": "4.2.2-zh.1.rc.3",
-    "tag": "v4.2.2-zh.1.rc.3",
-    "development_base": "4c42836eb1b7c7c4ee789084947a6c8ca4bb8b59",
-    "previous_upstream_tag": "4.2.1",
-    "previous_upstream_commit": "a6889a2ff5c0c56b3cccb286cb1218a66829496d",
-    "previous_localized_release": "v4.2.1-zh.1.rc.2",
-    "deb": "4.2.2~zh.1~rc.3-1",
-    "ifw": "4.2.2.1.0.3"
-  },
-  "localization_candidate": {
     "version": "4.2.3-zh.1.rc.1",
     "tag": "v4.2.3-zh.1.rc.1",
     "development_base": "1068a8ce87d6cf21fc259643c6a86be276fb4453",
