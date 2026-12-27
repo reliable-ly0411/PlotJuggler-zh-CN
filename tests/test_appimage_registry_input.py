@@ -56,7 +56,7 @@ wget() {
 }
 mkdir -p "$APPDIR/usr"
 '''
-        place = source[source.index('# Fork-local payload is staged before sealing'):source.index('ARCH="${ARCH}" "./${AT}"')]
+        place = source[source.index('# Fork-local payload is staged before sealing'):source.index('# Seal localized distribution notices')]
         return subprocess.run(['bash', '-c', harness + func + '\ncollect_plugins_registry\n' + place, 'test',
                                str(ROOT), 'https://example.test/registry.json' if remote else str(self.registry),
                                str(self.root / 'AppDir'), str(self.registry), str(payload) if payload else '', *ids],

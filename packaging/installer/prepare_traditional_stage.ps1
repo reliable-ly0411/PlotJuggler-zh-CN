@@ -37,7 +37,7 @@ $catalogs = @(
   (Join-Path $root 'translations/ifw_zh_TW.ts'),
   (Join-Path $sourceMeta 'zh_TW.ts')
 )
-$expected = @(700,9)
+$expected = @(646,9)
 for ($i=0; $i -lt $catalogs.Count; ++$i) {
   [xml]$ts = Get-Content -LiteralPath $catalogs[$i] -Raw -Encoding UTF8
   $messages = @($ts.SelectNodes('/TS/context/message'))

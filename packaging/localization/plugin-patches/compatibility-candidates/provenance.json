@@ -61,7 +61,7 @@
     "widget_log/tests/log_core_test.cpp": "3df48c6b343525b9523873e079cdaf4670afe86cb2316a79c14f2400767209b3"
   },
   "wasm_adopted_upstream": {
-    "commit": "62a67ebba8efbdaceabfca86e08c81dcd5164d5b",
+    "commit": "bed43236d647ac7c26a1b44851fae5c92f859b91",
     "files_sha256": {
       "SDK_VERSION": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d",
       "cmake/PjWasmPlugin.cmake": "62eafe8b5dc6dda4cc8b22c4d60b8844d21a9fc37220c8cc01f7a2a84b6e33b4",

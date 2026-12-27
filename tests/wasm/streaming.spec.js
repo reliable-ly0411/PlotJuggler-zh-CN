@@ -310,9 +310,12 @@ test('dummy stream runs, plots, pauses, resumes, stops, and shuts down cleanly',
     box = await messageBox(page, screen, consoleMessages);
     return box.present;
   }, { timeout: 10000 }).toBe(true);
-  expect(box.title).toBe('Remove all datasets');
+  expect(box.title).toBe(tr('PJ::MainWindow', 'Remove all datasets'));
   expect(consoleMessages.filter(message => message.includes('Dummy streamer stopped')).length).toBe(stopsBefore);
-  await page.mouse.click(box.buttons.get('Remove all').x, box.buttons.get('Remove all').y);
+  const removeAll = tr('PJ::MainWindow', 'Remove all');
+  expect(box.buttons.has(removeAll)).toBe(true);
+  const button = box.buttons.get(removeAll);
+  await page.mouse.click(button.x, button.y);
   await expect.poll(
     () => consoleMessages.filter(message => message.includes('Dummy streamer stopped')).length,
     { timeout: 15000 },
@@ -388,7 +391,9 @@ test('a stream preset starts its saved streams with no dialog and binds their cu
     await expect.poll(() => count(messages, 'Dummy streamer started'), { timeout: 15000 }).toBe(started + 2);
     // Each curve waits for its own stream's topic, then draws it. Both streams publish dummy/sin_cos, so each title
     // names its stream.
-    const titles = [['dummy/sin_cos/sin [Dummy Streamer]'], ['dummy/sin_cos/cos [Dummy Streamer (2)]']];
+    const tr = await uiTranslations(page);
+    const dummyName = tr('PJ::BundledPluginMetadata', 'Dummy Streamer');
+    const titles = [[`dummy/sin_cos/sin [${dummyName}]`], [`dummy/sin_cos/cos [${dummyName} (2)]`]];
     await expect.poll(() => plotTitles(page, messages), { timeout: 30000 }).toEqual(titles);
     expect(await datasetCount(page, messages)).toBe(2);
     await page.evaluate(() => window.pjWasmReportLayoutDialogProbe());

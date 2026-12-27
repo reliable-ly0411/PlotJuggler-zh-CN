@@ -8,8 +8,8 @@
 `io.plotjuggler.application`。构建时可显式覆盖 `-NameSuffix`，默认值为 `-zh-CN`。
 
 从上游 4.2.2 起，图形安装程序检测到目标目录中的 `maintenancetool.exe` 时会禁用“下一步”。
-可选择其他空目录，或先通过 Windows 设置卸载旧版，也可运行旧目录中的维护工具并选择
-“移除所有组件”。等待卸载完成后重新运行安装程序。请勿在安装目录存放个人文件，卸载时会清空该目录。
+可选择其他空目录，或先运行旧目录中的 `maintenancetool.exe` 并选择“移除所有组件”，
+也可通过 Windows 设置卸载旧版。等待卸载完成后重新运行安装程序。请勿在安装目录存放个人文件，卸载时会清空该目录。
 若离开目录页时发现维护工具刚刚出现，安装程序会关闭。维护模式和命令行不经过此目录页。
 
 ## 选择语言
@@ -27,42 +27,36 @@
 确认成功后，独立的 PowerShell 进程最多等待 30 秒，在旧进程退出后用新语言参数重启同一安装程序，
 避免触发单实例锁。按钮会立即禁用以防重复点击。此过程不安装、不卸载、不接受许可协议，也不请求提升权限。
 
-构建器用选定 Qt 工具链的 `lrelease` 编译 700 条标准译文和组件译文，通过
+构建器用选定 Qt 工具链的 `lrelease` 编译 646 条标准译文和组件译文，通过
 `binarycreator -r` 嵌入向导和 Qt 对话框翻译资源。升级 IFW 后如新增标准字符串，需重新核对翻译。
 详见[词典来源和许可](translations/README.md)。
 
 ## IFW 工具获取与版本检测
 
-候选固定使用 Qt 官方 IFW 4.10.0 Windows x64 原始工具包：
-https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_410/qt.tools.ifw.410/4.10.0-0-202506090530ifw-win-x64.7z
+`versions.env` 指定 IFW 4.11 系列，汉化构建在 `.github/windows-native-kit/tool-pins.json`
+固定 [Qt 官方 Windows x64 工具 4.11.1](https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.1-0-202612021339ifw-win-x64.7z)。
+[仓库元数据](https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_411/Updates.xml)
+的组件名为 `qt.tools.ifw.411`。实际归档为 57,754,522 字节，
+[官方 SHA-256](https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.1-0-202612021339ifw-win-x64.7z.sha256)
+为 `f97a2911755d0d7022e12b1e87eafa130e4a22ab3bacbc49d47b314e89983b6f`。
 
-文件大小 54,561,536 字节，SHA-256：
-`bf460f2f60b858d9bfb6c709fc4687fd6967856984bd730711df2c4df9dd49f2`。
-`install_ifw.ps1` 必须先校验再解压。官方 `Updates.xml` 的组件名为
-`qt.tools.ifw.410`，不是 `.4100`。aqtinstall 3.3.0 的
-`list-tool windows desktop tools_ifw` 实测只列出旧目录中的 4.7，故此处不能
-直接使用该 aqt 命令获取 4.10。
+可将已验证的工具 `bin` 目录传给 `-IfwDir`。显式指定的工具不匹配时，构建立即停止。
+省略时依次查找 `.qt/Tools/QtInstallerFramework/4.11.1-pinned/bin`、Qt 工具目录中的
+`QtInstallerFramework/4.11/bin` 和 PATH。构建器先核对同一目录下
+`binarycreator.exe`、`installerbase.exe`、`repogen.exe` 的 SHA-256，
+再运行 `installerbase.exe --version` 校验版本。`binarycreator` 不支持 `--version`。
 
-`binarycreator` 不支持 `--version`。构建器调用其同目录的
-`installerbase.exe --version`，检查退出码后读取语义版本。IFW 4.10.0
-固定源码 `326d161c66eef5b02a54f01867bc593e0c5f41ac` 的
-`src/sdk/main.cpp` 在读取安装元数据前处理该选项，依次输出版本、构建日期、
-提交标识并成功退出；这不是安装或发布操作。共用构建器要求至少 4.10，
-自动获取的固定工具包则要求 `IFW Version: 4.10.0, built with Qt ...` 前缀。以上不替代 Windows 原生安装界面验收。
-
-构建器未指定 `-IfwDir` 且自动发现工具不存在、版本过旧或不能查询时，会调用
-`install_ifw.ps1` 获取以上固定官方工具包。下载、哈希、解压或版本检查任一失败即停止，
-不会继续使用旧版。默认放入 `.qt/Tools/QtInstallerFramework/4.10.0-pinned`，
-保留包内许可证；已有目标目录不会被覆盖。下载所需 `7z` 不存在也会明确失败。
-显式 `-IfwDir` 只从该目录读取工具，不从 PATH 或别处替代，也不自动下载；
-离线环境可以提前准备 IFW 4.10 或更新版本，并传入它的 `bin` 目录。
-此流程不修改旧发布工作流，不运行安装器 GUI。标准页真实加载、中英文重启与
-安装/维护行为仍需要 Windows 原生验收，参数和静态测试不代表界面通过。
+自动发现失败时，`install_ifw.ps1` 在解压前核对归档大小和哈希，需要 PATH 中的 `7z`。
+它核对 IFW 4.11.1 和[源码提交](https://code.qt.io/cgit/installer-framework/installer-framework.git/tag/?h=4.11.1)
+`00d280b12fc91b7f8f6bf5526d36c570aad4c66e` 后保留完整工具树，不覆盖已有目录。
+版本命令不会运行安装向导。默认使用 `--offline-only`，仅传入 `-UpdateUrl` 时使用
+`--hybrid` 以保留更新源。两种模式均用 `-r` 嵌入双语资源。实验性繁中只限单独的离线测试包。
+`-RepoOutDir` 生成的更新仓库与离线安装器及便携包须分别核对来源、许可和分发范围。
 
 ## Windows 资源与语言机制回归测试
 
 启用 `PJ_BUILD_TESTS` 时，`WindowsInstallerResourceContract` 使用已安装 Qt 的
-`lrelease` 与现有官方校验下载助手，实际运行 IFW 4.10 `binarycreator`。
+`lrelease` 与现有官方校验下载助手，实际运行 IFW 4.11.1 `binarycreator`。
 真实配置、标准/自定义中文词典与页面只配合明确标记的合成数据，生成临时离线
 fixture，断言 PE 及两份内嵌词典和独有资源标记。随后使用 Windows 平台启动此合成
 fixture，读取真实欢迎页控件及 QWizard 默认按钮文字，并通过实际语言按钮执行
@@ -79,22 +73,22 @@ fixture，读取真实欢迎页控件及 QWizard 默认按钮文字，并通过�
 此项必须以对应提交的 Windows CTest 结果为准；Linux 的 mock/解析检查不是执行证据。
 默认按钮文字来自 IFW 对真实 QWizard 的缓存，不宣称是截图或当前按钮的无障碍读数。
 合成机制测试不替代完整应用安装/升级、Explorer/快捷方式和人工视觉验收。
-API 依据为 QtIFW 4.10 的
-[PackageManagerGui](https://github.com/qtproject/installer-framework/blob/4.10/src/libs/installer/packagemanagergui.cpp)
-与 [GuiProxy](https://github.com/qtproject/installer-framework/blob/4.10/src/libs/installer/scriptengine.cpp)。
+API 依据为 QtIFW 4.11.1 的
+[PackageManagerGui](https://github.com/qtproject/installer-framework/blob/4.11.1/src/libs/installer/packagemanagergui.cpp)
+与 [GuiProxy](https://github.com/qtproject/installer-framework/blob/4.11.1/src/libs/installer/scriptengine.cpp)。
 
 Windows 原生验收还需检查双向重启、标准页与自定义页、返回和取消、维护模式，
 以及包含空格和单引号的路径。仅检查词典或运行 Linux 上的脚本测试无法确认这些界面行为。
 
 ## 组件信息与许可文件
 
-IFW 4.10.0 根据系统 `QLocale` 选择 `DisplayName` 和 `Description` 的
+IFW 4.11.1 根据系统 `QLocale` 选择 `DisplayName` 和 `Description` 的
 `xml:lang` 项，选择结果可能与向导的 `--lang` 不同。组件脚本在加载和
 `retranslateUi` 回调中使用 `PlotJugglerInstaller` 词典刷新这两项，包括维护模式。
 回调不依赖接收对象，英语和简体中文与 `package.xml` 对齐。原生重启测试检查两项显示值，
 并核对 `DesktopDir`、`StartMenuDir` 和 `ProductUUID` 在重启前后一致。实现见
-[`UpdatesInfoData::processLocalizedTag`](https://github.com/qtproject/installer-framework/blob/326d161c66eef5b02a54f01867bc593e0c5f41ac/src/libs/kdtools/updatesinfo.cpp)
-和 [`Component::setValue` / `updateModelData`](https://github.com/qtproject/installer-framework/blob/326d161c66eef5b02a54f01867bc593e0c5f41ac/src/libs/installer/component.cpp).
+[`UpdatesInfoData::processLocalizedTag`](https://github.com/qtproject/installer-framework/blob/00d280b12fc91b7f8f6bf5526d36c570aad4c66e/src/libs/kdtools/updatesinfo.cpp)
+和 [`Component::setValue` / `updateModelData`](https://github.com/qtproject/installer-framework/blob/00d280b12fc91b7f8f6bf5526d36c570aad4c66e/src/libs/installer/component.cpp).
 
 便携 ZIP 从 IFW 暂存目录的组件元数据复制 `license_mpl.txt` 和 `license_lgpl.txt`。
 直接提取 IFW 数据归档时，可能看到与元数据不同的历史 LGPL 文本，需分开核对。

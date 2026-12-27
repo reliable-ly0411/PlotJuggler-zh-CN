@@ -38,11 +38,17 @@
     },
     {
       "name": "ifw",
-      "version": "4.10.0",
-      "file": "ifw-4.10.0-win-x64.7z",
-      "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_410/qt.tools.ifw.410/4.10.0-0-202506090530ifw-win-x64.7z",
-      "sha256": "bf460f2f60b858d9bfb6c709fc4687fd6967856984bd730711df2c4df9dd49f2",
-      "source": "https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_410/qt.tools.ifw.410/"
+      "version": "4.11.1",
+      "file": "ifw-4.11.1-win-x64.7z",
+      "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.1-0-202612021339ifw-win-x64.7z",
+      "sha256": "f97a2911755d0d7022e12b1e87eafa130e4a22ab3bacbc49d47b314e89983b6f",
+      "source": "https://download.qt.io/online/qtsdkrepository/windows_x86/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.1-0-202612021339ifw-win-x64.7z.sha256",
+      "bytes": 57754522,
+      "executables": {
+        "binarycreator.exe": "e8ddacfa63de2062855fff9252a96c8d7928a06119d25db6461faed33efdf842",
+        "installerbase.exe": "f99b687a7dbf5910c5582c1cd4d8a1ccbbf4350421a39b2148c74becaab6b7bc",
+        "repogen.exe": "b3e4d9395d5b1bfe7f1dc0cfba5bfb4fdcc89eaf21b1149a661edb1da51a6849"
+      }
     }
   ]
 }

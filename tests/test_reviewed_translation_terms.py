@@ -32,6 +32,42 @@ class ReviewedTranslationTermsTest(unittest.TestCase):
                 for value in entry['translations']:
                     self.assertFalse(check_translation(entry['source'], value))
 
+    def test_stream_pause_keeps_receiving_data(self):
+        for locale, pause, resume in (
+                ('zh_CN', '暂停实时显示（继续接收数据）', '恢复实时显示'),
+                ('zh_TW', '暫停即時顯示（仍會接收資料）', '恢復即時顯示')):
+            path = ROOT / f'pj_app/translations/plotjuggler4_{locale}.ts'
+            messages = catalog_messages(ET.parse(path).getroot())
+            # Designer sets the initial tooltip; the controller restores it on resume.
+            for context, source, expected in (
+                    ('LeftPanel', 'Pause streaming', pause),
+                    ('PJ::LeftPanel', 'Pause streaming', pause),
+                    ('PJ::LeftPanel', 'Resume streaming', resume)):
+                with self.subTest(locale=locale, context=context, source=source):
+                    self.assertEqual(messages[context, source, '', False].findtext('translation'), expected)
+
+    def test_traditional_action_and_diagnostic_meanings(self):
+        path = ROOT / 'pj_app/translations/plotjuggler4_zh_TW.ts'
+        messages = catalog_messages(ET.parse(path).getroot())
+        refresh = '重新整理衍生標記'
+        hint = ('Automatic re-runs a changed marker rule on its own, at the reload rate below. Manual only flags '
+                'it as needing a refresh, reachable from the dataset\'s "Refresh derived" action.')
+        for context, source, expected in (
+                ('PJ::CurveListPanel', 'Refresh derived', refresh),
+                ('PreferencesContent', hint, '自動模式依下方的重新載入頻率自動重新執行已變更的標記規則。'
+                 f'手動模式僅將其標記為需要重新整理，可透過資料集的「{refresh}」操作進行重新整理。'),
+                ('PJ::SourcePromotionHost', 'promoted', '已轉為檔案資料來源'),
+                ('PJ::MainWindow', "Failed to publish the source-promotion service for '%1': %2",
+                 '無法為「%1」發佈資料來源轉換服務：%2'),
+                ('DatasetMergeActions', 'canonical %1', '%1（標準格式）'),
+                ('PJ::MainWindow', 'Show point in plot', '顯示游標所在資料點的數值'),
+                ('PJ::Scene3DConfigPanel', 'Meshes opacity', '模型網格不透明度'),
+                ('PJ::Scene3DConfigPanel', 'Show/hide visual meshes', '顯示或隱藏模型外觀網格'),
+                ('PJ::ExtensionManager', 'Not available for this platform (%1)', '此擴充功能不支援目前平台（%1）')):
+            with self.subTest(context=context, source=source):
+                self.assertEqual(messages[context, source, '', False].findtext('translation'), expected)
+                self.assertFalse(check_translation(source, expected))
+
     def test_marketplace_registry_is_an_extension_catalog(self):
         for locale, word in (('zh_CN', '扩展清单'), ('zh_TW', '擴充功能清單')):
             catalog = ET.parse(ROOT / f'pj_app/translations/plotjuggler4_{locale}.ts').getroot()

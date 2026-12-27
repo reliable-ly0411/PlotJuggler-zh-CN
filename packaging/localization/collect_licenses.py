@@ -10,6 +10,7 @@ import shutil
 from host_versions import read_host_versions
 from windows_mesa_notices import collect_windows_mesa_notices
 from registry_inventory import stage_notices
+from nanoarrow_notices import collect_nanoarrow_notices
 
 
 def collect(root, build, qt, licenses, download, windows=False, *, registry_plugin_ids=None):
@@ -70,6 +71,7 @@ def collect(root, build, qt, licenses, download, windows=False, *, registry_plug
         else:
             shutil.copy2(source, destination / source.name)
         components.append({'component': name, 'notices': name})
+    components.append(collect_nanoarrow_notices(root, build, licenses))
     qt_version = host['qt_version']
     qt_dest = licenses / f'Qt-{qt_version}'
     qt_dest.mkdir()

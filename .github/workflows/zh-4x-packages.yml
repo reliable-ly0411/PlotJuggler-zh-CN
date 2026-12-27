@@ -413,7 +413,12 @@ jobs:
           cp packaging/appimage/PlotJuggler-*.AppImage packaging/deb/plotjuggler4_*.deb dist/
       - name: Install pinned Windows IFW
         if: runner.os == 'Windows'
-        run: aqt install-tool --outputdir .qt windows desktop tools_ifw qt.tools.ifw.47
+        shell: pwsh
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP ("ifw-" + [guid]::NewGuid().ToString('N'))
+          $ifwBin = & ./packaging/installer/install_ifw.ps1 -Destination $destination
+          if (-not $ifwBin) { throw "Pinned IFW setup returned no tool directory" }
+          "PJ_IFW_BIN=$ifwBin" >> $env:GITHUB_ENV
       - name: Package Windows installer
         if: runner.os == 'Windows'
         shell: pwsh
@@ -421,6 +426,7 @@ jobs:
           $packageVersion = python packaging/localization/version_map.py $env:PJ_VERSION --development-candidate --format ifw
           if ($LASTEXITCODE -ne 0) { throw "Candidate version mapping failed" }
           ./packaging/installer/build_windows_installer.ps1 `
+            -IfwDir "$env:PJ_IFW_BIN" `
             -QtDir ".qt/$env:PJ_QT_VERSION/msvc2022_64" `
             -Version $env:PJ_VERSION -PackageVersion $packageVersion `
             -ExtraPrefix build/fork-prefix -NameSuffix '-zh-CN' -CleanReleaseName -OutDir dist -StageDir build/windows-stage `

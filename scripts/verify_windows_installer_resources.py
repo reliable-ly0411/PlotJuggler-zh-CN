@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKER = 'pj_zh_cn_resource_smoke_marker.txt'
-IFW_ARCHIVE_SHA256 = 'bf460f2f60b858d9bfb6c709fc4687fd6967856984bd730711df2c4df9dd49f2'
+IFW_ARCHIVE_SHA256 = 'f97a2911755d0d7022e12b1e87eafa130e4a22ab3bacbc49d47b314e89983b6f'
 
 
 def run(command, *, cwd=None):
@@ -135,7 +135,8 @@ def smoke(lrelease, rcc=None, qtbase=None, ifw_archive=None, extractor=None, ext
             run([shell, '-NoProfile', '-NonInteractive', '-File',
                  ROOT / 'packaging/installer/install_ifw.ps1', '-Destination', tools])
         version = run([tools / 'bin/installerbase.exe', '--version'])
-        if 'IFW Version: 4.10.0, built with Qt ' not in version:
+        if ('IFW Version: 4.11.1, built with Qt ' not in version or
+                'Installer Framework SHA1: 00d280b12fc91b7f8f6bf5526d36c570aad4c66e' not in version.splitlines()):
             raise RuntimeError('Pinned IFW runtime version mismatch')
         config, packages, meta, translations, qrc = stage_inputs(ROOT, temporary)
         run([lrelease, ROOT / 'packaging/installer/translations/ifw_zh_CN.ts',

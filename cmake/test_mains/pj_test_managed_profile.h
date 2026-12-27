@@ -78,7 +78,7 @@ class PjTestManagedProfile {
       return false;
     }
     if (!ini_user_root.isEmpty()) {
-      if (!verifiedIniRoot(*ini_owner, ini_user_root)) {
+      if (ini_owner == nullptr || !verifiedIniRoot(*ini_owner, ini_user_root)) {
         return false;
       }
       QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, ini_user_root);

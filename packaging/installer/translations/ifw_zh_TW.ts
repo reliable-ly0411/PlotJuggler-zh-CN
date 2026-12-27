@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
+<!-- Modified 2026-12-27 for PlotJuggler. See README.md for source and license. -->
 <TS version="2.1" language="zh_TW" sourcelanguage="en_GB">
 <context>
     <name>AuthenticationRequiredException</name>
@@ -77,33 +78,6 @@
     </message>
 </context>
 <context>
-    <name>ExtractCallbackImpl</name>
-    <message>
-        <source>Cannot retrieve path of archive item %1.</source>
-        <translation>無法取得封存項目 %1 的路徑。</translation>
-    </message>
-    <message>
-        <source>Cannot remove already existing symlink %1.</source>
-        <translation>無法移除既有符號連結 %1。</translation>
-    </message>
-    <message>
-        <source>Cannot open file &quot;%1&quot; for writing: %2</source>
-        <translation>無法開啟檔案「%1」進行寫入：%2</translation>
-    </message>
-    <message>
-        <source>Cannot create symlink at &quot;%1&quot;. Another one is already existing.</source>
-        <translation>無法在「%1」建立符號連結，該處已有其他符號連結。</translation>
-    </message>
-    <message>
-        <source>Cannot read symlink target from file &quot;%1&quot;.</source>
-        <translation>無法從檔案「%1」讀取符號連結的目標。</translation>
-    </message>
-    <message>
-        <source>Cannot create symlink at %1: %2</source>
-        <translation>無法在 %1 建立符號連結：%2</translation>
-    </message>
-</context>
-<context>
     <name>InstallerBase</name>
     <message>
         <source>Unable to start installer</source>
@@ -167,16 +141,16 @@
         <translation>無法開啟檔案「%1」進行寫入：%2</translation>
     </message>
     <message>
-        <source>Cannot find backup file for &quot;%1&quot;.</source>
-        <translation>找不到「%1」的備份檔案。</translation>
-    </message>
-    <message>
         <source>Cannot restore backup file for &quot;%1&quot;.</source>
         <translation>無法還原「%1」的備份檔案。</translation>
     </message>
     <message>
         <source>Cannot restore backup file for &quot;%1&quot;: %2</source>
         <translation>無法還原「%1」的備份檔案：%2</translation>
+    </message>
+    <message>
+        <source>Warning: Cannot find backup file for &quot;%1&quot;. Undo will be skipped.</source>
+        <translation>警告：找不到「%1」的備份檔案。將略過復原操作。</translation>
     </message>
 </context>
 <context>
@@ -215,115 +189,6 @@
     <message>
         <source>Cannot restore backup file for &quot;%1&quot;: %2</source>
         <translation>無法還原「%1」的備份檔案：%2</translation>
-    </message>
-</context>
-<context>
-    <name>KDUpdater::FileDownloader</name>
-    <message>
-        <source>Download finished.</source>
-        <translation>下載完成。</translation>
-    </message>
-    <message>
-        <source>Cryptographic hashes do not match.</source>
-        <translation>密碼學雜湊值不符。</translation>
-    </message>
-    <message>
-        <source>Download canceled.</source>
-        <translation>下載已取消。</translation>
-    </message>
-    <message>
-        <source>%1 of %2</source>
-        <translation>%1 / %2</translation>
-    </message>
-    <message>
-        <source>%1 downloaded.</source>
-        <translation>已下載 %1。</translation>
-    </message>
-    <message>
-        <source>(%1/sec)</source>
-        <translation>（%1/秒）</translation>
-    </message>
-    <message numerus="yes">
-        <source>%n day(s), </source>
-        <translation><numerusform>%n 天，</numerusform></translation>
-    </message>
-    <message numerus="yes">
-        <source>%n hour(s), </source>
-        <translation><numerusform>%n 小時，</numerusform></translation>
-    </message>
-    <message numerus="yes">
-        <source>%n minute(s)</source>
-        <translation><numerusform>%n 分鐘</numerusform></translation>
-    </message>
-    <message numerus="yes">
-        <source>%n second(s)</source>
-        <translation><numerusform>%n 秒</numerusform></translation>
-    </message>
-    <message>
-        <source> - %1%2%3%4 remaining.</source>
-        <translation> - 剩餘 %1%2%3%4。</translation>
-    </message>
-    <message>
-        <source> - unknown time remaining.</source>
-        <translation> - 剩餘時間未知。</translation>
-    </message>
-</context>
-<context>
-    <name>KDUpdater::HttpDownloader</name>
-    <message>
-        <source>Cannot download %1. Writing to file &quot;%2&quot; failed: %3</source>
-        <translation>無法下載 %1。寫入檔案「%2」失敗：%3</translation>
-    </message>
-    <message>
-        <source>Cannot download %1. Cannot create file &quot;%2&quot;: %3</source>
-        <translation>無法下載 %1。無法建立檔案「%2」：%3</translation>
-    </message>
-    <message>
-        <source>%1 at %2</source>
-        <translation>%2 的 %1</translation>
-    </message>
-    <message>
-        <source>Authentication request canceled.</source>
-        <translation>驗證要求已取消。</translation>
-    </message>
-    <message>
-        <source>Secure Connection Failed</source>
-        <translation>安全連線失敗</translation>
-    </message>
-    <message>
-        <source>There was an error during connection to: %1.</source>
-        <translation>連線至 %1 時發生錯誤。</translation>
-    </message>
-    <message>
-        <source>This could be a problem with the server&apos;s configuration, or it could be someone trying to impersonate the server.</source>
-        <translation>這可能是伺服器設定有問題，也可能有人試圖冒充該伺服器。</translation>
-    </message>
-    <message>
-        <source>If you have connected to this server successfully in the past or trust this server, the error may be temporary and you can try again.</source>
-        <translation>如果您過去曾成功連線至此伺服器，或信任此伺服器，這可能是暫時性錯誤，您可以重試。</translation>
-    </message>
-    <message>
-        <source>Try again</source>
-        <translation>重試</translation>
-    </message>
-    <message>
-        <source>Cannot download %1. Cannot create directory for &quot;%2&quot;</source>
-        <translation>無法下載 %1。無法為「%2」建立目錄</translation>
-    </message>
-</context>
-<context>
-    <name>KDUpdater::LocalFileDownloader</name>
-    <message>
-        <source>Cannot open file &quot;%1&quot; for reading: %2</source>
-        <translation>無法開啟檔案「%1」進行讀取：%2</translation>
-    </message>
-    <message>
-        <source>Cannot open file &quot;%1&quot; for writing: %2</source>
-        <translation>無法開啟檔案「%1」進行寫入：%2</translation>
-    </message>
-    <message>
-        <source>Writing to file &quot;%1&quot; failed: %2</source>
-        <translation>寫入檔案「%1」失敗：%2</translation>
     </message>
 </context>
 <context>
@@ -392,13 +257,6 @@
     </message>
 </context>
 <context>
-    <name>KDUpdater::ResourceFileDownloader</name>
-    <message>
-        <source>Cannot read resource file &quot;%1&quot;: %2</source>
-        <translation>無法讀取資源檔案「%1」：%2</translation>
-    </message>
-</context>
-<context>
     <name>KDUpdater::RmdirOperation</name>
     <message>
         <source>Cannot remove directory &quot;%1&quot;: %2</source>
@@ -463,10 +321,6 @@
         <translation>正在從更新來源下載 Updates.xml。</translation>
     </message>
     <message>
-        <source>Cannot download package source %1 from &quot;%2&quot;.</source>
-        <translation>無法從「%2」下載套件來源 %1。</translation>
-    </message>
-    <message>
         <source>Updates.xml file(s) downloaded from update sources.</source>
         <translation>已從更新來源下載 Updates.xml 檔案。</translation>
     </message>
@@ -515,81 +369,6 @@
     </message>
 </context>
 <context>
-    <name>Lib7z</name>
-    <message>
-        <source>Internal code: %1</source>
-        <translation>內部代碼：%1</translation>
-    </message>
-    <message>
-        <source>Not enough memory</source>
-        <translation>記憶體不足</translation>
-    </message>
-    <message>
-        <source>Error: %1</source>
-        <translation>錯誤：%1</translation>
-    </message>
-    <message>
-        <source>Cannot retrieve property %1 for item %2.</source>
-        <translation>無法取得項目 %2 的屬性 %1。</translation>
-    </message>
-    <message>
-        <source>Property %1 for item %2 not of type VT_FILETIME but %3.</source>
-        <translation>項目 %2 的屬性 %1 型別不是 VT_FILETIME，而是 %3。</translation>
-    </message>
-    <message>
-        <source>Cannot convert UTC file time to system time.</source>
-        <translation>無法將 UTC 檔案時間轉換為系統時間。</translation>
-    </message>
-    <message>
-        <source>Cannot load codecs.</source>
-        <translation>無法載入編解碼器。</translation>
-    </message>
-    <message>
-        <source>Cannot open archive &quot;%1&quot;.</source>
-        <translation>無法開啟封存檔「%1」。</translation>
-    </message>
-    <message>
-        <source>Cannot retrieve number of items in archive.</source>
-        <translation>無法取得封存檔的項目數量。</translation>
-    </message>
-    <message>
-        <source>Cannot retrieve path of archive item &quot;%1&quot;.</source>
-        <translation>無法取得封存項目「%1」的路徑。</translation>
-    </message>
-    <message>
-        <source>Unknown exception caught (%1).</source>
-        <translation>捕捉到未知例外（%1）。</translation>
-    </message>
-    <message>
-        <source>Cannot create temporary file: %1</source>
-        <translation>無法建立暫存檔：%1</translation>
-    </message>
-    <message>
-        <source>Unsupported archive type.</source>
-        <translation>不支援的封存檔類型。</translation>
-    </message>
-    <message>
-        <source>Cannot create archive &quot;%1&quot;</source>
-        <translation>無法建立封存檔「%1」</translation>
-    </message>
-    <message>
-        <source>Cannot create archive &quot;%1&quot;: %2</source>
-        <translation>無法建立封存檔「%1」：%2</translation>
-    </message>
-    <message>
-        <source>Cannot remove old archive &quot;%1&quot;: %2</source>
-        <translation>無法移除舊封存檔「%1」：%2</translation>
-    </message>
-    <message>
-        <source>Cannot rename temporary archive &quot;%1&quot; to &quot;%2&quot;: %3</source>
-        <translation>無法將暫存封存檔「%1」重新命名為「%2」：%3</translation>
-    </message>
-    <message>
-        <source>Unknown exception caught (%1)</source>
-        <translation>捕捉到未知例外（%1）</translation>
-    </message>
-</context>
-<context>
     <name>LocalPackageHub</name>
     <message>
         <source>%1 contains invalid content: %2</source>
@@ -623,12 +402,16 @@
         <translation>無法將 PID 寫入鎖定檔「%1」：%2</translation>
     </message>
     <message>
-        <source>Cannot obtain the lock for file &quot;%1&quot;: %2</source>
-        <translation>無法取得檔案「%1」的鎖定：%2</translation>
-    </message>
-    <message>
         <source>Cannot release the lock for file &quot;%1&quot;: %2</source>
         <translation>無法釋放檔案「%1」的鎖定：%2</translation>
+    </message>
+    <message>
+        <source>Cannot obtain the lock for &quot;%1&quot;: %2.
+This likely means another instance of the installer is already running.
+Please close any other installer sessions and try again.</source>
+        <translation>無法取得「%1」的鎖定：%2。
+可能已有另一個安裝程式正在執行。
+請關閉其他安裝程式後再試一次。</translation>
     </message>
 </context>
 <context>
@@ -1079,32 +862,6 @@
 <context>
     <name>QInstaller::DownloadArchivesJob</name>
     <message>
-        <source>Canceled</source>
-        <translation>已取消</translation>
-    </message>
-    <message>
-        <source>Downloading hash signature failed.</source>
-        <translation>下載雜湊簽章失敗。</translation>
-    </message>
-    <message>
-        <source>Download Error</source>
-        <translation>下載錯誤</translation>
-    </message>
-    <message>
-        <source>Cannot download archive %1: %2</source>
-        <translation>無法下載封存檔 %1：%2</translation>
-    </message>
-    <message>
-        <source>Cannot fetch archives: %1
-Error while loading %2</source>
-        <translation>無法取得封存檔：%1
-載入 %2 時發生錯誤</translation>
-    </message>
-    <message>
-        <source>Downloading archive &quot;%1&quot; for component %2.</source>
-        <translation>正在下載元件 %2 的封存檔「%1」。</translation>
-    </message>
-    <message>
         <source>Scheme %1 not supported (URL: %2).</source>
         <translation>不支援通訊協定 %1（網址：%2）。</translation>
     </message>
@@ -1145,34 +902,24 @@ Error while loading %2</source>
         <translation> - 剩餘時間未知。</translation>
     </message>
     <message>
-        <source>Archive: </source>
-        <translation>封存檔：</translation>
+        <source>Download canceled.</source>
+        <translation>下載已取消。</translation>
     </message>
     <message>
-        <source>Total: </source>
-        <translation>總計：</translation>
+        <source>Redownloading packages due to previous verification errors.</source>
+        <translation>因先前驗證失敗，正在重新下載套件。</translation>
     </message>
     <message>
-        <source>Retry count (%1) exceeded</source>
-        <translation>已超過重試次數上限（%1）</translation>
+        <source>Downloading: </source>
+        <translation>正在下載：</translation>
     </message>
     <message>
-        <source>Hash verification while downloading failed. This is a temporary error, please retry.
-
-Expected: %1&#32;
-Downloaded: %2</source>
-        <translation>下載時雜湊驗證失敗。這是暫時性錯誤，請重試。
-
-預期：%1&#32;
-已下載：%2</translation>
+        <source>Archive &quot;%1&quot; downloaded for component %2.</source>
+        <translation>已下載元件 %2 的封存檔「%1」。</translation>
     </message>
     <message>
-        <source>Cannot verify Hash
-Expected: %1&#32;
-Downloaded: %2</source>
-        <translation>無法驗證雜湊值
-預期：%1&#32;
-已下載：%2</translation>
+        <source>Hash verification error while downloading %1. This can be a temporary error, retrying download.</source>
+        <translation>下載 %1 時雜湊值驗證失敗。這可能是暫時性錯誤，正在重試下載。</translation>
     </message>
 </context>
 <context>
@@ -1212,14 +959,6 @@ Downloaded: %2</source>
         <extracomment>%1 is a sentence describing the error</extracomment>
         <translatorcomment>%1 is a sentence describing the error</translatorcomment>
         <translation>下載「%1」時發生未知網路錯誤。</translation>
-    </message>
-    <message>
-        <source>Network transfers canceled.</source>
-        <translation>網路傳輸已取消。</translation>
-    </message>
-    <message>
-        <source>Pause and resume not supported by network transfers.</source>
-        <translation>網路傳輸不支援暫停和繼續。</translation>
     </message>
     <message>
         <source>Invalid source URL &quot;%1&quot;: %2</source>
@@ -1316,12 +1055,8 @@ Downloaded: %2</source>
         <translation>立即執行 %1。</translation>
     </message>
     <message>
-        <source>Click %1 to close the %2 Setup.</source>
-        <translation>按一下 %1 以關閉 %2 安裝程式。</translation>
-    </message>
-    <message>
-        <source>You will find your installation in this location on your computer:</source>
-        <translation>安裝內容位於電腦上的下列位置：</translation>
+        <source>You find your installation in this location on your computer:</source>
+        <translation>您可以在電腦的下列位置找到已安裝的程式：</translation>
     </message>
     <message>
         <source>%1 has now been uninstalled from your computer.</source>
@@ -1346,6 +1081,10 @@ Downloaded: %2</source>
     <message>
         <source>%1 installation was unsuccessful.</source>
         <translation>%1 安裝失敗。</translation>
+    </message>
+    <message>
+        <source>Select %1 to close the %2 Setup.</source>
+        <translation>選取 %1 以關閉 %2 安裝程式。</translation>
     </message>
 </context>
 <context>
@@ -1659,10 +1398,6 @@ Do you want to continue?</source>
         <translation>路徑或安裝目錄包含非 ASCII 字元，目前尚不支援！請選擇其他路徑或安裝目錄。</translation>
     </message>
     <message>
-        <source>As the install directory is completely deleted, installing in %1 is forbidden.</source>
-        <translation>由於安裝目錄會被完整刪除，因此禁止安裝至 %1。</translation>
-    </message>
-    <message>
         <source>The path you have entered is too long, please make sure to specify a valid path.</source>
         <translation>輸入的路徑太長，請指定有效的路徑。</translation>
     </message>
@@ -1797,6 +1532,10 @@ Do you want to continue?</source>
     <message>
         <source>Created installer will use %1 of disk space.</source>
         <translation>建立的安裝程式將使用 %1 磁碟空間。</translation>
+    </message>
+    <message>
+        <source>As the install directory is completely deleted on uninstall, installing in %1 is forbidden.</source>
+        <translation>解除安裝時會刪除整個安裝目錄，因此無法安裝至 %1。</translation>
     </message>
 </context>
 <context>
@@ -3073,6 +2812,10 @@ or accept the elevation of access rights if being asked.</source>
         <source>Space exceeds the supported executable size %1 in Windows</source>
         <translation>空間超過 Windows 支援的執行檔大小上限 %1</translation>
     </message>
+    <message>
+        <source>Space required on your hard drive is more than %1</source>
+        <translation>所需的硬碟空間超過 %1。</translation>
+    </message>
 </context>
 <context>
     <name>ComponentSummaryForm</name>
@@ -3136,6 +2879,31 @@ or accept the elevation of access rights if being asked.</source>
     <message>
         <source>Could not terminate process &quot;%1&quot;</source>
         <translation>無法終止程序「%1」</translation>
+    </message>
+</context>
+<context>
+    <name>KDUpdater::FileDownloader</name>
+    <message>
+        <source>Missing proxy credentials.</source>
+        <translation>缺少代理伺服器驗證資訊。</translation>
+    </message>
+    <message>
+        <source>Unknown exception during download.</source>
+        <translation>下載時發生未知例外。</translation>
+    </message>
+    <message>
+        <source>Hash verification error while downloading %1. This can be a temporary error, retrying download.
+
+Expected: %2&#x20;
+Downloaded: %3</source>
+        <translation>下載 %1 時雜湊值驗證失敗。這可能是暫時性錯誤，正在重試下載。
+
+預期值：%2
+下載值：%3</translation>
+    </message>
+    <message>
+        <source>Cannot verify Hash</source>
+        <translation>無法驗證雜湊值</translation>
     </message>
 </context>
 </TS>
