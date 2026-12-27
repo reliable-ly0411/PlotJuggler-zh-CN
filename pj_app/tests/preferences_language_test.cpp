@@ -10,6 +10,7 @@
 #include <QLabel>
 #include <QMenu>
 #include <QPixmap>
+#include <QPushButton>
 #include <QScrollArea>
 #include <QSettings>
 #include <QStackedWidget>
@@ -25,6 +26,7 @@
 #include "pj_widgets/ToggleSwitch.h"
 #include "support/gui_test_env.h"
 #include "support/isolated_main_window.h"
+#include "ui/LeftPanel.h"
 
 using namespace Qt::StringLiterals;
 
@@ -101,6 +103,36 @@ TEST(PreferencesLanguageTest, EnglishMainWindowRendersWithSourceMenus) {
 
 TEST(PreferencesLanguageTest, TraditionalMainWindowRendersWithTranslatedMenus) {
   renderMainWindow(u"zh_TW"_s);
+}
+
+void checkStreamingPauseToolTip(const QString& language, const QString& pause, const QString& resume) {
+  const PJ::AppLanguage running(*qApp, language);
+  ASSERT_EQ(running.catalogLoaded(), language != u"en_US"_s);
+  PJ::LeftPanel panel;
+  auto* button = panel.findChild<QPushButton*>(u"buttonStreamingPause"_s);
+  ASSERT_NE(button, nullptr);
+  EXPECT_FALSE(button->isChecked());
+  EXPECT_EQ(button->toolTip(), pause);
+
+  button->click();
+  EXPECT_TRUE(button->isChecked());
+  EXPECT_EQ(button->toolTip(), resume);
+
+  button->click();
+  EXPECT_FALSE(button->isChecked());
+  EXPECT_EQ(button->toolTip(), pause);
+}
+
+TEST(PreferencesLanguageTest, ChineseStreamingPauseToolTip) {
+  checkStreamingPauseToolTip(u"zh_CN"_s, u"暂停实时显示（继续接收数据）"_s, u"恢复实时显示"_s);
+}
+
+TEST(PreferencesLanguageTest, TraditionalStreamingPauseToolTip) {
+  checkStreamingPauseToolTip(u"zh_TW"_s, u"暫停即時顯示（仍會接收資料）"_s, u"恢復即時顯示"_s);
+}
+
+TEST(PreferencesLanguageTest, EnglishStreamingPauseToolTip) {
+  checkStreamingPauseToolTip(u"en_US"_s, u"Pause streaming"_s, u"Resume streaming"_s);
 }
 
 TEST(PreferencesLanguageTest, ChinesePreferencesRendersLanguageControls) {
@@ -292,6 +324,44 @@ TEST(PreferencesLanguageTest, LanguageSelectorHonorsBothSizeHintsAcrossFonts) {
       EXPECT_GE(combo->width(), populated.sizeHint().expandedTo(populated.minimumSizeHint()).width());
       dialog.reject();
     }
+  }
+}
+
+TEST(PreferencesLanguageTest, TelemetryLinksFitAtDefaultAndMinimumSizes) {
+  for (const QString& requested : {u"en_US"_s, u"zh_CN"_s, u"zh_TW"_s}) {
+    SCOPED_TRACE(requested.toStdString());
+    const PJ::AppLanguage running(*qApp, requested);
+    EXPECT_EQ(running.catalogLoaded(), requested != u"en_US"_s);
+    // The previous dialog saves its last size on destruction.
+    QSettings().remove(u"Preferences::dialog_geometry"_s);
+    PJ::Theme theme;
+    PJ::PreferencesDialog dialog(theme);
+    dialog.showPage(PJ::PreferencesDialog::kAppearancePage);
+    auto* scroll = dialog.findChild<QScrollArea*>(u"appearanceScrollArea"_s);
+    ASSERT_NE(scroll, nullptr);
+    dialog.show();
+    for (const bool minimum : {false, true}) {
+      SCOPED_TRACE(minimum ? "minimum" : "default");
+      if (minimum) {
+        dialog.resize(dialog.minimumSize());
+      }
+      QTest::qWait(20);
+      for (const QString& name : {u"labelTelemetry"_s, u"labelUsageStats"_s}) {
+        SCOPED_TRACE(name.toStdString());
+        auto* label = scroll->findChild<QLabel*>(name);
+        ASSERT_NE(label, nullptr);
+        scroll->ensureWidgetVisible(label, 0, 0);
+        QCoreApplication::processEvents();
+        EXPECT_TRUE(label->isVisible());
+        EXPECT_TRUE(label->wordWrap());
+        const int required = label->heightForWidth(label->width());
+        EXPECT_GT(required, 0);
+        EXPECT_GE(label->height(), required) << "width=" << label->width();
+        const QRect rect(label->mapTo(scroll->viewport(), QPoint()), label->size());
+        EXPECT_TRUE(scroll->viewport()->rect().contains(rect));
+      }
+    }
+    dialog.reject();
   }
 }
 

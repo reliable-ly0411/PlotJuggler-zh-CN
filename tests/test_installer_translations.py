@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: MPL-2.0
 """Guard the IFW component catalog independently of the application catalog."""
 import ast
+import hashlib
+import json
 from pathlib import Path
 import re
 import shutil
@@ -56,7 +58,7 @@ class InstallerTranslationsTest(unittest.TestCase):
         root = ROOT / 'packaging/installer'
         catalog = ET.parse(root / 'translations/ifw_zh_CN.ts').getroot()
         messages = catalog.findall('.//message')
-        self.assertEqual(len(messages), 700)
+        self.assertEqual(len(messages), 646)
         for message in messages:
             self.assertNotEqual(message.find('translation').get('type'), 'unfinished')
             self.assertTrue(message.findtext('translation'))
@@ -66,15 +68,58 @@ class InstallerTranslationsTest(unittest.TestCase):
         self.assertTrue(config.findtext('TargetDir').endswith('/PlotJuggler4-zh-CN'))
         build = (root / 'build_windows_installer.ps1').read_text(encoding='utf-8')
         self.assertIn('prefix="/translations_new"', build)
-        self.assertIn('--offline-only -r $translationQrc', build)
+        self.assertIn('$installerKind = if ($UpdateUrl) { "--hybrid" } else { "--offline-only" }', build)
+        self.assertIn('& $binarycreator $installerKind -r $translationQrc', build)
+        self.assertIn('$_.Name -ne "zh_TW.ts"', build)
         self.assertIn('qtbase_zh_CN.qm', build)
-        self.assertIn('requires Qt Installer Framework 4.10.0', build)
+        self.assertIn('requires Qt Installer Framework 4.11.1', build)
+
+    def test_official_source_keys_and_tool_identity(self):
+        root = ROOT / 'packaging/installer'
+        catalog = ET.parse(root / 'translations/ifw_zh_CN.ts')
+        keys = [[c.findtext('name'), m.findtext('source'), m.findtext('comment'), m.get('numerus')]
+                for c in catalog.findall('context') for m in c.findall('message')]
+        self.assertEqual(hashlib.sha256(json.dumps(keys).encode()).hexdigest(),
+                         'd55cd5c22c81e0628375e1c92d61c493709dc9b6308ac6f9a18d86f046919b7c')
+        pins = json.loads((ROOT / '.github/windows-native-kit/tool-pins.json').read_bytes())
+        pin, = [row for row in pins['artifacts'] if row['name'] == 'ifw']
+        self.assertEqual(pin['version'], '4.11.1')
+        self.assertEqual(pin['bytes'], 57754522)
+        versions = (ROOT / 'versions.env').read_text(encoding='utf-8').splitlines()
+        self.assertIn('PJ_QT_IFW_VERSION=' + pin['version'].rsplit('.', 1)[0], versions)
+        helper = (root / 'install_ifw.ps1').read_text(encoding='utf-8')
+        for field in ('url', 'sha256', 'file'):
+            self.assertIn(pin[field], helper)
+        self.assertEqual(set(pin['executables']), {'binarycreator.exe', 'installerbase.exe', 'repogen.exe'})
+        for digest in pin['executables'].values():
+            self.assertRegex(digest, r'^[a-f0-9]{64}$')
+        build = (root / 'build_windows_installer.ps1').read_text(encoding='utf-8')
+        self.assertLess(build.index('Get-FileHash -LiteralPath $toolPath'), build.index('& $installerbase --version'))
+        self.assertLess(build.index(r'$pjIfwVersion\bin'), build.index('$found = Resolve-Exe $name'))
+        self.assertIn('$ifwVersion -ne [version]$ifwPin.version', build)
+
+    def test_ifw_redistribution_notices(self):
+        root = ROOT / 'packaging/installer'
+        build = (root / 'build_windows_installer.ps1').read_text(encoding='utf-8')
+        readme = (root / 'translations/README.md').read_text(encoding='utf-8')
+        for name, expected in (
+            ('GPL-3.0-only.txt', '8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903'),
+            ('Qt-GPL-exception-1.0.txt', '8d54a7a204e225c5cc7db07236f3bef4d9d4605fb5c90d2ffc92f6cbef93527e'),
+            ('LICENSE.GPL3-EXCEPT', '0dbe024961f6ab5c52689cbd036c977975d0d0f6a67ff97762d96cb819dd5652'),
+        ):
+            self.assertIn(name, build)
+            self.assertIn(name, readme)
+            payload = (root / 'translations' / name).read_bytes().replace(b'\r\n', b'\n')
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), expected)
+        for locale in ('zh_CN', 'zh_TW'):
+            path = root / 'translations' / f'ifw_{locale}.ts'
+            self.assertIn(hashlib.sha256(path.read_text(encoding='utf-8').encode()).hexdigest(), readme)
 
     def test_standard_page_wording_and_format(self):
         catalog = ET.parse(ROOT / 'packaging/installer/translations/ifw_zh_CN.ts').getroot()
         for context, source, expected in (
             ('QInstaller::PackageManagerCore',
-             'As the install directory is completely deleted, installing in %1 is forbidden.',
+             'As the install directory is completely deleted on uninstall, installing in %1 is forbidden.',
              '卸载时会删除整个安装目录，因此不能安装到 %1。'),
             ('QInstaller::ComponentSelectionPage',
              'Select the components to install. Deselect installed components to uninstall them.'
@@ -104,8 +149,8 @@ class InstallerTranslationsTest(unittest.TestCase):
         self.assertIn('$ifwVersion = Get-IfwVersion $binarycreator', build)
         self.assertIn('It will not be replaced or bypassed', build)
         helper = (ROOT / 'packaging/installer/install_ifw.ps1').read_text(encoding='utf-8')
-        self.assertIn('windows_x86/ifw/tools_ifw_410/qt.tools.ifw.410/', helper)
-        self.assertIn('bf460f2f60b858d9bfb6c709fc4687fd6967856984bd730711df2c4df9dd49f2', helper)
+        self.assertIn('windows_x86/ifw/tools_ifw_411/qt.tools.ifw.411/', helper)
+        self.assertIn('f97a2911755d0d7022e12b1e87eafa130e4a22ab3bacbc49d47b314e89983b6f', helper)
         self.assertLess(helper.index('Get-FileHash $archive'), helper.index('& $extractor.Source x $archive'))
         self.assertIn('"-o$payload"', helper)  # One argument, even with spaces.
         self.assertIn('-OutFile $archive -ErrorAction Stop', helper)
@@ -115,7 +160,7 @@ class InstallerTranslationsTest(unittest.TestCase):
     def test_version_output_fixtures(self):
         build = (ROOT / 'packaging/installer/build_windows_installer.ps1').read_text(encoding='utf-8')
         pattern = re.search(r"if \(\$output -match '([^']+)'", build).group(1)
-        for version in ('4.7.0', '4.10.0', '4.11.0'):
+        for version in ('4.7.0', '4.10.0', '4.11.0', '4.11.1'):
             output = f'IFW Version: {version}, built with Qt 6.7.2.\nBuild date: May 29 2025\nSHA1: example\n'
             self.assertEqual(re.search(pattern, output).group(1), version)
         self.assertIsNone(re.search(pattern, 'Unknown option: --version'))
@@ -153,6 +198,9 @@ if (Test-Path '{dest}') {{ throw 'Partial destination survived failed download' 
             warnings = [m for m in catalog.iter('message') if 'Uninstall it first' in m.findtext('source')]
             self.assertEqual(len(warnings), 1)
             text = warnings[0].findtext('translation')
+            source = warnings[0].findtext('source')
+            self.assertLess(source.index('maintenancetool.exe'), source.index('Settings'))
+            self.assertLess(text.index('maintenancetool.exe'), text.index('设置' if language == 'zh_CN' else '設定'))
             self.assertIn(action, text)
             self.assertIn('maintenancetool.exe', text)
             self.assertIn('PlotJuggler 4', text)

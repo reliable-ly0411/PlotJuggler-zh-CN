@@ -24,8 +24,8 @@
             <translation>請選擇 PlotJuggler 4 的安裝位置：</translation>
         </message>
         <message>
-            <source>&lt;p style="color: red"&gt;PlotJuggler 4 is already installed here. Uninstall it first (Settings &amp;gt; Apps &amp;gt; Installed apps, or maintenancetool.exe in this directory, "Remove all components"), then run this setup again; or choose another directory.&lt;/p&gt;</source>
-            <translation>&lt;p style="color: red"&gt;此目錄已安裝 PlotJuggler 4。請先在「設定 &amp;gt; 應用程式 &amp;gt; 已安裝的應用程式」中解除安裝，或執行此目錄下的 maintenancetool.exe 並選取「移除所有元件」。解除安裝完成後重新執行安裝程式，或選擇其他目錄。&lt;/p&gt;</translation>
+            <source>&lt;p style="color: red"&gt;PlotJuggler 4 is already installed here. Uninstall it first (maintenancetool.exe in this directory, "Remove all components", or Settings &amp;gt; Apps &amp;gt; Installed apps), then run this setup again; or choose another directory.&lt;/p&gt;</source>
+            <translation>&lt;p style="color: red"&gt;此目錄已安裝 PlotJuggler 4。請先執行此目錄下的 maintenancetool.exe 並選取「移除所有元件」，或在「設定 &amp;gt; 應用程式 &amp;gt; 已安裝的應用程式」中解除安裝。解除安裝完成後重新執行安裝程式，或選擇其他目錄。&lt;/p&gt;</translation>
         </message>
         <message>
             <source>&lt;p style="color: red"&gt;Installing into an existing directory. Its contents will be wiped on uninstall.&lt;/p&gt;</source>

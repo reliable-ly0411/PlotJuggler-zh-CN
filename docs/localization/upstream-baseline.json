@@ -1,16 +1,16 @@
 {
   "upstream_repository": "https://github.com/PlotJuggler/PlotJuggler",
   "upstream_branch": "main",
-  "upstream_commit": "023325d8ded68731916dec9e0e25bc0080b4b5ba",
+  "upstream_commit": "f4532d08bfacf78af5490265890ca76c5f8f5b11",
   "upstream_version_file": "versions.env",
-  "baseline_recorded_utc": "2026-12-19",
+  "baseline_recorded_utc": "2026-12-27",
   "localization_source_repository": "https://github.com/reliable-ly0411/PlotJuggler-zh-CN",
   "localization_source_branch": "zh-CN",
   "localization_source_commit": "766a88d8e689c7803f32acb315ac872a0a67a57b",
   "port_strategy": "Module-level port, preserving English source strings and independent plugin licensing; no merge of PJ3 history.",
   "stable_branch": "zh-CN-4.x",
   "development_branch": "zh-CN-4.x-dev",
-  "status": "development",
+  "status": "prerelease",
   "ardupilot_plugin": {
     "upstream_repository": "https://github.com/ArduPilot/plotjuggler-apbin-plugins",
     "upstream_branch": "main",
@@ -30,12 +30,11 @@
     "sdk_scope": "Host source rebuild; standalone release remains SDK 0.34.1 with unchanged tag, source manifest and assets."
   },
   "upstream_release": {
-    "tag": "4.2.2",
-    "tag_object": "856f38b214aeca8e1a4938d05bfab61cf26e8d4a",
-    "commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
-    "url": "https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2",
-    "body_sha256_lf": "8b0aec48d28476eeb5399f5d173a1bdf66ab423fd8b099442f8f60389dc037cb",
-    "relationship": "Most recent official release. Development includes the six subsequent main commits listed in latest_sync."
+    "tag": "4.2.3",
+    "tag_object": "adbbc22b7fabb984e2fb45745ccbbef8997a17c7",
+    "commit": "f4532d08bfacf78af5490265890ca76c5f8f5b11",
+    "url": "https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3",
+    "body_sha256_lf": "fb9ee092530092eff7acc63fd8eb3970628bbaf39180ef06e1406234b44556a1"
   },
   "csv_path_fix": {
     "repository": "https://github.com/PlotJuggler/pj-official-plugins.git",
@@ -59,10 +58,10 @@
   },
   "host_sdk_version": "1.2.0",
   "qt_version": "6.12.0",
-  "previous_upstream_commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
+  "previous_upstream_commit": "023325d8ded68731916dec9e0e25bc0080b4b5ba",
   "integration_parents": {
-    "development": "e04af167160482100668edb19b39ae869a39973b",
-    "upstream": "023325d8ded68731916dec9e0e25bc0080b4b5ba"
+    "development": "1068a8ce87d6cf21fc259643c6a86be276fb4453",
+    "upstream": "f4532d08bfacf78af5490265890ca76c5f8f5b11"
   },
   "published_localization_release": {
     "version": "4.0.0-zh.1.rc.4",
@@ -71,19 +70,19 @@
     "note": "Historical released package scope; not an acceptance claim for the new development snapshot."
   },
   "latest_sync": {
-    "previous_upstream_commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
-    "development_parent": "e04af167160482100668edb19b39ae869a39973b",
+    "previous_upstream_commit": "023325d8ded68731916dec9e0e25bc0080b4b5ba",
+    "development_parent": "1068a8ce87d6cf21fc259643c6a86be276fb4453",
     "upstream_commits": [
-      "6a66d7db40c3d17c69dfd1b814d10cfb33540466",
-      "8a71bdf13183a4f49256a0f8c27d2fee5047cd58",
-      "4b3c77e5ce5559d1150e8bbdd64c331b4aa90e64",
-      "81fe4547ab8aacafef2614481077e1975dd14a5a",
-      "953a45ee6bd8ab674405ae64466696e3c50e4e46",
-      "023325d8ded68731916dec9e0e25bc0080b4b5ba"
+      "55256df7ba5bb7001f14a5fb6c08b429b7bb0cff",
+      "d382d304132aa8aec6ac0174fef03b6a9128e524",
+      "c6b380b34f0babaa80c6ffe450feb3bdb6400a93",
+      "783a0d3f8607acae5776043b26140c8e8571843d",
+      "fdf552f22036e9ad3d4306f00131dd3f072c1372",
+      "f4532d08bfacf78af5490265890ca76c5f8f5b11"
     ],
     "upstream_commit_count": 6,
-    "version": "4.2.2-zh.2.dev.1",
-    "status": "Development snapshot only."
+    "version": "4.2.3-zh.1.rc.1",
+    "status": "Localized release candidate based on the official 4.2.3 tag."
   },
   "forward_port_source": "0113492d7a7f96e486de1f9adcde6e43893ab630",
   "official_plugin_source_sync": {
@@ -111,8 +110,8 @@
     "report": "docs/localization/SDK101-CANDIDATE-VALIDATION-20261117.md",
     "status": "Targeted DSO/source checks passed; original SDK 0.34.1 -O3 warning failure retained; complete acceptance pending."
   },
-  "upstream_tag": "4.2.2",
-  "upstream_tag_object": "856f38b214aeca8e1a4938d05bfab61cf26e8d4a",
+  "upstream_tag": "4.2.3",
+  "upstream_tag_object": "adbbc22b7fabb984e2fb45745ccbbef8997a17c7",
   "previous_localization_candidate": {
     "version": "4.2.2-zh.1.rc.3",
     "tag": "v4.2.2-zh.1.rc.3",
@@ -122,5 +121,15 @@
     "previous_localized_release": "v4.2.1-zh.1.rc.2",
     "deb": "4.2.2~zh.1~rc.3-1",
     "ifw": "4.2.2.1.0.3"
+  },
+  "localization_candidate": {
+    "version": "4.2.3-zh.1.rc.1",
+    "tag": "v4.2.3-zh.1.rc.1",
+    "development_base": "1068a8ce87d6cf21fc259643c6a86be276fb4453",
+    "previous_upstream_tag": "4.2.2",
+    "previous_upstream_commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
+    "previous_localized_release": "v4.2.2+zh.1",
+    "deb": "4.2.3~zh.1~rc.1-1",
+    "ifw": "4.2.3.1.0.1"
   }
 }

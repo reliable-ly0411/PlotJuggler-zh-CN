@@ -21,6 +21,19 @@ spec.loader.exec_module(smoke)
 
 
 class InstallerResourceSmokeTests(unittest.TestCase):
+    def test_workflow_packages_with_the_verified_ifw_bin(self):
+        workflow = (ROOT / '.github/workflows/zh-4x-packages.yml').read_text(encoding='utf-8')
+        install, package = workflow.split('      - name: Package Windows installer\n')
+        install = install.split('      - name: Install pinned Windows IFW\n')[1]
+        package = package.split('      - name:', 1)[0]
+        self.assertNotIn('aqt install-tool', install)
+        self.assertIn('shell: pwsh', install)
+        self.assertIn('$ifwBin = & ./packaging/installer/install_ifw.ps1', install)
+        self.assertIn('"PJ_IFW_BIN=$ifwBin" >> $env:GITHUB_ENV', install)
+        installer = package.split('./packaging/installer/build_windows_installer.ps1')[1].split(
+            'if ($LASTEXITCODE', 1)[0]
+        self.assertIn('-IfwDir "$env:PJ_IFW_BIN"', installer)
+
     def test_workflow_stops_before_portable_when_installer_fails(self):
         shell = shutil.which('pwsh') or shutil.which('powershell')
         if not shell:

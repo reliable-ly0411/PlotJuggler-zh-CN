@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "packaging" / "installer"
 PAIRS = (
     (BASE / "translations" / "ifw_zh_CN.ts",
-     BASE / "translations" / "ifw_zh_TW.ts", 700),
+     BASE / "translations" / "ifw_zh_TW.ts", 646),
     (BASE / "packages" / "io.plotjuggler.application" / "meta" / "zh_CN.ts",
      BASE / "packages" / "io.plotjuggler.application" / "meta" / "zh_TW.ts", 9),
 )

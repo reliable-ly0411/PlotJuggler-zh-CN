@@ -707,7 +707,7 @@
     <message>
         <location line="+16"/>
         <source>Pause streaming</source>
-        <translation>暂停接收数据流</translation>
+        <translation>暂停实时显示（继续接收数据）</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -5788,12 +5788,12 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+85"/>
         <source>Resume streaming</source>
-        <translation>恢复接收数据流</translation>
+        <translation>恢复实时显示</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Pause streaming</source>
-        <translation>暂停接收数据流</translation>
+        <translation>暂停实时显示（继续接收数据）</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -5949,13 +5949,13 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+7187"/>
+        <location line="+7203"/>
         <location line="+230"/>
         <source>Details are in the notifications.</source>
         <translation>详情请查看通知。</translation>
     </message>
     <message>
-        <location line="-7383"/>
+        <location line="-7399"/>
         <location line="+38"/>
         <source>This object topic cannot be displayed (type %1).</source>
         <translation>无法显示此对象话题（类型为 %1）。</translation>
@@ -5971,7 +5971,7 @@ for example when the stream is already rectified.</source>
         <translation>无法在二维视图中显示此对象话题（类型为 %1）。通常是因为数据源未为该话题注册解析器，或者内置查看器尚不支持此类型。</translation>
     </message>
     <message>
-        <location line="+2335"/>
+        <location line="+2351"/>
         <location line="+127"/>
         <source>dataset removed</source>
         <translation>数据集已移除</translation>
@@ -5982,12 +5982,12 @@ for example when the stream is already rectified.</source>
         <translation>开始接收数据流</translation>
     </message>
     <message>
-        <location line="-370"/>
+        <location line="-386"/>
         <source>dataset merged</source>
         <translation>数据集已合并</translation>
     </message>
     <message>
-        <location line="+370"/>
+        <location line="+386"/>
         <source>The stream could not be started:
 
 %1</source>
@@ -6047,12 +6047,12 @@ for example when the stream is already rectified.</source>
         <location line="+2205"/>
         <location line="+490"/>
         <location line="+2511"/>
-        <location line="+1231"/>
+        <location line="+1257"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location line="-8001"/>
+        <location line="-8027"/>
         <source>Undo</source>
         <translation>撤销</translation>
     </message>
@@ -6888,7 +6888,7 @@ for example when the stream is already rectified.</source>
 • %1</translation>
     </message>
     <message>
-        <location line="+426"/>
+        <location line="+452"/>
         <location line="+57"/>
         <source>The saved per-source time offsets could not be applied.</source>
         <translation>无法应用已保存的各数据源时间偏移。</translation>
@@ -7155,7 +7155,7 @@ for example when the stream is already rectified.</source>
         <translation>AI 智能体：%1</translation>
     </message>
     <message>
-        <location line="-3184"/>
+        <location line="-3210"/>
         <source>The layout&apos;s derived objects could not be restored: %1 The previous workspace was restored.</source>
         <translation>无法恢复布局中的派生对象：%1。已恢复之前的工作区。</translation>
     </message>
@@ -7165,7 +7165,7 @@ for example when the stream is already rectified.</source>
         <translation>无法恢复布局中的派生对象：%1。重新加载的数据无法完整恢复之前的工作区，已将部分恢复的布局保留为新的撤销基准。</translation>
     </message>
     <message>
-        <location line="+2409"/>
+        <location line="+2435"/>
         <source>Legend position: left-click walks TR → TL → BL → BR, then unchecks at TR before the next cycle. Right-click toggles show/hide at the current corner.</source>
         <translation>图例位置：左键依次切换右上 → 左上 → 左下 → 右下，然后在右上角关闭显示，再开始下一轮。右键切换当前角落图例的显示或隐藏。</translation>
     </message>
@@ -7205,7 +7205,7 @@ for example when the stream is already rectified.</source>
         <translation>未连接到 AI 智能体中继 %1：它必须是本机（127.0.0.1）上的 http 地址。</translation>
     </message>
     <message>
-        <location line="-6996"/>
+        <location line="-7022"/>
         <source>Drop the URDF file onto a 3D view.</source>
         <translation>将 URDF 文件拖到 3D 视图上。</translation>
     </message>
@@ -10704,7 +10704,7 @@ Details: %1</source>
         <location filename="../src/FileLoader.cpp" line="-1335"/>
         <location line="+87"/>
         <location line="+7"/>
-        <location filename="../src/MainWindow.cpp" line="-7124"/>
+        <location filename="../src/MainWindow.cpp" line="-7140"/>
         <source>OK</source>
         <translation>确定</translation>
     </message>
@@ -10712,6 +10712,7 @@ Details: %1</source>
         <location filename="../src/FileLoader.cpp" line="-89"/>
         <location line="+83"/>
         <location filename="../tests/wasm_acceptance_probes.inc" line="-962"/>
+        <location line="+1236"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -10740,7 +10741,7 @@ Details: %1</source>
         <translation>中止</translation>
     </message>
     <message>
-        <location filename="../tests/wasm_acceptance_probes.inc" line="-6"/>
+        <location filename="../tests/wasm_acceptance_probes.inc" line="-1242"/>
         <source>Stop loading?</source>
         <translation>停止加载？</translation>
     </message>

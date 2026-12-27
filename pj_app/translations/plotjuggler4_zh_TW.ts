@@ -238,7 +238,7 @@
     <message>
         <location line="+10"/>
         <source>canonical %1</source>
-        <translation>標準型別 %1</translation>
+        <translation>%1（標準格式）</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -707,7 +707,7 @@
     <message>
         <location line="+16"/>
         <source>Pause streaming</source>
-        <translation>暫停接收串流資料</translation>
+        <translation>暫停即時顯示（仍會接收資料）</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -4486,7 +4486,7 @@ Suffix will be the group name.</source>
     <message>
         <location line="+4"/>
         <source>Refresh derived</source>
-        <translation>重新整理衍生主題</translation>
+        <translation>重新整理衍生標記</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -5088,7 +5088,7 @@ Disable them? Their panels will show a placeholder, and they can be enabled agai
     <message>
         <location filename="../../pj_marketplace/src/core/ExtensionManager.cpp" line="+970"/>
         <source>Not available for this platform (%1)</source>
-        <translation>此平台不可用（%1）</translation>
+        <translation>此擴充功能不支援目前平台（%1）</translation>
     </message>
 </context>
 <context>
@@ -5788,12 +5788,12 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+85"/>
         <source>Resume streaming</source>
-        <translation>繼續接收串流資料</translation>
+        <translation>恢復即時顯示</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Pause streaming</source>
-        <translation>暫停接收串流資料</translation>
+        <translation>暫停即時顯示（仍會接收資料）</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -5949,13 +5949,13 @@ for example when the stream is already rectified.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+7187"/>
+        <location line="+7203"/>
         <location line="+230"/>
         <source>Details are in the notifications.</source>
         <translation>詳細資料請查看通知。</translation>
     </message>
     <message>
-        <location line="-7383"/>
+        <location line="-7399"/>
         <location line="+38"/>
         <source>This object topic cannot be displayed (type %1).</source>
         <translation>無法顯示此物件主題（型別為 %1）。</translation>
@@ -5971,7 +5971,7 @@ for example when the stream is already rectified.</source>
         <translation>無法在二維檢視中顯示此物件主題（型別為 %1）。通常是因為資料來源未為該主題註冊解析器，或者內建查看器尚不支援此型別。</translation>
     </message>
     <message>
-        <location line="+2335"/>
+        <location line="+2351"/>
         <location line="+127"/>
         <source>dataset removed</source>
         <translation>資料集已移除</translation>
@@ -5982,12 +5982,12 @@ for example when the stream is already rectified.</source>
         <translation>開始接收串流資料</translation>
     </message>
     <message>
-        <location line="-370"/>
+        <location line="-386"/>
         <source>dataset merged</source>
         <translation>資料集已合併</translation>
     </message>
     <message>
-        <location line="+370"/>
+        <location line="+386"/>
         <source>The stream could not be started:
 
 %1</source>
@@ -6047,12 +6047,12 @@ for example when the stream is already rectified.</source>
         <location line="+2205"/>
         <location line="+490"/>
         <location line="+2511"/>
-        <location line="+1231"/>
+        <location line="+1257"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location line="-8001"/>
+        <location line="-8027"/>
         <source>Undo</source>
         <translation>復原</translation>
     </message>
@@ -6888,7 +6888,7 @@ for example when the stream is already rectified.</source>
 • %1</translation>
     </message>
     <message>
-        <location line="+426"/>
+        <location line="+452"/>
         <location line="+57"/>
         <source>The saved per-source time offsets could not be applied.</source>
         <translation>無法套用已儲存的各資料來源時間偏移。</translation>
@@ -7030,7 +7030,7 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+30"/>
         <source>Show point in plot</source>
-        <translation>顯示圖表中的資料點</translation>
+        <translation>顯示游標所在資料點的數值</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7105,7 +7105,7 @@ for example when the stream is already rectified.</source>
     <message>
         <location line="+12"/>
         <source>Failed to publish the source-promotion service for &apos;%1&apos;: %2</source>
-        <translation>無法為「%1」發佈資料來源持久化服務：%2</translation>
+        <translation>無法為「%1」發佈資料來源轉換服務：%2</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -7155,7 +7155,7 @@ for example when the stream is already rectified.</source>
         <translation>AI 代理程式：%1</translation>
     </message>
     <message>
-        <location line="-3184"/>
+        <location line="-3210"/>
         <source>The layout&apos;s derived objects could not be restored: %1 The previous workspace was restored.</source>
         <translation>無法還原版面配置中的衍生物件：%1。已還原先前的工作區。</translation>
     </message>
@@ -7165,7 +7165,7 @@ for example when the stream is already rectified.</source>
         <translation>無法還原版面配置中的衍生物件：%1。重新載入的資料無法完整還原先前的工作區，已將部分還原的版面配置保留為新的復原基準。</translation>
     </message>
     <message>
-        <location line="+2409"/>
+        <location line="+2435"/>
         <source>Legend position: left-click walks TR → TL → BL → BR, then unchecks at TR before the next cycle. Right-click toggles show/hide at the current corner.</source>
         <translation>圖例位置：左鍵依次切換右上 → 左上 → 左下 → 右下，然後在右上角關閉顯示，再開始下一輪。右鍵切換目前角落圖例的顯示或隱藏。</translation>
     </message>
@@ -7205,7 +7205,7 @@ for example when the stream is already rectified.</source>
         <translation>未連線至 AI 智慧體中繼 %1：它必須是本機（127.0.0.1）的 http 位址。</translation>
     </message>
     <message>
-        <location line="-6996"/>
+        <location line="-7022"/>
         <source>Drop the URDF file onto a 3D view.</source>
         <translation>將 URDF 檔案拖到 3D 視圖上。</translation>
     </message>
@@ -9480,12 +9480,12 @@ Details: %1</source>
     <message>
         <location line="+19"/>
         <source>Show/hide visual meshes</source>
-        <translation>顯示或隱藏外觀網格</translation>
+        <translation>顯示或隱藏模型外觀網格</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Meshes opacity</source>
-        <translation>網格不透明度</translation>
+        <translation>模型網格不透明度</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -9688,7 +9688,7 @@ Details: %1</source>
     <message>
         <location line="+39"/>
         <source>promoted</source>
-        <translation>已持久化</translation>
+        <translation>已轉為檔案資料來源</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -10423,7 +10423,7 @@ Details: %1</source>
     <message>
         <location line="+17"/>
         <source>Automatic re-runs a changed marker rule on its own, at the reload rate below. Manual only flags it as needing a refresh, reachable from the dataset&apos;s &quot;Refresh derived&quot; action.</source>
-        <translation>自動模式依下方的重新載入頻率自動重新執行已變更的標記規則。手動模式僅將其標記為需要重新整理，可透過資料集的「重新整理衍生主題」操作進行重新整理。</translation>
+        <translation>自動模式依下方的重新載入頻率自動重新執行已變更的標記規則。手動模式僅將其標記為需要重新整理，可透過資料集的「重新整理衍生標記」操作進行重新整理。</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -10704,7 +10704,7 @@ Details: %1</source>
         <location filename="../src/FileLoader.cpp" line="-1335"/>
         <location line="+87"/>
         <location line="+7"/>
-        <location filename="../src/MainWindow.cpp" line="-7124"/>
+        <location filename="../src/MainWindow.cpp" line="-7140"/>
         <source>OK</source>
         <translation>確定</translation>
     </message>
@@ -10712,6 +10712,7 @@ Details: %1</source>
         <location filename="../src/FileLoader.cpp" line="-89"/>
         <location line="+83"/>
         <location filename="../tests/wasm_acceptance_probes.inc" line="-962"/>
+        <location line="+1236"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -10740,7 +10741,7 @@ Details: %1</source>
         <translation>中止</translation>
     </message>
     <message>
-        <location filename="../tests/wasm_acceptance_probes.inc" line="-6"/>
+        <location filename="../tests/wasm_acceptance_probes.inc" line="-1242"/>
         <source>Stop loading?</source>
         <translation>停止載入？</translation>
     </message>
