@@ -4,7 +4,7 @@
 
 日常使用可下载正式版 [`v4.2.2+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1)（Latest）。如需试用上游 4.2.3 的新功能，请选择预发布版 [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1)。
 
-开发线 `4.2.3-zh.2.dev.1` 同步到上游 [`main` 的 `b15104fc`](https://github.com/PlotJuggler/PlotJuggler/commit/b15104fc1e663c7dc1a7a88a348e5f1d359b4011)，包含正式标签 [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) 之后的 18 个提交。该开发版本未发布，没有对应的标签或安装包。
+开发线 `4.2.3-zh.2.dev.2` 同步到上游 [`main` 的 `16de7a19`](https://github.com/PlotJuggler/PlotJuggler/commit/16de7a1908a712f332edbb6db0acfd95b23ec1e4)，包含正式标签 [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) 之后的 19 个提交。该开发版本未发布，没有对应的标签或安装包。
 
 | 上游来源 | 汉化标签与下载 | 版本与主要改动 | 本仓库文档 |
 | --- | --- | --- | --- |
