@@ -4,7 +4,6 @@
 #include "pj_widgets/Colormap.h"
 
 #include <QCoreApplication>
-
 #include <algorithm>
 #include <cstddef>
 

@@ -1,6 +1,4 @@
 // SPDX-License-Identifier: MPL-2.0
-#include <array>
-
 #include <QApplication>
 #include <QDialogButtonBox>
 #include <QFileDialog>
@@ -11,6 +9,7 @@
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
+#include <array>
 
 #include "AppLanguage.h"
 
@@ -25,12 +24,14 @@ struct LanguageCase {
   QString folder;
 };
 
-const std::array<LanguageCase, 5> kLanguageCases{{
+const std::array<LanguageCase, 7> kLanguageCases{{
     {u"en_US"_s, u"&Look in:"_s, u"Files of &type:"_s, u"Cancel"_s, u"Folder"_s},
     {u"zh_CN"_s, u"查找范围(&L)："_s, u"文件类型(&T)："_s, u"取消"_s, u"文件夹"_s},
     {u"en_US"_s, u"&Look in:"_s, u"Files of &type:"_s, u"Cancel"_s, u"Folder"_s},
     {u"zh_TW"_s, u"尋找範圍(&L)："_s, u"檔案型別(&T)："_s, u"取消"_s, u"資料夾"_s},
     {u"en_US"_s, u"&Look in:"_s, u"Files of &type:"_s, u"Cancel"_s, u"Folder"_s},
+    {u"zh_CN"_s, u"查找范围(&L)："_s, u"文件类型(&T)："_s, u"取消"_s, u"文件夹"_s},
+    {u"zh_TW"_s, u"尋找範圍(&L)："_s, u"檔案型別(&T)："_s, u"取消"_s, u"資料夾"_s},
 }};
 }  // namespace
 
@@ -59,8 +60,14 @@ class QtFileDialogLanguageTest : public QObject {
     for (const auto& entry : kLanguageCases) {
       const PJ::AppLanguage language(*qApp, entry.language);
       QCOMPARE(language.language(), entry.language);
-      QDialogButtonBox buttons(QDialogButtonBox::Cancel);
+      const bool zh_cn = entry.language == "zh_CN"_L1;
+      const bool zh_tw = entry.language == "zh_TW"_L1;
+      QDialogButtonBox buttons(
+          QDialogButtonBox::Ok | QDialogButtonBox::Open | QDialogButtonBox::Save | QDialogButtonBox::Cancel);
       QCOMPARE(buttons.button(QDialogButtonBox::Cancel)->text(), entry.cancel);
+      QCOMPARE(buttons.button(QDialogButtonBox::Open)->text(), zh_cn ? u"打开"_s : (zh_tw ? u"開啟"_s : u"Open"_s));
+      QCOMPARE(buttons.button(QDialogButtonBox::Save)->text(), zh_cn ? u"保存"_s : (zh_tw ? u"儲存"_s : u"Save"_s));
+      QCOMPARE(buttons.button(QDialogButtonBox::Ok)->text(), zh_cn ? u"确定"_s : (zh_tw ? u"確定"_s : u"OK"_s));
       QFileIconProvider icons;
       const QString folder_type = icons.type(QFileInfo(directory.path()));
       if (entry.language == "en_US"_L1) {

@@ -420,7 +420,6 @@ void MarketplaceWindow::setupSignals() {
         return choice == 0;
       });
 
-  // RegistryManager
   connect(registry_mgr_, &RegistryManager::fetchStarted, this, [this]() { setInfoStatus(tr("Loading registry...")); });
 
   connect(registry_mgr_, &RegistryManager::fetchFinished, this, [this](bool success) {

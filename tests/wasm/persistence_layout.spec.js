@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { observeRuntimeTarget, replaceRuntimeTarget, waitForQtApp } = require('./support/app');
+const { bootApp, observeRuntimeTarget, replaceRuntimeTarget, waitForQtApp } = require('./support/app');
 const { nativePickerType } = require('./support/browser');
 const { clickActiveDialogButton } = require('./support/dialogs');
 const {
@@ -182,6 +182,35 @@ async function clickRecentMenuAction(page, consoleMessages, expectedLabel) {
   expect(action, `missing recent action ${expectedLabel}: ${actionMessage}`).not.toBeNull();
   await page.mouse.click(Number(action[1]), Number(action[2]));
 }
+
+test('language OK reaches browser storage before the next timer tick and survives reload', async ({ page }) => {
+  test.setTimeout(180000);
+  const { messages, errors } = await bootApp(page);
+  const initial = messages.filter(message => message.startsWith('PJ_WASM_CJK_LOCALE text='));
+  expect(initial.map(message => message.trimEnd())).toEqual([
+    'PJ_WASM_CJK_LOCALE text=本次会话的界面语言（zh_CN、zh_TW 或 en_US）。',
+  ]);
+  // Snapshot in the same JS call as the button click. A later timer tick cannot rescue a missing flush.
+  const finish = (selectTraditional, accept) => page.evaluate(([selectTraditional, accept]) => {
+    const present = window.pjWasmLanguageDialogProbe(selectTraditional, accept);
+    const stored = Object.values(localStorage).join('\n').match(/"Preferences::language":"([^"]*)"/);
+    return { present, language: stored?.[1] ?? null };
+  }, [selectTraditional, accept]);
+
+  expect(await finish(false, true)).toEqual({ present: 0, language: null });
+  expect(await finish(true, false)).toEqual({ present: 0, language: null });
+  expect(await finish(true, true)).toEqual({ present: 1, language: 'zh_TW' });
+
+  const readyCount = messages.filter(message => message.includes('PJ_WASM_APP_READY')).length;
+  const before = messages.length;
+  await page.reload();
+  await waitForQtApp(page, messages, readyCount);
+  const locales = messages.slice(before).filter(message => message.startsWith('PJ_WASM_CJK_LOCALE text='));
+  expect(locales.map(message => message.trimEnd())).toEqual([
+    'PJ_WASM_CJK_LOCALE text=此工作階段的介面語言（zh_CN、zh_TW 或 en_US）。',
+  ]);
+  expect(errors).toEqual([]);
+});
 
 // The probe also stores two settings of a plugin: "durable/url", which it marked for keeping across a reload, and
 // "token", which it did not.

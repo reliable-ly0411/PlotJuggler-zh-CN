@@ -1,9 +1,9 @@
 {
   "upstream_repository": "https://github.com/PlotJuggler/PlotJuggler",
   "upstream_branch": "main",
-  "upstream_commit": "16de7a1908a712f332edbb6db0acfd95b23ec1e4",
+  "upstream_commit": "5c9e6717ec0fbe7d6a3ea32be925718692ed7f32",
   "upstream_version_file": "versions.env",
-  "baseline_recorded_utc": "2026-12-29",
+  "baseline_recorded_utc": "2027-01-01",
   "localization_source_repository": "https://github.com/reliable-ly0411/PlotJuggler-zh-CN",
   "localization_source_branch": "zh-CN",
   "localization_source_commit": "766a88d8e689c7803f32acb315ac872a0a67a57b",
@@ -35,7 +35,7 @@
     "commit": "f4532d08bfacf78af5490265890ca76c5f8f5b11",
     "url": "https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3",
     "body_sha256_lf": "fb9ee092530092eff7acc63fd8eb3970628bbaf39180ef06e1406234b44556a1",
-    "relationship": "Most recent official release. Development includes 19 subsequent main commits. The latest_sync field lists the increment since the preceding development baseline."
+    "relationship": "Most recent official release. Development includes 20 subsequent main commits. The latest_sync field lists the increment since the preceding development baseline."
   },
   "csv_path_fix": {
     "repository": "https://github.com/PlotJuggler/pj-official-plugins.git",
@@ -59,10 +59,10 @@
   },
   "host_sdk_version": "1.2.0",
   "qt_version": "6.12.0",
-  "previous_upstream_commit": "b15104fc1e663c7dc1a7a88a348e5f1d359b4011",
+  "previous_upstream_commit": "16de7a1908a712f332edbb6db0acfd95b23ec1e4",
   "integration_parents": {
-    "development": "4b57f7b3972093fb345ab60b547cf5ea7e4e2a79",
-    "upstream": "16de7a1908a712f332edbb6db0acfd95b23ec1e4"
+    "development": "07ecb711f2101c0e949489c9735f7164abb13831",
+    "upstream": "5c9e6717ec0fbe7d6a3ea32be925718692ed7f32"
   },
   "published_localization_release": {
     "version": "4.0.0-zh.1.rc.4",
@@ -71,13 +71,13 @@
     "note": "Historical released package scope; not an acceptance claim for the new development snapshot."
   },
   "latest_sync": {
-    "previous_upstream_commit": "b15104fc1e663c7dc1a7a88a348e5f1d359b4011",
-    "development_parent": "4b57f7b3972093fb345ab60b547cf5ea7e4e2a79",
+    "previous_upstream_commit": "16de7a1908a712f332edbb6db0acfd95b23ec1e4",
+    "development_parent": "07ecb711f2101c0e949489c9735f7164abb13831",
     "upstream_commits": [
-      "16de7a1908a712f332edbb6db0acfd95b23ec1e4"
+      "5c9e6717ec0fbe7d6a3ea32be925718692ed7f32"
     ],
     "upstream_commit_count": 1,
-    "version": "4.2.3-zh.2.dev.2",
+    "version": "4.2.3-zh.2.dev.3",
     "status": "Development snapshot only."
   },
   "forward_port_source": "0113492d7a7f96e486de1f9adcde6e43893ab630",

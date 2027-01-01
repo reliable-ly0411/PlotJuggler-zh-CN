@@ -4,8 +4,11 @@
 
 No build tree or third-party Python package is required. Use the same Qt lupdate
 as the application build, for example:
-  python3 tests/check_translations_4x.py --lupdate .qt/6.11.1/gcc_64/bin/lupdate
+  python3 tests/check_translations_4x.py --lupdate .qt/6.12.0/gcc_64/bin/lupdate
 
+--catalog PATH selects one or more catalogs (repeat the option for each).
+--warn-incomplete opts into upstream diagnostics (77 for incomplete checks,
+0 after refresh, 1 for runtime or extraction errors). CI stays strict by default.
 --update-ts refreshes the catalogs before validation. New untranslated strings are
 reported as errors; an English fallback is never counted as a Chinese translation.
 Coverage here means Qt-extractable messages, not every string literal or plugin UI.
@@ -27,7 +30,9 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGS = {language: ROOT / f'pj_app/translations/plotjuggler4_{language}.ts'
             for language in ('zh_CN', 'zh_TW')}
-EXCLUDED_PARTS = {'tests', 'tools', 'demos', 'docs', 'translations'}
+CATALOG_LANGUAGES = {path.name: language for language, path in CATALOGS.items()}
+EXIT_INCOMPLETE = 77
+EXCLUDED_PARTS = {'tests', 'tools', 'demo', 'demos', 'wasm_probe', 'docs', 'translations'}
 SOURCE_SUFFIXES = {'.cpp', '.h', '.hpp', '.ui'}
 PLACEHOLDERS = re.compile(r'%(?:L?[1-9][0-9]?|L?n)')
 VOID_TAGS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
@@ -56,10 +61,10 @@ def production_sources() -> tuple[list[Path], list[Path]]:
 def find_lupdate(explicit: str | None) -> str:
     """Prefer the pinned Qt toolchain; never silently skip source verification."""
     if explicit:
-        executable = shutil.which(explicit) or str(Path(explicit).resolve())
-        if not Path(executable).is_file():
+        executable = Path(shutil.which(explicit) or explicit).absolute()
+        if not executable.is_file():
             raise ValueError(f'lupdate not found: {explicit}')
-        return executable
+        return str(executable)
     candidates = []
     if os.environ.get('LUPDATE'):
         candidates.append(os.environ['LUPDATE'])
@@ -74,19 +79,29 @@ def find_lupdate(explicit: str | None) -> str:
     for candidate in candidates:
         executable = shutil.which(candidate)
         if executable:
-            return executable
+            return str(Path(executable).absolute())
     raise ValueError('Qt lupdate is required for source coverage; pass --lupdate /path/to/lupdate')
 
 
-def extract(lupdate: str, output: Path, scratch: Path, language: str = 'zh_CN') -> None:
+def read_catalog(path: Path) -> ET.Element:
+    root = ET.parse(path).getroot()
+    expected = CATALOG_LANGUAGES.get(path.name)
+    if expected and root.get('language') != expected:
+        raise ValueError(f"{path}: expected language={expected}, got {root.get('language')!r}")
+    return root
+
+
+def extract(lupdate: str, output: Path, scratch: Path) -> None:
     """Use Qt's C++/UI parser with include roots so QObject contexts stay exact."""
     sources, includes = production_sources()
     response_file = scratch / 'sources.list'
     # lupdate response files take one source path per line, without shell quotes.
     # Repository-relative paths also keep a checkout's spaces out of the list.
-    response_file.write_text('\n'.join(str(p.relative_to(ROOT)) for p in sources) + '\n', encoding='utf-8')
+    response_file.write_text('\n'.join(p.relative_to(ROOT).as_posix() for p in sources) + '\n', encoding='utf-8')
+    target_language = (read_catalog(output).get('language', 'zh_CN') if output.is_file()
+                       else CATALOG_LANGUAGES.get(output.name, 'zh_CN'))
     command = [lupdate, '@' + str(response_file), *('-I' + str(p) for p in includes), '-no-obsolete',
-               '-locations', 'relative', '-source-language', 'en_US', '-target-language', language,
+               '-locations', 'relative', '-source-language', 'en_US', '-target-language', target_language,
                '-disable-heuristic', 'sametext', '-disable-heuristic', 'similartext',
                '-ts', str(output)]
     result = subprocess.run(command, cwd=ROOT, text=True, encoding='utf-8', capture_output=True, check=False)
@@ -169,8 +184,9 @@ def check_translation(source: str, translated: str) -> list[str]:
     return errors
 
 
-def validate(root: ET.Element, expected_language: str | None = None) -> tuple[dict[MessageKey, ET.Element], list[str], dict[str, int]]:
-    """Return active coverage counts; unfinished entries always fail this check."""
+def validate(root: ET.Element, expected_language: str | None = None,
+             *, warnings: list[str] | None = None) -> tuple[dict[MessageKey, ET.Element], list[str], dict[str, int]]:
+    """Return active coverage counts; unfinished entries fail unless a warning collector is supplied."""
     errors = []
     language = root.get('language')
     if root.tag != 'TS' or language not in CATALOGS or root.get('sourcelanguage') != 'en_US':
@@ -185,7 +201,7 @@ def validate(root: ET.Element, expected_language: str | None = None) -> tuple[di
         label = f'{context}: {source!r}'
         if translation is None or translation.get('type') == 'unfinished':
             stats['unfinished'] += 1
-            errors.append(f'{label}: unfinished translation')
+            (errors if warnings is None else warnings).append(f'{label}: unfinished translation')
             continue
         if not context or not source:
             errors.append(f'{label}: empty context or source')
@@ -215,34 +231,52 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--lupdate', help='Qt Linguist lupdate executable (defaults to pinned Qt, then PATH)')
     parser.add_argument('--update-ts', action='store_true', help='refresh the shipped TS before checking it')
-    parser.add_argument('--language', choices=tuple(CATALOGS),
-                        help='check/update one catalog only (default: every shipped catalog)')
+    parser.add_argument('--warn-incomplete', action='store_true',
+                        help='report untranslated or stale entries as warnings (exit 77 unless refreshing)')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--catalog', type=Path, action='append', help='catalog to validate or refresh (repeatable)')
+    selection.add_argument('--language', choices=tuple(CATALOGS),
+                           help='check/update one catalog only (default: every shipped catalog)')
     parser.add_argument('--catalog-only', action='store_true',
                         help='check the TS only, explicitly skipping Qt source coverage (no Qt tools required)')
     args = parser.parse_args()
     if args.catalog_only and args.update_ts:
         parser.error('--catalog-only cannot be combined with --update-ts')
     try:
+        catalogs = ([path.absolute() for path in args.catalog] if args.catalog else
+                    [CATALOGS[args.language]] if args.language else list(CATALOGS.values()))
+        if args.update_ts:
+            # Detect swapped locale headers before modifying any catalog in the batch.
+            for catalog in catalogs:
+                if catalog.is_file():
+                    read_catalog(catalog)
+        all_warnings = []
         lupdate = None if args.catalog_only else find_lupdate(args.lupdate)
         all_errors = []
         with tempfile.TemporaryDirectory(prefix='pj4-i18n-') as directory:
             scratch = Path(directory)
-            expected = {}
-            if not args.catalog_only:
+            compare = not args.catalog_only and not (args.update_ts and args.warn_incomplete)
+            if compare:
                 extracted = scratch / 'source.ts'
                 extract(lupdate, extracted, scratch)
                 expected = catalog_messages(ET.parse(extracted).getroot())
-            for language in ([args.language] if args.language else CATALOGS):
-                catalog = CATALOGS[language]
+            for catalog in catalogs:
                 if args.update_ts:
-                    extract(lupdate, catalog, scratch, language)
-                root = ET.parse(catalog).getroot()
-                messages, errors, stats = validate(root, language)
+                    extract(lupdate, catalog, scratch)
+                root = read_catalog(catalog)
+                language = root.get('language')
+                warnings = [] if args.warn_incomplete else None
+                messages, errors, stats = validate(root, CATALOG_LANGUAGES.get(catalog.name), warnings=warnings)
+                incomplete = warnings if warnings is not None else errors
+                if not messages:
+                    (errors if args.update_ts else incomplete).append('catalog has no active entries')
                 missing, stale = set(), set()
-                if not args.catalog_only:
+                if compare:
+                    if not expected:
+                        incomplete.append('lupdate extracted no source messages')
                     missing, stale = compare_sources(messages, expected)
-                    errors.extend(f'missing source entry: {key[0]}: {key[1]!r}' for key in sorted(missing))
-                    errors.extend(f'stale active entry: {key[0]}: {key[1]!r}' for key in sorted(stale))
+                    incomplete.extend(f'missing source entry: {key[0]}: {key[1]!r}' for key in sorted(missing))
+                    incomplete.extend(f'stale active entry: {key[0]}: {key[1]!r}' for key in sorted(stale))
                 coverage: dict[str, list[int]] = defaultdict(lambda: [0, 0])
                 location_filename = ''
                 for context in root.findall('context'):
@@ -268,16 +302,24 @@ def main() -> int:
                       f"{stats['identity']} unchanged identifiers/format strings.")
                 if args.catalog_only:
                     print('Source coverage: NOT CHECKED (--catalog-only; run with Qt lupdate for full validation).')
+                elif not compare:
+                    print('Source coverage: refreshed directly with lupdate.')
                 else:
                     print(f'Source coverage: {len(expected)} Qt-extractable messages, {len(missing)} missing, {len(stale)} stale.')
                 for module, (translated, total) in sorted(coverage.items()):
                     print(f'  {module}: {translated}/{total}')
                 all_errors.extend(f'{language}: {error}' for error in errors)
+                if warnings:
+                    all_warnings.extend(f'{language}: {warning}' for warning in warnings)
+        if all_warnings:
+            print('WARNING: incomplete translation coverage', *all_warnings, sep='\n', file=sys.stderr)
         if all_errors:
             print('\n'.join(all_errors), file=sys.stderr)
             return 1
         print('Placeholders, plural forms, and rich-text tags/attributes: OK')
-        if not args.catalog_only:
+        if all_warnings and not args.update_ts:
+            return EXIT_INCOMPLETE
+        if compare and not all_warnings:
             print('Source contexts: OK')
         return 0
     except (OSError, ValueError, ET.ParseError) as error:

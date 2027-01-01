@@ -2,7 +2,6 @@
 #include <gtest/gtest.h>
 
 #include <QApplication>
-#include <QComboBox>
 #include <QDir>
 #include <QFontInfo>
 #include <QFontMetrics>
@@ -23,6 +22,8 @@
 #include "PreferencesDialog.h"
 #include "Theme.h"
 #include "TitleBar.h"
+#include "pj_widgets/Colormap.h"
+#include "pj_widgets/ComboBox.h"
 #include "pj_widgets/ToggleSwitch.h"
 #include "support/gui_test_env.h"
 #include "support/isolated_main_window.h"
@@ -88,7 +89,7 @@ void renderPreferences(const QString& language) {
   }
   captureAcceptance(dialog, u"preferences-"_s + language);
   EXPECT_TRUE(label->isVisible());
-  const auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+  const auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
   ASSERT_NE(combo, nullptr);
   EXPECT_TRUE(combo->isVisible());
 }
@@ -150,16 +151,20 @@ TEST(PreferencesLanguageTest, TraditionalPreferencesRendersLanguageControls) {
 TEST(PreferencesLanguageTest, FreshProfileOffersThreeLanguagesWithARestartNotice) {
   PJ::Theme theme;
   PJ::PreferencesDialog dialog(theme);
-  const auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+  const auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
   ASSERT_NE(combo, nullptr);
   ASSERT_EQ(combo->count(), 3);
   EXPECT_EQ(combo->currentData().toString(), u"zh_CN"_s);
+  EXPECT_EQ(combo->itemData(0).toString(), u"zh_CN"_s);
+  EXPECT_EQ(combo->itemText(0), u"简体中文"_s);
   EXPECT_EQ(combo->itemData(1).toString(), u"zh_TW"_s);
   EXPECT_EQ(combo->itemText(1), u"繁體中文（台灣）"_s);
   EXPECT_EQ(combo->itemData(2).toString(), u"en_US"_s);
+  EXPECT_EQ(combo->itemText(2), u"English"_s);
   const auto* notice = dialog.findChild<QLabel*>(u"labelLanguageRestart"_s);
   ASSERT_NE(notice, nullptr);
   EXPECT_FALSE(notice->text().isEmpty());
+  EXPECT_EQ(notice->text(), u"Language changes take effect after restarting PlotJuggler."_s);
   dialog.accept();
   EXPECT_FALSE(QSettings().contains(PJ::AppLanguage::kPreferenceKey));
   EXPECT_EQ(PJ::AppLanguage::preferredLanguage(QSettings()), u"zh_CN"_s);
@@ -171,7 +176,7 @@ TEST(PreferencesLanguageTest, AcceptSavesNextLaunchLanguageWithoutRetranslatingT
   PJ::Theme theme;
   {
     PJ::PreferencesDialog dialog(theme);
-    auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
     ASSERT_NE(combo, nullptr);
     combo->setCurrentIndex(combo->findData(u"en_US"_s));
     EXPECT_FALSE(QSettings().contains(PJ::AppLanguage::kPreferenceKey));
@@ -181,9 +186,59 @@ TEST(PreferencesLanguageTest, AcceptSavesNextLaunchLanguageWithoutRetranslatingT
   EXPECT_EQ(qApp->property("interfaceLanguage").toString(), u"zh_CN"_s);
   EXPECT_NE(QCoreApplication::translate("PreferencesContent", "Language:"), u"Language:"_s);
   PJ::PreferencesDialog reopened(theme);
-  const auto* combo = reopened.findChild<QComboBox*>(u"languageCombo"_s);
+  const auto* combo = reopened.findChild<PJ::ComboBox*>(u"languageCombo"_s);
   ASSERT_NE(combo, nullptr);
   EXPECT_EQ(combo->currentData().toString(), u"en_US"_s);
+}
+
+TEST(PreferencesLanguageTest, EnglishToChineseTakesEffectOnlyOnNextLaunch) {
+  QSettings().setValue(PJ::AppLanguage::kPreferenceKey, u"en_US"_s);
+  PJ::Theme theme;
+  {
+    const PJ::AppLanguage running(*qApp, PJ::AppLanguage::preferredLanguage(QSettings()));
+    PJ::PreferencesDialog dialog(theme);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
+    ASSERT_NE(combo, nullptr);
+    ASSERT_EQ(combo->currentData().toString(), u"en_US"_s);
+    const int chinese_index = combo->findData(u"zh_CN"_s);
+    ASSERT_GE(chinese_index, 0);
+    combo->setCurrentIndex(chinese_index);
+    EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"en_US"_s);
+    dialog.accept();
+    EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"zh_CN"_s);
+    EXPECT_EQ(QCoreApplication::translate("PreferencesContent", "Language:"), u"Language:"_s);
+  }
+  const PJ::AppLanguage restarted(*qApp, PJ::AppLanguage::preferredLanguage(QSettings()));
+  ASSERT_TRUE(restarted.catalogLoaded());
+  PJ::PreferencesDialog reopened(theme);
+  const auto* combo = reopened.findChild<PJ::ComboBox*>(u"languageCombo"_s);
+  ASSERT_NE(combo, nullptr);
+  EXPECT_EQ(combo->currentData().toString(), u"zh_CN"_s);
+  EXPECT_NE(QCoreApplication::translate("PreferencesContent", "Language:"), u"Language:"_s);
+}
+
+TEST(PreferencesLanguageTest, OkKeepsASavedLanguageThisBuildDoesNotSupport) {
+  QSettings().setValue(PJ::AppLanguage::kPreferenceKey, u"ja_JP"_s);
+  QSettings().setValue(u"Preferences::precision"_s, 3);
+  PJ::Theme theme;
+  {
+    PJ::PreferencesDialog dialog(theme);
+    auto* precision = dialog.findChild<QWidget*>(u"scrubberFloatPrecision"_s);
+    ASSERT_NE(precision, nullptr);
+    EXPECT_TRUE(precision->setProperty("value", 5));
+    dialog.accept();
+  }
+  EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"ja_JP"_s);
+  EXPECT_EQ(QSettings().value(u"Preferences::precision"_s).toInt(), 5);
+  // Explicitly selecting a supported language overwrites the unsupported stored value.
+  {
+    PJ::PreferencesDialog dialog(theme);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
+    ASSERT_NE(combo, nullptr);
+    combo->setCurrentIndex(combo->findData(u"zh_CN"_s));
+    dialog.accept();
+  }
+  EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"zh_CN"_s);
 }
 
 TEST(PreferencesLanguageTest, CancelLeavesTheSavedLanguageAlone) {
@@ -191,7 +246,7 @@ TEST(PreferencesLanguageTest, CancelLeavesTheSavedLanguageAlone) {
   PJ::Theme theme;
   {
     PJ::PreferencesDialog dialog(theme);
-    auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
     ASSERT_NE(combo, nullptr);
     EXPECT_EQ(combo->currentData().toString(), u"en_US"_s);
     combo->setCurrentIndex(combo->findData(u"zh_CN"_s));
@@ -204,7 +259,7 @@ TEST(PreferencesLanguageTest, UnrelatedAcceptPreservesFutureLanguage) {
   QSettings().setValue(PJ::AppLanguage::kPreferenceKey, u"ja_JP"_s);
   PJ::Theme theme;
   PJ::PreferencesDialog dialog(theme);
-  const auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+  const auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
   ASSERT_NE(combo, nullptr);
   EXPECT_EQ(combo->currentData().toString(), u"en_US"_s);
   dialog.accept();
@@ -216,7 +271,7 @@ TEST(PreferencesLanguageTest, ExplicitSelectionReplacesFutureLanguageOnlyOnAccep
   PJ::Theme theme;
   {
     PJ::PreferencesDialog dialog(theme);
-    auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
     ASSERT_NE(combo, nullptr);
     const int traditional = combo->findData(u"zh_TW"_s);
     ASSERT_GE(traditional, 0);
@@ -227,7 +282,7 @@ TEST(PreferencesLanguageTest, ExplicitSelectionReplacesFutureLanguageOnlyOnAccep
   EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"ja_JP"_s);
   {
     PJ::PreferencesDialog dialog(theme);
-    auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
     ASSERT_NE(combo, nullptr);
     const int traditional = combo->findData(u"zh_TW"_s);
     ASSERT_GE(traditional, 0);
@@ -242,13 +297,101 @@ TEST(PreferencesLanguageTest, ExplicitSelectionCanSaveAlreadyDisplayedEnglishFal
   QSettings().setValue(PJ::AppLanguage::kPreferenceKey, u"ja_JP"_s);
   PJ::Theme theme;
   PJ::PreferencesDialog dialog(theme);
-  auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+  auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
   ASSERT_NE(combo, nullptr);
   ASSERT_EQ(combo->currentData().toString(), u"en_US"_s);
   // QComboBox::activated is emitted for user selections even when the index is unchanged.
   ASSERT_TRUE(QMetaObject::invokeMethod(combo, "activated", Qt::DirectConnection, Q_ARG(int, combo->currentIndex())));
+  EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"ja_JP"_s);
   dialog.accept();
   EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"en_US"_s);
+}
+
+TEST(PreferencesLanguageTest, CancelPreservesUnknownLanguageAfterReselectingEnglish) {
+  QSettings().setValue(PJ::AppLanguage::kPreferenceKey, u"ja_JP"_s);
+  PJ::Theme theme;
+  PJ::PreferencesDialog dialog(theme);
+  auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
+  ASSERT_NE(combo, nullptr);
+  ASSERT_EQ(combo->currentData().toString(), u"en_US"_s);
+  ASSERT_TRUE(QMetaObject::invokeMethod(combo, "activated", Qt::DirectConnection, Q_ARG(int, combo->currentIndex())));
+  EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"ja_JP"_s);
+  dialog.reject();
+  EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"ja_JP"_s);
+}
+
+TEST(PreferencesLanguageTest, TraditionalChineseRoundTripAndCancel) {
+  QSettings().setValue(PJ::AppLanguage::kPreferenceKey, u"zh_TW"_s);
+  PJ::Theme theme;
+  {
+    const PJ::AppLanguage running(*qApp, u"en_US"_s);
+    PJ::PreferencesDialog dialog(theme);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
+    ASSERT_NE(combo, nullptr);
+    EXPECT_EQ(combo->currentData().toString(), u"zh_TW"_s);
+    combo->setCurrentIndex(combo->findData(u"zh_CN"_s));
+    dialog.reject();
+  }
+  EXPECT_EQ(QSettings().value(PJ::AppLanguage::kPreferenceKey).toString(), u"zh_TW"_s);
+  const PJ::AppLanguage restarted(*qApp, PJ::AppLanguage::preferredLanguage(QSettings()));
+  ASSERT_TRUE(restarted.catalogLoaded());
+  EXPECT_EQ(QCoreApplication::translate("PreferencesContent", "Theme:"), u"佈景主題："_s);
+  PJ::PreferencesDialog reopened(theme);
+  const auto* combo = reopened.findChild<PJ::ComboBox*>(u"languageCombo"_s);
+  ASSERT_NE(combo, nullptr);
+  EXPECT_EQ(combo->currentData().toString(), u"zh_TW"_s);
+}
+
+TEST(PreferencesLanguageTest, DynamicFontChangeUpdatesSelectorMinimumWidths) {
+  struct RestoreApplicationFont {
+    QFont original = qApp->font();
+    ~RestoreApplicationFont() {
+      QApplication::setFont(original);
+    }
+  } restore_font;
+  QApplication::setFont(QFont(u"DejaVu Sans"_s, 8));
+  PJ::Theme theme;
+  PJ::PreferencesDialog dialog(theme);
+  auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
+  auto* splash = dialog.findChild<QWidget*>(u"splashMode"_s);
+  ASSERT_NE(combo, nullptr);
+  ASSERT_NE(splash, nullptr);
+  dialog.resize(420, 300);
+  dialog.show();
+  QTest::qWait(20);
+  const int initial_combo_min = combo->minimumWidth();
+  const int initial_splash_min = splash->minimumWidth();
+  // QSS sets pixel font-size on the dialog, so change the selector widgets' fonts directly to fire QEvent::FontChange.
+  const QFont large_font(u"DejaVu Sans"_s, 18);
+  combo->setFont(large_font);
+  splash->setFont(large_font);
+  QCoreApplication::processEvents();
+  EXPECT_GT(combo->minimumWidth(), initial_combo_min);
+  EXPECT_GE(combo->width(), combo->sizeHint().expandedTo(combo->minimumSizeHint()).width());
+  EXPECT_GT(splash->minimumWidth(), initial_splash_min);
+  EXPECT_GE(splash->width(), splash->sizeHint().expandedTo(splash->minimumSizeHint()).width());
+  dialog.reject();
+}
+
+TEST(PreferencesLanguageTest, ColormapDisplayNamesTranslateWithoutChangingTokens) {
+  {
+    const PJ::AppLanguage english(*qApp, u"en_US"_s);
+    EXPECT_EQ(PJ::colormapDisplayName(PJ::Colormap::kGrayscale), u"Grayscale"_s);
+    EXPECT_EQ(QString::fromUtf8(PJ::colormapName(PJ::Colormap::kGrayscale)), u"Grayscale"_s);
+    EXPECT_EQ(PJ::colormapToken(PJ::Colormap::kGrayscale), u"grayscale"_s);
+  }
+  {
+    const PJ::AppLanguage simplified(*qApp, u"zh_CN"_s);
+    EXPECT_EQ(PJ::colormapDisplayName(PJ::Colormap::kGrayscale), u"灰度"_s);
+    EXPECT_EQ(QString::fromUtf8(PJ::colormapName(PJ::Colormap::kGrayscale)), u"Grayscale"_s);
+    EXPECT_EQ(PJ::colormapToken(PJ::Colormap::kGrayscale), u"grayscale"_s);
+  }
+  {
+    const PJ::AppLanguage traditional(*qApp, u"zh_TW"_s);
+    EXPECT_EQ(PJ::colormapDisplayName(PJ::Colormap::kGrayscale), u"灰階"_s);
+    EXPECT_EQ(QString::fromUtf8(PJ::colormapName(PJ::Colormap::kGrayscale)), u"Grayscale"_s);
+    EXPECT_EQ(PJ::colormapToken(PJ::Colormap::kGrayscale), u"grayscale"_s);
+  }
 }
 
 TEST(PreferencesLanguageTest, TraditionalChoicePersistsOnAcceptButNotOnCancel) {
@@ -256,7 +399,7 @@ TEST(PreferencesLanguageTest, TraditionalChoicePersistsOnAcceptButNotOnCancel) {
   {
     const PJ::AppLanguage running(*qApp, u"en_US"_s);
     PJ::PreferencesDialog dialog(theme);
-    auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
     ASSERT_NE(combo, nullptr);
     combo->setCurrentIndex(combo->findData(u"zh_TW"_s));
     dialog.accept();
@@ -268,7 +411,7 @@ TEST(PreferencesLanguageTest, TraditionalChoicePersistsOnAcceptButNotOnCancel) {
   ASSERT_TRUE(restarted.catalogLoaded());
   EXPECT_EQ(restarted.language(), u"zh_TW"_s);
   PJ::PreferencesDialog reopened(theme);
-  auto* combo = reopened.findChild<QComboBox*>(u"languageCombo"_s);
+  auto* combo = reopened.findChild<PJ::ComboBox*>(u"languageCombo"_s);
   ASSERT_NE(combo, nullptr);
   EXPECT_EQ(combo->currentData().toString(), u"zh_TW"_s);
   combo->setCurrentIndex(combo->findData(u"zh_CN"_s));
@@ -280,7 +423,7 @@ TEST(PreferencesLanguageTest, SessionOverrideDoesNotChangeTheNextLaunchSelection
   const PJ::AppLanguage running(*qApp, u"en_US"_s);
   PJ::Theme theme;
   PJ::PreferencesDialog dialog(theme);
-  const auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+  const auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
   ASSERT_NE(combo, nullptr);
   EXPECT_EQ(combo->currentData().toString(), u"zh_CN"_s);
   EXPECT_EQ(qApp->property("interfaceLanguage").toString(), u"en_US"_s);
@@ -304,7 +447,7 @@ TEST(PreferencesLanguageTest, LanguageSelectorHonorsBothSizeHintsAcrossFonts) {
       const PJ::AppLanguage running(*qApp, requested);
       PJ::Theme theme;
       PJ::PreferencesDialog dialog(theme);
-      auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+      auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
       ASSERT_NE(combo, nullptr);
       dialog.resize(420, 300);
       dialog.show();
@@ -312,7 +455,7 @@ TEST(PreferencesLanguageTest, LanguageSelectorHonorsBothSizeHintsAcrossFonts) {
 
       // Compare against a freshly populated control as well as Qt's cached
       // minimum: a cached empty-model hint can be wider OR narrower than text.
-      QComboBox populated(combo->parentWidget());
+      PJ::ComboBox populated(combo->parentWidget());
       populated.setObjectName(combo->objectName());
       populated.setFont(combo->font());
       populated.setSizeAdjustPolicy(combo->sizeAdjustPolicy());
@@ -365,6 +508,61 @@ TEST(PreferencesLanguageTest, TelemetryLinksFitAtDefaultAndMinimumSizes) {
   }
 }
 
+TEST(PreferencesLanguageTest, AppearanceLabelsFitAcrossLanguagesAndWindowSizes) {
+  for (const QString& requested : {u"en_US"_s, u"zh_CN"_s, u"zh_TW"_s}) {
+    SCOPED_TRACE(requested.toStdString());
+    const PJ::AppLanguage running(*qApp, requested);
+    ASSERT_EQ(running.catalogLoaded(), requested != u"en_US"_s);
+    PJ::Theme theme;
+    PJ::PreferencesDialog dialog(theme);
+    dialog.setStyleSheet(theme.expandedQss());
+    auto* page = dialog.findChild<QWidget*>(u"pageAppearance"_s);
+    ASSERT_NE(page, nullptr);
+    const auto* language = page->findChild<QLabel*>(u"labelLanguage"_s);
+    const auto* combo = page->findChild<PJ::ComboBox*>(u"languageCombo"_s);
+    const auto* toggle = page->findChild<QWidget*>(u"themeToggle"_s);
+    ASSERT_NE(language, nullptr);
+    ASSERT_NE(combo, nullptr);
+    ASSERT_NE(toggle, nullptr);
+    dialog.show();
+    for (const QSize& size : {QSize(560, 400), QSize(646, 512), dialog.minimumSize()}) {
+      dialog.resize(size);
+      QCoreApplication::processEvents();
+      SCOPED_TRACE(::testing::Message() << dialog.width() << "x" << dialog.height());
+      ASSERT_TRUE(page->isVisible());
+      EXPECT_EQ(combo->height(), toggle->height());
+      if (size.width() >= 560) {
+        EXPECT_NEAR(language->geometry().center().y(), combo->geometry().center().y(), 1);
+        EXPECT_EQ(combo->x(), toggle->x());
+      }
+      // A scrollable page can still clip a wrapped label inside its own row.
+      for (const auto* label : page->findChildren<QLabel*>(Qt::FindDirectChildrenOnly)) {
+        if (!label->isVisible()) {
+          continue;
+        }
+        SCOPED_TRACE(label->objectName().toStdString());
+        if (label->wordWrap()) {
+          EXPECT_GE(label->height(), label->heightForWidth(label->width()));
+        } else {
+          EXPECT_GE(label->width(), label->sizeHint().width());
+          EXPECT_GE(label->height(), label->sizeHint().height());
+        }
+      }
+    }
+    const QString link = u"href=\"https://github.com/PlotJuggler/PlotJuggler/blob/main/docs/TELEMETRY.md#"_s;
+    for (const QString& name : {u"labelTelemetry"_s, u"labelUsageStats"_s}) {
+      SCOPED_TRACE(name.toStdString());
+      const auto* label = page->findChild<QLabel*>(name);
+      ASSERT_NE(label, nullptr);
+      ASSERT_TRUE(label->isVisible());
+      EXPECT_EQ(label->textFormat(), Qt::RichText);
+      const QString anchor = name == u"labelTelemetry"_s ? u"what-is-sent"_s : u"daily-usage-report"_s;
+      EXPECT_TRUE(label->text().contains(link + anchor + u'"'));
+    }
+    dialog.reject();
+  }
+}
+
 TEST(PreferencesLanguageTest, MinimumSizeKeepsTranslatedAppearanceControlsReachable) {
   for (const QString& requested : {u"en_US"_s, u"zh_CN"_s, u"zh_TW"_s}) {
     SCOPED_TRACE(requested.toStdString());
@@ -384,15 +582,17 @@ TEST(PreferencesLanguageTest, MinimumSizeKeepsTranslatedAppearanceControlsReacha
     auto* pages = dialog.findChild<QStackedWidget*>(u"pagesStack"_s);
     auto* scroll = dialog.findChild<QScrollArea*>(u"appearanceScrollArea"_s);
     auto* label = dialog.findChild<QLabel*>(u"labelLanguage"_s);
-    auto* combo = dialog.findChild<QComboBox*>(u"languageCombo"_s);
+    auto* combo = dialog.findChild<PJ::ComboBox*>(u"languageCombo"_s);
     auto* notice = dialog.findChild<QLabel*>(u"labelLanguageRestart"_s);
-    auto* last_control = dialog.findChild<QWidget*>(u"mcpServerToggle"_s);
+    auto* mcp_toggle = dialog.findChild<QWidget*>(u"mcpServerToggle"_s);
+    auto* last_control = dialog.findChild<QWidget*>(u"scrubberStreamingMemoryMiB"_s);
     auto* mcp_label = dialog.findChild<QLabel*>(u"labelMcpServer"_s);
     ASSERT_NE(pages, nullptr);
     ASSERT_NE(scroll, nullptr);
     ASSERT_NE(label, nullptr);
     ASSERT_NE(combo, nullptr);
     ASSERT_NE(notice, nullptr);
+    ASSERT_NE(mcp_toggle, nullptr);
     ASSERT_NE(last_control, nullptr);
     ASSERT_NE(mcp_label, nullptr);
     EXPECT_TRUE(mcp_label->wordWrap());
@@ -407,7 +607,7 @@ TEST(PreferencesLanguageTest, MinimumSizeKeepsTranslatedAppearanceControlsReacha
     EXPECT_GE(mcp_label->height(), mcp_label->heightForWidth(mcp_label->width()));
     for (QWidget* control :
          {static_cast<QWidget*>(label), static_cast<QWidget*>(combo), static_cast<QWidget*>(notice),
-          static_cast<QWidget*>(mcp_label), last_control}) {
+          static_cast<QWidget*>(mcp_label), mcp_toggle, last_control}) {
       scroll->ensureWidgetVisible(control, 0, 0);
       QCoreApplication::processEvents();
       EXPECT_TRUE(control->isVisible());

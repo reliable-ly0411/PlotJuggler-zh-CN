@@ -81,7 +81,7 @@ endfunction()
 # Both the full application build and the standalone i18n project run this
 # exact executable against the production catalog (no test-only translations).
 function(pj_add_app_language_test)
-    find_package(Qt6 REQUIRED COMPONENTS Test Xml)
+    find_package(Qt6 REQUIRED COMPONENTS Test Widgets Xml)
     get_filename_component(app_dir "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/.." ABSOLUTE)
     add_executable(app_language_test "${app_dir}/tests/app_language_test.cpp")
     set_target_properties(app_language_test PROPERTIES AUTOMOC ON)
@@ -110,10 +110,62 @@ function(pj_add_app_language_test)
         target_compile_options(browser_language_test PRIVATE ${PJ_WARNING_FLAGS})
     endif()
     add_test(NAME BrowserLanguageTest COMMAND browser_language_test)
+
+    if(NOT CMAKE_CROSSCOMPILING AND TARGET Qt6::qmake)
+        add_test(NAME QtTranslationPaths
+            COMMAND "${CMAKE_COMMAND}"
+                "-DTEST_BINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}/translation-path-tests"
+                "-DQT_QMAKE=$<TARGET_FILE:Qt6::qmake>"
+                "-DQT_CONFIG_DIR=${Qt6_DIR}"
+                "-DGENERATOR_PLATFORM=${CMAKE_GENERATOR_PLATFORM}"
+                "-DGENERATOR_TOOLSET=${CMAKE_GENERATOR_TOOLSET}"
+                "-DHOST_PATH=${QT_HOST_PATH}"
+                "-DTEST_GENERATOR=${CMAKE_GENERATOR}"
+                "-DLANGUAGE_CMAKE=${app_dir}/cmake/PjAppLanguage.cmake"
+                -P "${app_dir}/tests/i18n/check_translation_paths.cmake")
+        set_tests_properties(QtTranslationPaths PROPERTIES TIMEOUT 180)
+    endif()
+
+    add_executable(qt_file_dialog_language_test "${app_dir}/tests/qt_file_dialog_language_test.cpp")
+    set_target_properties(qt_file_dialog_language_test PROPERTIES AUTOMOC ON WIN32_EXECUTABLE FALSE)
+    target_link_libraries(qt_file_dialog_language_test PRIVATE pj_app_language Qt6::Widgets Qt6::Test)
+    if(DEFINED PJ_WARNING_FLAGS)
+        target_compile_options(qt_file_dialog_language_test PRIVATE ${PJ_WARNING_FLAGS})
+    endif()
+    if(MSVC)
+        target_compile_options(qt_file_dialog_language_test PRIVATE /utf-8)
+    endif()
+    add_test(NAME QtFileDialogLanguageTest COMMAND qt_file_dialog_language_test)
+    set_tests_properties(QtFileDialogLanguageTest PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
     if(Python3_Interpreter_FOUND)
+        set(_pj_qm_dir "${CMAKE_CURRENT_BINARY_DIR}/translations")
         add_test(NAME TranslationCatalog4x
             COMMAND "${Python3_EXECUTABLE}" "${app_dir}/../tests/check_translations_4x.py"
-                --lupdate $<TARGET_FILE:Qt6::lupdate>)
-        set_tests_properties(TranslationCatalog4x PROPERTIES WORKING_DIRECTORY "${app_dir}/..")
+                --lupdate $<TARGET_FILE:Qt6::lupdate>
+                --catalog "${app_dir}/translations/plotjuggler4_zh_CN.ts")
+        add_test(NAME TraditionalTranslationCatalog4x
+            COMMAND "${Python3_EXECUTABLE}" "${app_dir}/../tests/check_translations_4x.py"
+                --lupdate $<TARGET_FILE:Qt6::lupdate>
+                --catalog "${app_dir}/translations/plotjuggler4_zh_TW.ts")
+        add_test(NAME TranslationValidator4x
+            COMMAND "${Python3_EXECUTABLE}" "${app_dir}/../tests/test_check_translations_4x.py")
+        set_tests_properties(TranslationCatalog4x TraditionalTranslationCatalog4x TranslationValidator4x PROPERTIES
+            WORKING_DIRECTORY "${app_dir}/.."
+            TIMEOUT 120)
+        execute_process(COMMAND "${Python3_EXECUTABLE}" -c "import fontTools"
+            RESULT_VARIABLE _pj_fonttools_rc OUTPUT_QUIET ERROR_QUIET)
+        if(_pj_fonttools_rc EQUAL 0)
+            add_test(NAME CjkFontCoverage
+                COMMAND "${Python3_EXECUTABLE}" "${app_dir}/../scripts/make_cjk_font_subset.py"
+                    --check
+                    --qm "${_pj_qm_dir}/plotjuggler4_zh_CN.qm"
+                    --qm "${_pj_qm_dir}/plotjuggler4_zh_TW.qm")
+            add_test(NAME CjkFontCoverageTests
+                COMMAND "${Python3_EXECUTABLE}" "${app_dir}/../tests/test_cjk_font_coverage.py")
+            set_tests_properties(CjkFontCoverage CjkFontCoverageTests PROPERTIES
+                WORKING_DIRECTORY "${app_dir}/.."
+                TIMEOUT 60)
+        endif()
     endif()
 endfunction()

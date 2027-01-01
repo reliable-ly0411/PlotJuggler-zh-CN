@@ -25,19 +25,57 @@ QList<AppLanguage::Choice> AppLanguage::supportedLanguages() {
   return {{u"zh_CN"_s, u"简体中文"_s}, {u"zh_TW"_s, u"繁體中文（台灣）"_s}, {u"en_US"_s, u"English"_s}};
 }
 
-QString AppLanguage::normalizedLanguage(const QString& language) {
-  QString canonical = language;
-  canonical.replace(u'-', u'_');
-  for (const auto& choice : supportedLanguages()) {
-    if (canonical == choice.code) {
+static QString supportedCode(QString language) {
+  language.replace(u'-', u'_');
+  for (const auto& choice : AppLanguage::supportedLanguages()) {
+    if (language == choice.code) {
       return choice.code;
     }
   }
-  return u"en_US"_s;
+  return {};
+}
+
+bool AppLanguage::isSupportedLanguage(const QString& language) {
+  return !supportedCode(language).isEmpty();
+}
+
+QString AppLanguage::normalizedLanguage(const QString& language) {
+  const QString code = supportedCode(language);
+  return code.isEmpty() ? u"en_US"_s : code;
 }
 
 QString AppLanguage::preferredLanguage(const QSettings& settings) {
   return normalizedLanguage(settings.value(kPreferenceKey, u"zh_CN"_s).toString());
+}
+
+AppLanguage::CliLanguageSelection AppLanguage::resolveCliLanguage(
+    const QStringList& arguments, const QSettings& settings) {
+  bool has_cli = false;
+  QString requested;
+  for (qsizetype i = 1; i < arguments.size(); ++i) {
+    const QString& arg = arguments[i];
+    if (arg == "--"_L1) {
+      break;
+    }
+    if (arg == "--language"_L1) {
+      if (i + 1 < arguments.size()) {
+        requested = arguments[++i];
+        has_cli = true;
+      }
+      continue;
+    }
+    if (arg.startsWith("--language="_L1)) {
+      requested = arg.mid(11);
+      has_cli = true;
+    }
+  }
+  if (!has_cli) {
+    return {preferredLanguage(settings), {}};
+  }
+  if (const QString code = supportedCode(requested); !code.isEmpty()) {
+    return {code, {}};
+  }
+  return {u"en_US"_s, requested};
 }
 
 AppLanguage::AppLanguage(QCoreApplication& app, const QString& language)
@@ -51,8 +89,8 @@ AppLanguage::AppLanguage(QCoreApplication& app, const QString& language)
   previous_plugin_language_ = qgetenv("PLOTJUGGLER_UI_LANGUAGE");
   qputenv("PLOTJUGGLER_UI_LANGUAGE", language_.toUtf8());
   if (language_ != "en_US"_L1) {
-    catalog_loaded_ = translator_.load(u":/i18n/plotjuggler4_%1.qm"_s.arg(language_)) &&
-                      app_.installTranslator(&translator_);
+    catalog_loaded_ =
+        translator_.load(u":/i18n/plotjuggler4_%1.qm"_s.arg(language_)) && app_.installTranslator(&translator_);
     if (!catalog_loaded_) {
       qWarning().noquote() << "Translation catalog is missing for" << language_ << "; using English source text";
     }
@@ -72,8 +110,8 @@ AppLanguage::~AppLanguage() {
 
 }  // namespace PJ
 
-// Keep essential native-dialog buttons translated even when a Qt kit omits its
-// qtbase catalog. Qt6 uses QPlatformTheme for QDialogButtonBox's standard labels.
+// Keep the application's wording for standard buttons when lrelease merges qtbase.
+// Qt 6 looks up QDialogButtonBox labels in the QPlatformTheme context.
 [[maybe_unused]] static const char* const kStandardButtonKeys[] = {
     QT_TRANSLATE_NOOP("QPlatformTheme", "OK"),       QT_TRANSLATE_NOOP("QPlatformTheme", "Save"),
     QT_TRANSLATE_NOOP("QPlatformTheme", "Save All"), QT_TRANSLATE_NOOP("QPlatformTheme", "Open"),

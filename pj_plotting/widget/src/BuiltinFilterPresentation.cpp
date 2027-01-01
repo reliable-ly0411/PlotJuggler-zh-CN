@@ -57,18 +57,16 @@ constexpr const char* kTranslationSources[] = {
 };
 
 constexpr std::string_view kBuiltinIds[] = {
-    "none",           "absolute",        "scale",          "derivative",
-    "integral",       "moving_average",  "moving_rms",     "moving_variance",
-    "outlier_removal", "samples_counter", "binary_filter", "time_since_previous",
+    "none",       "absolute",        "scale",           "derivative",      "integral",      "moving_average",
+    "moving_rms", "moving_variance", "outlier_removal", "samples_counter", "binary_filter", "time_since_previous",
 };
 
 /// Translate only registered display text; never guess at unknown metadata.
 QString displayText(const std::string& source) {
-  const auto key = std::find_if(std::begin(kTranslationSources), std::end(kTranslationSources), [&](const char* text) {
-    return source == text;
-  });
+  const auto key = std::find_if(
+      std::begin(kTranslationSources), std::end(kTranslationSources), [&](const char* text) { return source == text; });
   return key == std::end(kTranslationSources) ? QString::fromStdString(source)
-                                             : QCoreApplication::translate("PJ::BuiltinFilters", *key);
+                                              : QCoreApplication::translate("PJ::BuiltinFilters", *key);
 }
 
 }  // namespace

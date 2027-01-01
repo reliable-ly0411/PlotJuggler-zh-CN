@@ -5138,7 +5138,10 @@ void MainWindow::showEvent(QShowEvent* event) {
 #ifdef PJ_WASM_ENABLE_INGRESS_PROBE
   if (!property("pjWasmReadyReported").toBool()) {
     setProperty("pjWasmReadyReported", true);
-    QTimer::singleShot(0, this, []() { qInfo("PJ_WASM_APP_READY"); });
+    QTimer::singleShot(0, this, [this]() {
+      reportWasmCjkProbe(this);
+      qInfo("PJ_WASM_APP_READY");
+    });
   }
 #endif
 

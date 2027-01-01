@@ -25,6 +25,7 @@
 #include <chrono>
 #include <utility>
 
+#include "AppLanguage.h"
 #include "LoadInput.h"
 #include "SecretKeys.h"
 #include "pj_runtime/PluginSettingsKeys.h"
@@ -603,8 +604,9 @@ std::optional<QVariant> BrowserPersistence::sanitizePreference(const QString& ke
       return value.toString();
     }
     case ValueKind::kLanguage: {
+      // Only a canonical supported code: aliases and unknown values are dropped.
       if (value.metaType().id() != QMetaType::QString ||
-          (value.toString() != "zh_CN"_L1 && value.toString() != "zh_TW"_L1 && value.toString() != "en_US"_L1)) {
+          AppLanguage::normalizedLanguage(value.toString()) != value.toString()) {
         return std::nullopt;
       }
       return value.toString();

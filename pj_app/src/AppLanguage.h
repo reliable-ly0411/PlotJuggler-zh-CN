@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 
-#include <QString>
+#include <QByteArray>
 #include <QList>
+#include <QString>
+#include <QStringList>
 #include <QTranslator>
 
 class QCoreApplication;
@@ -25,12 +27,24 @@ class AppLanguage final {
 
   [[nodiscard]] static QList<Choice> supportedLanguages();
 
+  struct CliLanguageSelection {
+    QString language;
+    QString unsupported_value;
+  };
+
+  // True for zh_CN/zh-CN, zh_TW/zh-TW, and en_US/en-US.
+  [[nodiscard]] static bool isSupportedLanguage(const QString& language);
+
   // Accepts the exact supported locale codes, also with BCP-47 hyphens.
   // Other regions/scripts are not guessed; unsupported values use English.
   [[nodiscard]] static QString normalizedLanguage(const QString& language);
 
   // A fresh profile starts in Simplified Chinese, independent of the OS locale.
   [[nodiscard]] static QString preferredLanguage(const QSettings& settings);
+
+  // Resolves the session language from --language in `arguments` (or `settings` when absent) before
+  // QCommandLineParser runs, so --help translates too. Leaves `unsupported_value` empty when valid or absent.
+  [[nodiscard]] static CliLanguageSelection resolveCliLanguage(const QStringList& arguments, const QSettings& settings);
 
   explicit AppLanguage(QCoreApplication& app, const QString& language);
   ~AppLanguage();

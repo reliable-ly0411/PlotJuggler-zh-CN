@@ -25,15 +25,15 @@ enum class Colormap : uint8_t {
 /// Number of colormaps (rows in the LUT texture); keep in sync with the enum.
 inline constexpr int kColormapCount = 4;
 
-/// Untranslated display name ("Turbo", "Viridis", ...), a tr()-ready literal so every view lists the same names in enum
-/// order.
+/// Untranslated display name ("Turbo", "Viridis", ...), registered under the "PJ::Colormap" context. Callers
+/// displaying it in the UI should use colormapDisplayName().
 [[nodiscard]] const char* colormapName(Colormap colormap) noexcept;
 
 /// Localized presentation only; never use as a serialized colormap token.
 [[nodiscard]] QString colormapDisplayName(Colormap colormap);
-/// Persisted layout-XML spelling ("turbo", "viridis", "plasma", "grayscale"), the
-/// one mapping shared by every view that saves a colormap by name: colormapName()
-/// lowercased, so a renamed label changes the saved layouts too.
+
+/// Persisted layout-XML spelling ("turbo", "viridis", "plasma", "grayscale"): colormapName() lowercased, so renaming a
+/// label changes saved layouts too.
 [[nodiscard]] QString colormapToken(Colormap colormap);
 /// Every colormapToken(), in enum order.
 [[nodiscard]] QStringList colormapTokens();

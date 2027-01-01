@@ -42,6 +42,7 @@
 #include "pj_runtime/DataProcessorService.h"
 #include "pj_runtime/SessionManager.h"
 #include "pj_runtime/Time.h"
+#include "pj_scripting/filter_catalogue.h"
 #include "pj_scripting/lua_siso_transform.h"
 #include "pj_scripting/script_engine.h"
 #include "pj_widgets/FrameworkTokens.h"
@@ -87,11 +88,11 @@ QString curveKey(DatasetId dataset_id, TopicId topic_id, std::size_t column) {
 // preview PlotWidget.
 const QString kFilteredPreviewTitle = u"__filter_preview__"_s;
 
-// UI labels may be localized; generated topic names retain the catalog's name.
+// UI labels may be localized; generated topic names keep the catalog's name.
 constexpr int kCanonicalFilterNameRole = Qt::UserRole + 1;
 
-// Process-global "copied filter" (id + params JSON) — survives across panel
-// instances so a filter can be copied from one plot and pasted onto another.
+// Process-global "copied filter" (id + params JSON): survives across panel instances so a filter copied from one plot
+// can be pasted onto another.
 struct ClipboardFilter {
   std::string id;
   std::string params;
@@ -257,13 +258,12 @@ void FilterEditorPanel::populateTransforms() {
     }
     QString display_name = QString::fromStdString(label);
     QString description;
-    for (const scripting::FilterClass& filter : filter_classes_) {
-      if (filter.id == id && filter.name == label) {
-        const auto display = builtinFilterPresentation(filter);
-        display_name = display.name;
-        description = display.description;
-        break;
-      }
+    const auto* catalogue = session_->dataProcessorService().filterCatalogue();
+    if (const scripting::CatalogueEntry* entry = catalogue != nullptr ? catalogue->find(id) : nullptr;
+        entry != nullptr && entry->cls.name == label) {
+      const auto display = builtinFilterPresentation(entry->cls);
+      display_name = display.name;
+      description = display.description;
     }
     auto* item = new QListWidgetItem(display_name, ui_->transform_list);
     item->setToolTip(description);
@@ -657,7 +657,8 @@ void FilterEditorPanel::refreshPreview() {
   applyGhostPens();
 
   const QListWidgetItem* transform_item = ui_->transform_list->currentItem();
-  const QString transform_label = transform_item ? transform_item->data(kCanonicalFilterNameRole).toString() : QString();
+  const QString transform_label =
+      transform_item ? transform_item->data(kCanonicalFilterNameRole).toString() : QString();
   const QString alias = ui_->alias_edit->text();
 
   for (PreviewSeries& entry : preview_series_) {
@@ -670,8 +671,11 @@ void FilterEditorPanel::refreshPreview() {
       if (preview_series_.size() == 1 && !alias.isEmpty()) {
         title = alias;
       } else {
+        const auto config = source_filters_.constFind(entry.source_key);
+        const QString label =
+            config == source_filters_.constEnd() ? transform_label : labelForId(config->first.toStdString());
         title = withDatasetQualifier(
-            readableName(entry.input) + "[" + transform_label + "]", sharedNameQualifier(catalog_, entry.input.name));
+            readableName(entry.input) + "[" + label + "]", sharedNameQualifier(catalog_, entry.input.name));
       }
       entry.filtered->setTitle(title.isEmpty() ? tr("filtered") : title);
       // The adapter computes its samples lazily: mark it stale so a parameter edit (same ghost set) re-runs the filter

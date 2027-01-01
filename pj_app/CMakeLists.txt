@@ -497,7 +497,7 @@ if(PJ_BUILD_TESTS)
             src/RuntimeAudit.h
             src/KeySequence.cpp
             src/RasterKeyMap.cpp
-        LIBS Qt6::Widgets Qt6::Xml
+        LIBS Qt6::Widgets Qt6::Xml pj_app_language
     )
     set_target_properties(pj_app_unit_tests PROPERTIES AUTOMOC ON)
     target_compile_definitions(pj_app_unit_tests PRIVATE

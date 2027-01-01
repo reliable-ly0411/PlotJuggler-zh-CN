@@ -99,7 +99,8 @@ class MeshImport {
       mesh.error = QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "mesh import threw: %1")
                        .arg(QString::fromUtf8(error.what()));
     } catch (...) {
-      mesh.error = QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "mesh import threw an unknown exception");
+      mesh.error =
+          QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "mesh import threw an unknown exception");
     }
     return mesh;
   }

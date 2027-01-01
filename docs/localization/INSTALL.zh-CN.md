@@ -2,7 +2,7 @@
 
 日常使用可下载正式版 [`v4.2.2+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1)（Latest）。如需试用上游 4.2.3 的新功能，请选择预发布版 [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1)。
 
-`4.2.3-zh.2.dev.2` 是未发布的开发标识，没有独立标签或安装包。请按完整版本号选择指南，从同一发布页下载安装包和 `SHA256SUMS.txt`。请按各版的系统要求选择格式。
+`4.2.3-zh.2.dev.3` 是未发布的开发标识，没有独立标签或安装包。请按完整版本号选择指南，从同一发布页下载安装包和 `SHA256SUMS.txt`。请按各版的系统要求选择格式。
 
 | 上游来源 | 汉化标签与下载 | 版本与主要改动 | 本仓库文档 |
 | --- | --- | --- | --- |

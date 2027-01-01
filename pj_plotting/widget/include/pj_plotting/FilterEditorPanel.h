@@ -110,8 +110,8 @@ class FilterEditorPanel : public QWidget {
   /// Rebuilds the parameter form for `id`'s schema and drives it from a params JSON string (keys = parameter names):
   /// the data-only path to repopulate the editor from a remembered or clipboard config without a processor.
   void setWidgetsFromParams(const std::string& id, const std::string& params_json);
-  /// Presentation-only copy of the bundled schema, with localized labels but
-  /// unchanged parameter keys and values; empty for parameterless / unknown ids.
+  /// The parameter schema for a filter id (from the bundled Luau classes) with localized labels; keys and values are
+  /// unchanged. Empty for a parameterless or unknown id.
   [[nodiscard]] std::vector<scripting::ParamSpec> schemaForId(const std::string& id) const;
   void onCopy();        // serialize the visible filter (id + params JSON) to a process-global clipboard
   void onPaste();       // restore a copied filter into the panels

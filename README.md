@@ -4,7 +4,7 @@
 
 日常使用可下载正式版 [`v4.2.2+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1)（[Latest](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest)）。如需试用上游 4.2.3 的新功能，请选择预发布版 [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1)。
 
-开发线 `4.2.3-zh.2.dev.2` 同步到上游 [`main` 的 `16de7a19`](https://github.com/PlotJuggler/PlotJuggler/commit/16de7a1908a712f332edbb6db0acfd95b23ec1e4)，包含正式标签 [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) 之后的 19 个提交。该开发版本未发布，没有对应的标签或安装包。
+开发线 `4.2.3-zh.2.dev.3` 同步到上游 [`main` 的 `5c9e6717`](https://github.com/PlotJuggler/PlotJuggler/commit/5c9e6717ec0fbe7d6a3ea32be925718692ed7f32)，包含正式标签 [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) 之后的 20 个提交。本次同步纳入上游的界面语言选择和命令行帮助翻译。新配置默认使用简体中文，保留繁體中文（台灣）、English 和本仓随包插件的中文支持。该开发版本未发布，没有对应的标签或安装包。
 
 ## 下载与安装中文版
 
@@ -38,7 +38,7 @@
 
 [安装与使用](docs/localization/INSTALL.zh-CN.md) · [汉化与插件](docs/localization/README.zh-CN.md) · [源码构建](docs/BUILDING.md) · [全部发布](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases) · [反馈问题](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/issues)
 
-以下为[上游 PlotJuggler `16de7a19` 的 README](https://github.com/PlotJuggler/PlotJuggler/blob/16de7a1908a712f332edbb6db0acfd95b23ec1e4/README.md) 原文。下方的 CI 徽章、系统要求、下载链接和安装命令属于上游项目。
+以下为[上游 PlotJuggler `5c9e6717` 的 README](https://github.com/PlotJuggler/PlotJuggler/blob/5c9e6717ec0fbe7d6a3ea32be925718692ed7f32/README.md) 原文。下方的 CI 徽章、系统要求、下载链接和安装命令属于上游项目。
 
 ---
 

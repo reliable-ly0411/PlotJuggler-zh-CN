@@ -58,7 +58,9 @@ QList<PresetEntry> parsePresetCatalog(const QByteArray& json, const QUrl& index_
   QJsonParseError parse_error;
   const QJsonDocument document = QJsonDocument::fromJson(json, &parse_error);
   if (parse_error.error != QJsonParseError::NoError) {
-    return fail(QCoreApplication::translate("PresetCatalog", "preset index is not valid JSON: %1").arg(parse_error.errorString()));
+    return fail(
+        QCoreApplication::translate("PresetCatalog", "preset index is not valid JSON: %1")
+            .arg(parse_error.errorString()));
   }
   const QJsonValue presets = document.object().value(u"presets"_s);
   if (!presets.isArray()) {
@@ -80,7 +82,8 @@ QList<PresetEntry> parsePresetCatalog(const QByteArray& json, const QUrl& index_
     if (!readString(object, u"id"_s, &entry.id) || !readString(object, u"title"_s, &entry.title) ||
         !readString(object, u"description"_s, &entry.description) || !readString(object, u"layout"_s, &layout) ||
         !readString(object, u"thumbnail"_s, &thumbnail)) {
-      return fail(QCoreApplication::translate("PresetCatalog", "preset #%1 has a field that is not a string").arg(position));
+      return fail(
+          QCoreApplication::translate("PresetCatalog", "preset #%1 has a field that is not a string").arg(position));
     }
     if (entry.id.isEmpty()) {
       return fail(QCoreApplication::translate("PresetCatalog", "preset #%1 has no id").arg(position));
@@ -93,15 +96,18 @@ QList<PresetEntry> parsePresetCatalog(const QByteArray& json, const QUrl& index_
       entry.title = entry.id;
     }
     if (layout.isEmpty() || !resolveReference(index_url, layout, &entry.layout_url)) {
-      return fail(QCoreApplication::translate("PresetCatalog", "preset \"%1\" has no usable http(s) layout").arg(entry.id));
+      return fail(
+          QCoreApplication::translate("PresetCatalog", "preset \"%1\" has no usable http(s) layout").arg(entry.id));
     }
     if (!thumbnail.isEmpty() && !resolveReference(index_url, thumbnail, &entry.thumbnail_url)) {
-      return fail(QCoreApplication::translate("PresetCatalog", "preset \"%1\" has no usable http(s) thumbnail").arg(entry.id));
+      return fail(
+          QCoreApplication::translate("PresetCatalog", "preset \"%1\" has no usable http(s) thumbnail").arg(entry.id));
     }
     const QJsonValue listed = object.value(u"listed"_s);
     if (!listed.isUndefined() && !listed.isNull() && !listed.isBool()) {
-      return fail(QCoreApplication::translate("PresetCatalog", "preset \"%1\" has a \"listed\" that is not true or false")
-                      .arg(entry.id));
+      return fail(
+          QCoreApplication::translate("PresetCatalog", "preset \"%1\" has a \"listed\" that is not true or false")
+              .arg(entry.id));
     }
     entry.listed = listed.toBool(true);
     entries.append(std::move(entry));

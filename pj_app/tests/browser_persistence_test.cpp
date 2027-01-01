@@ -151,8 +151,11 @@ TEST(BrowserPersistencePolicy, LanguagePreferenceAcceptsOnlyCanonicalSupportedCo
     EXPECT_EQ(envelope.values.value(u"Preferences::language"_s), QVariant(language));
   }
   for (const QString& rejected :
-       {u"zh-CN"_s, u"zh-TW"_s, u"zh_HK"_s, u"zh-Hant"_s, u"fr_FR"_s, u"/private/path"_s, QString{}}) {
+       {u"zh-CN"_s, u"zh-TW"_s, u"en-US"_s, u"zh_cn"_s, u"zh_CN "_s, u"zh_HK"_s, u"zh-Hant"_s, u"fr_FR"_s,
+        u"/private/path"_s, QString{}}) {
     EXPECT_FALSE(BrowserPersistence::sanitizePreference(u"Preferences::language"_s, rejected).has_value());
+    const QByteArray stored = u"{\"version\":1,\"values\":{\"Preferences::language\":\"%1\"}}"_s.arg(rejected).toUtf8();
+    EXPECT_FALSE(BrowserPersistenceTestPeer::decodePreferences(stored).values.contains(u"Preferences::language"_s));
   }
   EXPECT_FALSE(BrowserPersistence::sanitizePreference(u"Preferences::language"_s, true).has_value());
   EXPECT_FALSE(BrowserPersistence::sanitizePreference(u"Preferences::language"_s, 1).has_value());

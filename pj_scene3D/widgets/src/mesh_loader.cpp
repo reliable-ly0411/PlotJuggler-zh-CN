@@ -371,11 +371,12 @@ MeshData buildMeshData(const aiScene* scene, bool flip_to_z_up, const QString& s
     ++node_count;
     max_node_depth = std::max(max_node_depth, depth);
     if (!modelStructureFits(scene->mNumMaterials, node_count, max_node_depth)) {
-      out.error = QCoreApplication::translate(
-                      "pj::scene3d::MeshDiagnostics",
-                      "model exceeds structure limits in %1 (%2 materials, %3 nodes, depth %4)")
-                      .arg(
-          source, QString::number(scene->mNumMaterials), QString::number(node_count), QString::number(max_node_depth));
+      out.error =
+          QCoreApplication::translate(
+              "pj::scene3d::MeshDiagnostics", "model exceeds structure limits in %1 (%2 materials, %3 nodes, depth %4)")
+              .arg(
+                  source, QString::number(scene->mNumMaterials), QString::number(node_count),
+                  QString::number(max_node_depth));
       return out;
     }
     for (unsigned int child_index = 0; child_index < node->mNumChildren; ++child_index) {
@@ -420,11 +421,11 @@ MeshData buildMeshData(const aiScene* scene, bool flip_to_z_up, const QString& s
     }
   }
   if (!modelMeshCountsFit(vertex_count, index_count, submesh_count)) {
-    out.error = QCoreApplication::translate(
-                      "pj::scene3d::MeshDiagnostics",
-                      "model exceeds geometry limits in %1 (%2 vertices, %3 indices, %4 submeshes)")
-                      .arg(
-        source, QString::number(vertex_count), QString::number(index_count), QString::number(submesh_count));
+    out.error =
+        QCoreApplication::translate(
+            "pj::scene3d::MeshDiagnostics",
+            "model exceeds geometry limits in %1 (%2 vertices, %3 indices, %4 submeshes)")
+            .arg(source, QString::number(vertex_count), QString::number(index_count), QString::number(submesh_count));
     return out;
   }
   out.vertices.reserve(static_cast<std::size_t>(vertex_count));
@@ -439,9 +440,9 @@ MeshData buildMeshData(const aiScene* scene, bool flip_to_z_up, const QString& s
     materials.push_back(std::make_shared<const Material>(readMaterial(scene, i, base_dir, &texture_budget)));
   }
   if (texture_budget.exceeded) {
-    out.error = QCoreApplication::translate(
-                    "pj::scene3d::MeshDiagnostics", "model exceeds the embedded-texture limit in %1")
-                    .arg(source);
+    out.error =
+        QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "model exceeds the embedded-texture limit in %1")
+            .arg(source);
     return out;
   }
   const glm::mat3 extra = flip_to_z_up ? zUpFromYUpRotation() : glm::mat3(1.0f);
@@ -456,8 +457,8 @@ MeshData buildMeshData(const aiScene* scene, bool flip_to_z_up, const QString& s
       texture_budget.bytes);
   if (!retained.has_value() || *retained > kSceneLimits.max_model_retained_bytes_per_mesh) {
     out = {};
-    out.error = QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "model would retain more than %1 MiB").arg(
-        kSceneLimits.max_model_retained_bytes_per_mesh / (1024ULL * 1024ULL));
+    out.error = QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "model would retain more than %1 MiB")
+                    .arg(kSceneLimits.max_model_retained_bytes_per_mesh / (1024ULL * 1024ULL));
     return out;
   }
   out.ok = true;
@@ -484,9 +485,8 @@ MeshData MeshLoader::importFromFile(const QString& path, bool flip_to_z_up) {
     if (source_info.size() < 0 ||
         static_cast<std::uint64_t>(source_info.size()) > kSceneLimits.max_model_source_bytes) {
       MeshData out;
-      out.error =
-          QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "model source exceeds the %1 MiB limit")
-              .arg(kSceneLimits.max_model_source_bytes / (1024ULL * 1024ULL));
+      out.error = QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "model source exceeds the %1 MiB limit")
+                      .arg(kSceneLimits.max_model_source_bytes / (1024ULL * 1024ULL));
       return out;
     }
     Assimp::Importer importer;
@@ -520,9 +520,8 @@ MeshData MeshLoader::importFromMemory(const QByteArray& bytes, const QString& fo
   try {
     if (bytes.size() < 0 || static_cast<std::uint64_t>(bytes.size()) > kSceneLimits.max_model_source_bytes) {
       MeshData out;
-      out.error =
-          QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "model source exceeds the %1 MiB limit")
-              .arg(kSceneLimits.max_model_source_bytes / (1024ULL * 1024ULL));
+      out.error = QCoreApplication::translate("pj::scene3d::MeshDiagnostics", "model source exceeds the %1 MiB limit")
+                      .arg(kSceneLimits.max_model_source_bytes / (1024ULL * 1024ULL));
       return out;
     }
     Assimp::Importer importer;

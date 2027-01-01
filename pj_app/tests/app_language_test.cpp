@@ -6,6 +6,7 @@
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTranslator>
 
 #include "../../pj_widgets/include/pj_widgets/BundledPluginText.h"
 #include "AppLanguage.h"
@@ -74,23 +75,67 @@ class AppLanguageTest : public QObject {
   void normalizesSupportedLanguages_data() {
     QTest::addColumn<QString>("requested");
     QTest::addColumn<QString>("expected");
-    QTest::newRow("chinese") << u"zh_CN"_s << u"zh_CN"_s;
-    QTest::newRow("bcp47-chinese") << u"zh-CN"_s << u"zh_CN"_s;
-    QTest::newRow("traditional-chinese") << u"zh_TW"_s << u"zh_TW"_s;
-    QTest::newRow("bcp47-traditional-chinese") << u"zh-TW"_s << u"zh_TW"_s;
-    QTest::newRow("english") << u"en_US"_s << u"en_US"_s;
-    QTest::newRow("bcp47-english") << u"en-US"_s << u"en_US"_s;
-    QTest::newRow("unsupported") << u"fr_FR"_s << u"en_US"_s;
-    QTest::newRow("unsupported-region") << u"zh_HK"_s << u"en_US"_s;
-    QTest::newRow("ambiguous-chinese") << u"zh"_s << u"en_US"_s;
-    QTest::newRow("script-without-region") << u"zh-Hant"_s << u"en_US"_s;
-    QTest::newRow("empty") << QString{} << u"en_US"_s;
+    QTest::addColumn<bool>("supported");
+    QTest::newRow("chinese") << u"zh_CN"_s << u"zh_CN"_s << true;
+    QTest::newRow("bcp47-chinese") << u"zh-CN"_s << u"zh_CN"_s << true;
+    QTest::newRow("traditional-chinese") << u"zh_TW"_s << u"zh_TW"_s << true;
+    QTest::newRow("bcp47-traditional-chinese") << u"zh-TW"_s << u"zh_TW"_s << true;
+    QTest::newRow("english") << u"en_US"_s << u"en_US"_s << true;
+    QTest::newRow("bcp47-english") << u"en-US"_s << u"en_US"_s << true;
+    QTest::newRow("unsupported") << u"fr_FR"_s << u"en_US"_s << false;
+    QTest::newRow("unsupported-region") << u"zh_HK"_s << u"en_US"_s << false;
+    QTest::newRow("ambiguous-chinese") << u"zh"_s << u"en_US"_s << false;
+    QTest::newRow("script-without-region") << u"zh-Hant"_s << u"en_US"_s << false;
+    QTest::newRow("empty") << QString{} << u"en_US"_s << false;
   }
 
   void normalizesSupportedLanguages() {
     QFETCH(QString, requested);
     QFETCH(QString, expected);
+    QFETCH(bool, supported);
     QCOMPARE(PJ::AppLanguage::normalizedLanguage(requested), expected);
+    QCOMPARE(PJ::AppLanguage::isSupportedLanguage(requested), supported);
+  }
+
+  void resolvesCliLanguageBeforeParser_data() {
+    QTest::addColumn<QString>("saved");
+    QTest::addColumn<QStringList>("arguments");
+    QTest::addColumn<QString>("expected_language");
+    QTest::addColumn<QString>("expected_unsupported");
+    QTest::newRow("saved-default") << u"zh_CN"_s << QStringList{u"plotjuggler4"_s, u"--help"_s} << u"zh_CN"_s
+                                   << QString{};
+    QTest::newRow("cli-overrides-saved") << u"zh_CN"_s
+                                         << QStringList{u"plotjuggler4"_s, u"--language"_s, u"zh_TW"_s, u"--help"_s}
+                                         << u"zh_TW"_s << QString{};
+    QTest::newRow("equals-form") << u"en_US"_s << QStringList{u"plotjuggler4"_s, u"--language=zh-CN"_s} << u"zh_CN"_s
+                                 << QString{};
+    QTest::newRow("bcp47-english-no-warning")
+        << u"zh_CN"_s << QStringList{u"plotjuggler4"_s, u"--language"_s, u"en-US"_s} << u"en_US"_s << QString{};
+    QTest::newRow("unsupported-warns") << u"zh_CN"_s << QStringList{u"plotjuggler4"_s, u"--language"_s, u"fr_FR"_s}
+                                       << u"en_US"_s << u"fr_FR"_s;
+    QTest::newRow("last-flag-wins")
+        << u"en_US"_s << QStringList{u"plotjuggler4"_s, u"--language"_s, u"zh_CN"_s, u"--language=zh_TW"_s}
+        << u"zh_TW"_s << QString{};
+    QTest::newRow("stops-at-double-dash")
+        << u"zh_CN"_s << QStringList{u"plotjuggler4"_s, u"--"_s, u"--language"_s, u"zh_TW"_s} << u"zh_CN"_s
+        << QString{};
+    QTest::newRow("dangling-flag-keeps-saved")
+        << u"zh_TW"_s << QStringList{u"plotjuggler4"_s, u"--language"_s} << u"zh_TW"_s << QString{};
+  }
+
+  void resolvesCliLanguageBeforeParser() {
+    QFETCH(QString, saved);
+    QFETCH(QStringList, arguments);
+    QFETCH(QString, expected_language);
+    QFETCH(QString, expected_unsupported);
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+    QSettings settings(directory.filePath(u"preferences.ini"_s), QSettings::IniFormat);
+    settings.setValue(PJ::AppLanguage::kPreferenceKey, saved);
+    const auto resolved = PJ::AppLanguage::resolveCliLanguage(arguments, settings);
+    QCOMPARE(resolved.language, expected_language);
+    QCOMPARE(resolved.unsupported_value, expected_unsupported);
+    QCOMPARE(settings.value(PJ::AppLanguage::kPreferenceKey).toString(), saved);
   }
 
   void languageChoicesHaveDistinctEndonymsAndCanonicalCodes() {
@@ -136,6 +181,9 @@ class AppLanguageTest : public QObject {
     QVERIFY(directory.isValid());
     const QSettings settings(directory.filePath(u"preferences.ini"_s), QSettings::IniFormat);
     QCOMPARE(PJ::AppLanguage::preferredLanguage(settings), u"zh_CN"_s);
+    const auto startup = PJ::AppLanguage::resolveCliLanguage({u"plotjuggler4"_s, u"--help"_s}, settings);
+    QCOMPARE(startup.language, u"zh_CN"_s);
+    QVERIFY(startup.unsupported_value.isEmpty());
     QVERIFY(!settings.contains(PJ::AppLanguage::kPreferenceKey));
   }
 
@@ -185,6 +233,7 @@ class AppLanguageTest : public QObject {
         QCOMPARE(QCoreApplication::instance()->property("interfaceLanguage").toString(), u"zh_TW"_s);
         QCOMPARE(QCoreApplication::translate("PJ::DockWidget", "Plot"), u"繪圖"_s);
         QCOMPARE(QCoreApplication::translate("QPlatformTheme", "Save"), u"儲存"_s);
+        QCOMPARE(QCoreApplication::translate("QPlatformTheme", "Discard"), u"放棄"_s);
         QCOMPARE(QCoreApplication::translate("QPlatformTheme", "Cancel"), u"取消"_s);
         QCOMPARE(QCoreApplication::translate("QAbstractFileIconProvider", "File"), u"檔案"_s);
         QCOMPARE(
@@ -200,6 +249,7 @@ class AppLanguageTest : public QObject {
         const PJ::AppLanguage simplified(*QCoreApplication::instance(), u"zh_CN"_s);
         QCOMPARE(QCoreApplication::translate("PJ::DockWidget", "Plot"), u"绘图"_s);
         QCOMPARE(QCoreApplication::translate("QPlatformTheme", "Save"), u"保存"_s);
+        QCOMPARE(QCoreApplication::translate("QPlatformTheme", "Discard"), u"放弃"_s);
       }
       const PJ::AppLanguage unsupported(*QCoreApplication::instance(), u"zh_HK"_s);
       QVERIFY(!unsupported.catalogLoaded());
@@ -240,7 +290,22 @@ class AppLanguageTest : public QObject {
     QVERIFY(translated_error != QString::fromUtf8(read_error));
     const QString browser_name = u"原始資料 %2 测试.bin"_s;
     QVERIFY(translated_error.arg(browser_name).contains(browser_name));
+    const char* lost_error = "The browser lost the picked file %1.";
+    const QString lost = QCoreApplication::translate("PJ::FileSelectionService", lost_error);
+    QVERIFY(lost != QString::fromUtf8(lost_error));
+    QVERIFY(lost.arg(browser_name).contains(browser_name));
     QCOMPARE(QLocale(), data_locale);
+  }
+
+  void sessionHelpUsesTheSelectedLanguage() {
+    for (const QString& language : {u"zh_CN"_s, u"zh_TW"_s}) {
+      const PJ::AppLanguage selected(*QCoreApplication::instance(), language);
+      QVERIFY(selected.catalogLoaded());
+      QCOMPARE(
+          QCoreApplication::translate("AppLanguage", "Interface language for this session (zh_CN, zh_TW or en_US)."),
+          language == u"zh_CN"_s ? u"本次会话的界面语言（zh_CN、zh_TW 或 en_US）。"_s
+                                 : u"此工作階段的介面語言（zh_CN、zh_TW 或 en_US）。"_s);
+    }
   }
 
   void plotControlsUsePanelAndDesignerContexts() {
@@ -248,14 +313,18 @@ class AppLanguageTest : public QObject {
       const PJ::AppLanguage selected(*QCoreApplication::instance(), language);
       QVERIFY(selected.catalogLoaded());
       const bool simplified = language == u"zh_CN"_s;
-      QCOMPARE(QCoreApplication::translate("PJ::PlotConfigPanel", "Line width 1.0"),
-               simplified ? u"线宽 1.0"_s : u"線寬 1.0"_s);
-      QCOMPARE(QCoreApplication::translate("PlotYRangePanel", "Y Range"),
-               simplified ? u"Y 轴范围"_s : u"Y 軸範圍"_s);
-      QCOMPARE(QCoreApplication::translate("PJ::PlotStatsPanel", "Samples Count"),
-               simplified ? u"样本数"_s : u"樣本數"_s);
-      QCOMPARE(QCoreApplication::translate("PJ::BatchLoadDialog", "%1 files (%2):").arg(u"CSV"_s).arg(3),
-               simplified ? u"CSV 文件（3 个）："_s : u"CSV 檔案（3 個）："_s);
+      QCOMPARE(
+          QCoreApplication::translate("PJ::PlotConfigPanel", "Line width 1.0"),
+          simplified ? u"线宽 1.0"_s : u"線寬 1.0"_s);
+      QCOMPARE(
+          QCoreApplication::translate("PJ::PlotConfigPanel", "Steps (post)"),
+          simplified ? u"阶梯（后置）"_s : u"階梯（後置）"_s);
+      QCOMPARE(QCoreApplication::translate("PlotYRangePanel", "Y Range"), simplified ? u"Y 轴范围"_s : u"Y 軸範圍"_s);
+      QCOMPARE(
+          QCoreApplication::translate("PJ::PlotStatsPanel", "Samples Count"), simplified ? u"样本数"_s : u"樣本數"_s);
+      QCOMPARE(
+          QCoreApplication::translate("PJ::BatchLoadDialog", "%1 files (%2):").arg(u"CSV"_s).arg(3),
+          simplified ? u"CSV 文件（3 个）："_s : u"CSV 檔案（3 個）："_s);
     }
   }
 
@@ -316,6 +385,11 @@ class AppLanguageTest : public QObject {
     const auto text = [](const char* context, const char* source) {
       return QCoreApplication::translate(context, source);
     };
+    QCOMPARE(text("PreferencesContent", "Theme:"), u"佈景主題："_s);
+    QCOMPARE(text("QObject", "SceneEntities decode received no snapshot"), u"SceneEntities 解碼未收到快照"_s);
+    QCOMPARE(text("PJ::PlotWidget", "%1 vs %2"), u"%1 vs %2"_s);
+    QCOMPARE(text("pj::scene3d::UrdfParser", "the file name ends in .xacro"), u"檔名以 .xacro 結尾"_s);
+    QCOMPARE(text("pj::scene3d::UrdfParser", "found <%1>"), u"發現 <%1>"_s);
     const QString pause = text("LeftPanel", "Pause streaming");
     QCOMPARE(pause, u"暫停即時顯示（仍會接收資料）"_s);
     QCOMPARE(text("PJ::LeftPanel", "Pause streaming"), pause);
@@ -335,12 +409,13 @@ class AppLanguageTest : public QObject {
     QCOMPARE(text("PJ::Scene3DConfigPanel", "Show/hide visual meshes"), u"顯示或隱藏模型外觀網格"_s);
 
     QCOMPARE(text("PJ::SourcePromotionHost", "promoted"), u"已轉為檔案資料來源"_s);
-    QCOMPARE(text("PJ::MainWindow", "Failed to publish the source-promotion service for '%1': %2")
-                 .arg(u"CSV"_s, u"busy"_s),
-             u"無法為「CSV」發佈資料來源轉換服務：busy"_s);
+    QCOMPARE(
+        text("PJ::MainWindow", "Failed to publish the source-promotion service for '%1': %2").arg(u"CSV"_s, u"busy"_s),
+        u"無法為「CSV」發佈資料來源轉換服務：busy"_s);
     QCOMPARE(text("DatasetMergeActions", "canonical %1").arg(u"Image"_s), u"Image（標準格式）"_s);
-    QCOMPARE(text("PJ::ExtensionManager", "Not available for this platform (%1)").arg(u"linux-x86_64"_s),
-             u"此擴充功能不支援目前平台（linux-x86_64）"_s);
+    QCOMPARE(
+        text("PJ::ExtensionManager", "Not available for this platform (%1)").arg(u"linux-x86_64"_s),
+        u"此擴充功能不支援目前平台（linux-x86_64）"_s);
   }
 
   void reviewedTranslationBackport() {
@@ -434,8 +509,8 @@ class AppLanguageTest : public QObject {
           u"数据源“%1”是本机文件，网络托管的布局无法打开。"_s);
       QCOMPARE(QCoreApplication::translate("LeftPanel", "Stream", nullptr, -1), u"数据流"_s);
       QCOMPARE(QCoreApplication::translate("LeftPanel", "Start streaming", nullptr, -1), u"开始接收数据流"_s);
-      QCOMPARE(QCoreApplication::translate("LeftPanel", "Pause streaming", nullptr, -1),
-               u"暂停实时显示（继续接收数据）"_s);
+      QCOMPARE(
+          QCoreApplication::translate("LeftPanel", "Pause streaming", nullptr, -1), u"暂停实时显示（继续接收数据）"_s);
       QCOMPARE(
           QCoreApplication::translate("LeftPanel", "Streaming buffer length (seconds)", nullptr, -1),
           u"数据流缓冲时长（秒）"_s);
@@ -462,10 +537,10 @@ class AppLanguageTest : public QObject {
               "the stream is already rectified.",
               nullptr, -1),
           u"使用匹配的 CameraInfo 对图像进行畸变校正。关闭此选项可显示原始图像，\n例如当数据流已经过校正时。"_s);
-      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Resume streaming", nullptr, -1),
-               u"恢复实时显示"_s);
-      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Pause streaming", nullptr, -1),
-               u"暂停实时显示（继续接收数据）"_s);
+      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Resume streaming", nullptr, -1), u"恢复实时显示"_s);
+      QCOMPARE(
+          QCoreApplication::translate("PJ::LeftPanel", "Pause streaming", nullptr, -1),
+          u"暂停实时显示（继续接收数据）"_s);
       QCOMPARE(QCoreApplication::translate("PJ::MainWindow", "Start Streaming", nullptr, -1), u"开始接收数据流"_s);
       QCOMPARE(QCoreApplication::translate("PJ::MainWindow", "Streaming", nullptr, -1), u"数据流"_s);
       QCOMPARE(
@@ -474,8 +549,7 @@ class AppLanguageTest : public QObject {
           u"没有可录制的内容：请先启动一个流式数据源。"_s);
       QCOMPARE(
           QCoreApplication::translate(
-              "PJ::MainWindow", "Some of the layout's streaming sources could not be started:\n\n%1",
-              nullptr, -1),
+              "PJ::MainWindow", "Some of the layout's streaming sources could not be started:\n\n%1", nullptr, -1),
           u"布局中的部分流数据源无法启动：\n\n%1"_s);
       QCOMPARE(
           QCoreApplication::translate("PJ::MainWindow", "Stream '%1' cannot start: %2", nullptr, -1),
@@ -941,24 +1015,25 @@ class AppLanguageTest : public QObject {
     QTest::addColumn<QByteArray>("source");
     QTest::addColumn<QByteArray>("comment");
     QTest::addColumn<QString>("expected");
+    QTest::addColumn<QString>("expected_tw");
     QTest::newRow("QFileDialog-0") << QByteArray("QFileDialog") << QByteArray("&Look in:") << QByteArray("")
-                                   << u"查找范围(&L)："_s;
+                                   << u"查找范围(&L)："_s << u"尋找範圍(&L)："_s;
     QTest::newRow("QFileDialog-1") << QByteArray("QFileDialog") << QByteArray("Files of &type:") << QByteArray("")
-                                   << u"文件类型(&T)："_s;
-    QTest::newRow("QAbstractFileIconProvider-2")
-        << QByteArray("QAbstractFileIconProvider") << QByteArray("Drive") << QByteArray("") << u"驱动器"_s;
+                                   << u"文件类型(&T)："_s << u"檔案型別(&T)："_s;
+    QTest::newRow("QAbstractFileIconProvider-2") << QByteArray("QAbstractFileIconProvider") << QByteArray("Drive")
+                                                 << QByteArray("") << u"驱动器"_s << u"磁碟機"_s;
     QTest::newRow("QAbstractFileIconProvider-3")
-        << QByteArray("QAbstractFileIconProvider") << QByteArray("File") << QByteArray("") << u"文件"_s;
+        << QByteArray("QAbstractFileIconProvider") << QByteArray("File") << QByteArray("") << u"文件"_s << u"檔案"_s;
     QTest::newRow("QAbstractFileIconProvider-4")
-        << QByteArray("QAbstractFileIconProvider") << QByteArray("Unknown") << QByteArray("") << u"未知"_s;
+        << QByteArray("QAbstractFileIconProvider") << QByteArray("Unknown") << QByteArray("") << u"未知"_s << u"未知"_s;
     QTest::newRow("QAbstractFileIconProvider-5") << QByteArray("QAbstractFileIconProvider") << QByteArray("File Folder")
-                                                 << QByteArray("Match Windows Explorer") << u"文件夹"_s;
+                                                 << QByteArray("Match Windows Explorer") << u"文件夹"_s << u"資料夾"_s;
     QTest::newRow("QAbstractFileIconProvider-6") << QByteArray("QAbstractFileIconProvider") << QByteArray("Folder")
-                                                 << QByteArray("All other platforms") << u"文件夹"_s;
-    QTest::newRow("QAbstractFileIconProvider-7")
-        << QByteArray("QAbstractFileIconProvider") << QByteArray("Alias") << QByteArray("macOS Finder") << u"替身"_s;
+                                                 << QByteArray("All other platforms") << u"文件夹"_s << u"資料夾"_s;
+    QTest::newRow("QAbstractFileIconProvider-7") << QByteArray("QAbstractFileIconProvider") << QByteArray("Alias")
+                                                 << QByteArray("macOS Finder") << u"替身"_s << u"替身"_s;
     QTest::newRow("QAbstractFileIconProvider-8") << QByteArray("QAbstractFileIconProvider") << QByteArray("Shortcut")
-                                                 << QByteArray("All other platforms") << u"快捷方式"_s;
+                                                 << QByteArray("All other platforms") << u"快捷方式"_s << u"捷徑"_s;
   }
 
   void embeddedCatalogTranslatesCurrentQtFileDialogKeys() {
@@ -966,16 +1041,203 @@ class AppLanguageTest : public QObject {
     QFETCH(QByteArray, source);
     QFETCH(QByteArray, comment);
     QFETCH(QString, expected);
+    QFETCH(QString, expected_tw);
     const char* disambiguation = comment.isEmpty() ? nullptr : comment.constData();
     {
       const PJ::AppLanguage chinese(*QCoreApplication::instance(), u"zh_CN"_s);
       QVERIFY(chinese.catalogLoaded());
       QCOMPARE(QCoreApplication::translate(context.constData(), source.constData(), disambiguation), expected);
     }
+    {
+      const PJ::AppLanguage traditional(*QCoreApplication::instance(), u"zh_TW"_s);
+      QVERIFY(traditional.catalogLoaded());
+      QCOMPARE(QCoreApplication::translate(context.constData(), source.constData(), disambiguation), expected_tw);
+    }
     const PJ::AppLanguage english(*QCoreApplication::instance(), u"en_US"_s);
     QCOMPARE(
         QCoreApplication::translate(context.constData(), source.constData(), disambiguation),
         QString::fromUtf8(source));
+  }
+
+  void streamingPauseLabels_data() {
+    QTest::addColumn<QString>("language");
+    QTest::addColumn<QString>("pause");
+    QTest::addColumn<QString>("resume");
+    QTest::newRow("simplified") << u"zh_CN"_s << u"暂停实时显示（继续接收数据）"_s << u"恢复实时显示"_s;
+    QTest::newRow("traditional") << u"zh_TW"_s << u"暫停即時顯示（仍會接收資料）"_s << u"恢復即時顯示"_s;
+  }
+
+  void streamingPauseLabels() {
+    QFETCH(QString, language);
+    QFETCH(QString, pause);
+    QFETCH(QString, resume);
+    {
+      const PJ::AppLanguage translator(*QCoreApplication::instance(), language);
+      QVERIFY(translator.catalogLoaded());
+      QCOMPARE(QCoreApplication::translate("LeftPanel", "Pause streaming"), pause);
+      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Pause streaming"), pause);
+      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Resume streaming"), resume);
+    }
+    QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Pause streaming"), u"Pause streaming"_s);
+  }
+
+  void embeddedCatalogTranslatesTimeControls_data() {
+    QTest::addColumn<QByteArray>("context");
+    QTest::addColumn<QByteArray>("source");
+    QTest::addColumn<QString>("expected");
+    QTest::newRow("local") << QByteArray("PJ::PreferencesDialog") << QByteArray("local") << u"本地"_s;
+    QTest::newRow("utc") << QByteArray("PJ::PreferencesDialog") << QByteArray("UTC") << u"UTC"_s;
+    QTest::newRow("clock-zone-label") << QByteArray("PreferencesContent") << QByteArray("Clock time zone:")
+                                      << u"时钟时区："_s;
+    QTest::newRow("clock-zone-help")
+        << QByteArray("PreferencesContent")
+        << QByteArray("Time zone of the clock times shown while the date-time toggle (bottom left) is on.")
+        << u"启用左下角的日期时间开关时，时钟时间所使用的时区。"_s;
+    QTest::newRow("time-offset-help")
+        << QByteArray("TimelineWidget")
+        << QByteArray(
+               "Use time offset: show time relative to the earliest loaded sample (axis begins "
+               "at 0) instead of absolute time")
+        << u"使用时间偏移，从已加载的最早样本开始计时，横轴从 0 开始"_s;
+    QTest::newRow("clock-time-help") << QByteArray("TimelineWidget")
+                                     << QByteArray("Show time as clock time (HH:mm:ss) instead of seconds")
+                                     << u"将时间显示为时钟时间（HH:mm:ss），而非秒数"_s;
+  }
+
+  void embeddedCatalogTranslatesTimeControls() {
+    QFETCH(QByteArray, context);
+    QFETCH(QByteArray, source);
+    QFETCH(QString, expected);
+    {
+      const PJ::AppLanguage chinese(*QCoreApplication::instance(), u"zh_CN"_s);
+      QVERIFY(chinese.catalogLoaded());
+      QCOMPARE(QCoreApplication::translate(context.constData(), source.constData()), expected);
+    }
+    const PJ::AppLanguage english(*QCoreApplication::instance(), u"en_US"_s);
+    QCOMPARE(QCoreApplication::translate(context.constData(), source.constData()), QString::fromUtf8(source));
+  }
+
+  void embeddedCatalogTranslatesMcpAndBrowserStatus_data() {
+    QTest::addColumn<QByteArray>("context");
+    QTest::addColumn<QByteArray>("source");
+    QTest::addColumn<QString>("expected");
+    QTest::newRow("mcp-browser-0")
+        << QByteArray("PJ::FileLoader")
+        << QByteArray(
+               "The browser can no longer read '%1': it changed or was removed on disk since it was opened. Data "
+               "loaded from it may be incomplete; open it again to reload it.")
+        << u"浏览器无法再读取“%1”：该文件自打开后已在磁盘上更改或移除。从中加载的数据可能不完整，请重新打开以重新加载。"_s;
+    QTest::newRow("mcp-browser-1")
+        << QByteArray("PJ::MainWindow")
+        << QByteArray(
+               "'%1' has no content fingerprint yet: it is still being computed, or the file changed since it was "
+               "picked. Save the layout again in a moment, or open the file again.")
+        << u"“%1”尚无内容指纹：仍在计算中，或文件自选取后发生了更改。请稍后再次保存布局，或重新打开文件。"_s;
+    QTest::newRow("mcp-browser-2")
+        << QByteArray("PJ::MainWindow")
+        << QByteArray("The MCP server could not listen on 127.0.0.1, so AI agents cannot reach PlotJuggler.")
+        << u"MCP 服务器无法监听 127.0.0.1，因此 AI 智能体无法连接 PlotJuggler。"_s;
+    QTest::newRow("mcp-browser-3") << QByteArray("PJ::MainWindow") << QByteArray("AI agent: %1") << u"AI 智能体：%1"_s;
+    QTest::newRow("mcp-browser-4")
+        << QByteArray("PJ::MainWindow")
+        << QByteArray(
+               "An AI agent is controlling PlotJuggler through MCP. Click to see what it is running and stop it. "
+               "Turn this off in Preferences → Appearance.")
+        << u"AI 智能体正在通过 MCP 控制 PlotJuggler。点击可查看并停止其任务。可在“偏好设置 → 外观”中关闭此功能。"_s;
+    QTest::newRow("mcp-browser-5") << QByteArray("PJ::McpServer") << QByteArray("an MCP client")
+                                   << u"某个 MCP 客户端"_s;
+    QTest::newRow("mcp-browser-6") << QByteArray("PJ::McpServer") << QByteArray("AI agent (%1)")
+                                   << u"AI 智能体（%1）"_s;
+    QTest::newRow("mcp-browser-7") << QByteArray("PJ::McpServer") << QByteArray("An AI agent asked you to choose: ")
+                                   << u"AI 智能体请求选择： "_s;
+    QTest::newRow("mcp-browser-8")
+        << QByteArray("PreferencesContent")
+        << QByteArray(
+               "Serve the Model Context Protocol on this computer only (127.0.0.1, behind a secret token), so AI "
+               "agents such as Claude Code or Codex can open files, read series, and draw in their own tabs. The "
+               "status bar names an agent while it is active. Shows whether outside agents may connect now (also when "
+               "allowed with --mcp); on by default; applies on OK. An agent a toolbox plugin starts itself gets its "
+               "own private access and does not need this.")
+        << u"仅在本机提供模型上下文协议服务（127.0.0.1，使用秘密令牌保护），让 Claude Code 或 Codex 等 AI 智能体能够打开文件、读取序列，并在各自的标签页中绘图。智能体活动时，状态栏会显示其名称。此开关显示当前是否允许外部智能体连接（包括通过 --mcp 允许的连接）；默认开启，点击“确定”后生效。工具箱插件自行启动的智能体拥有独立的私有访问权限，无需开启此项。"_s;
+    QTest::newRow("mcp-browser-9") << QByteArray("PreferencesContent")
+                                   << QByteArray("Let AI agents control PlotJuggler (MCP server):")
+                                   << u"允许 AI 智能体控制 PlotJuggler（MCP 服务器）："_s;
+  }
+
+  void embeddedCatalogTranslatesMcpAndBrowserStatus() {
+    QFETCH(QByteArray, context);
+    QFETCH(QByteArray, source);
+    QFETCH(QString, expected);
+    {
+      const PJ::AppLanguage chinese(*QCoreApplication::instance(), u"zh_CN"_s);
+      QVERIFY(chinese.catalogLoaded());
+      QCOMPARE(QCoreApplication::translate(context.constData(), source.constData()), expected);
+    }
+    const PJ::AppLanguage english(*QCoreApplication::instance(), u"en_US"_s);
+    QCOMPARE(QCoreApplication::translate(context.constData(), source.constData()), QString::fromUtf8(source));
+  }
+
+  void embeddedCatalogTranslatesTerminologyAndPlurals_data() {
+    QTest::addColumn<QByteArray>("context");
+    QTest::addColumn<QByteArray>("source");
+    QTest::addColumn<int>("numerus");
+    QTest::addColumn<QString>("expected");
+    QTest::newRow("review-4") << QByteArray("PJ::PlotWidget") << QByteArray("Split &Horizontally") << -1
+                              << u"水平拆分(&H)"_s;
+    QTest::newRow("review-5") << QByteArray("PJ::PlotWidget") << QByteArray("Split &Vertically") << -1
+                              << u"垂直拆分(&V)"_s;
+    QTest::newRow("review-6") << QByteArray("PJ::VisualizationPlaceholderWidget") << QByteArray("Split &Horizontally")
+                              << -1 << u"水平拆分(&H)"_s;
+    QTest::newRow("review-7") << QByteArray("PJ::VisualizationPlaceholderWidget") << QByteArray("Split &Vertically")
+                              << -1 << u"垂直拆分(&V)"_s;
+    QTest::newRow("review-8") << QByteArray("PJ::PlotWidget") << QByteArray("Zoom Out Horizontally") << -1
+                              << u"水平缩小至全范围"_s;
+    QTest::newRow("review-9") << QByteArray("PJ::PlotWidget") << QByteArray("Zoom Out Vertically") << -1
+                              << u"垂直缩小至全范围"_s;
+    QTest::newRow("review-10") << QByteArray("PJ::TabbedPlotWidget") << QByteArray("Duplicate tab") << -1
+                               << u"复制标签页"_s;
+    QTest::newRow("review-11") << QByteArray("PJ::TabbedPlotWidget") << QByteArray("%1 (copy)") << -1
+                               << u"%1（副本）"_s;
+    QTest::newRow("review-25") << QByteArray("PJ::MainWindow")
+                               << QByteArray("%n layout reference(s) could not be bound after the import: %1") << 7
+                               << u"导入后无法绑定 7 个布局引用：%1"_s;
+  }
+
+  void embeddedCatalogTranslatesTerminologyAndPlurals() {
+    QFETCH(QByteArray, context);
+    QFETCH(QByteArray, source);
+    QFETCH(int, numerus);
+    QFETCH(QString, expected);
+    {
+      const PJ::AppLanguage chinese(*QCoreApplication::instance(), u"zh_CN"_s);
+      QVERIFY(chinese.catalogLoaded());
+      QCOMPARE(QCoreApplication::translate(context.constData(), source.constData(), nullptr, numerus), expected);
+    }
+    const PJ::AppLanguage english(*QCoreApplication::instance(), u"en_US"_s);
+    const QString fallback =
+        numerus < 0 ? QString::fromUtf8(source) : QString::fromUtf8(source).replace(u"%n"_s, QString::number(numerus));
+    QCOMPARE(QCoreApplication::translate(context.constData(), source.constData(), nullptr, numerus), fallback);
+  }
+
+  void embeddedCatalogOmitsObjectNamesAndStyles_data() {
+    QTest::addColumn<QByteArray>("context");
+    QTest::addColumn<QByteArray>("source");
+    QTest::newRow("title-object-name") << QByteArray("CustomWidgetConfigPanel") << QByteArray("labelWidgetName");
+    QTest::newRow("series-filter-name") << QByteArray("CustomWidgetConfigPanel")
+                                        << QByteArray("customWidgetSeriesFilter");
+    QTest::newRow("widget-filter-name") << QByteArray("CustomWidgetPickerPanel") << QByteArray("customWidgetFilter");
+    QTest::newRow("detail-title-style") << QByteArray("MarketplaceWindow")
+                                        << QByteArray("font-weight:700; font-size:14px;");
+  }
+
+  void embeddedCatalogOmitsObjectNamesAndStyles() {
+    QFETCH(QByteArray, context);
+    QFETCH(QByteArray, source);
+    const PJ::AppLanguage chinese(*QCoreApplication::instance(), u"zh_CN"_s);
+    QVERIFY(chinese.catalogLoaded());
+    QTranslator catalog;
+    QVERIFY(catalog.load(u":/i18n/plotjuggler4_zh_CN.qm"_s));
+    QVERIFY(catalog.translate(context.constData(), source.constData()).isEmpty());
   }
 
   void englishUsesSourceTextAndDoesNotOverwriteThePreference() {

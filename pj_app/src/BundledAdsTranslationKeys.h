@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 #pragma once
 #include <QtGlobal>
-// Extracted from Qt-Advanced-Docking 376c7a7269a3223bb9d67c54e1a49ce4f600339b.
+// Extracted from Qt-Advanced-Docking fbe57ff633b39eb1b7956870cfd27dc599e57afd.
 // Keep runtime QObject contexts intact; the vendor source is not modified.
 namespace PJ {
 [[maybe_unused]] inline constexpr const char* kBundledAdsTranslationKeys[] = {

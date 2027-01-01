@@ -84,7 +84,7 @@ class ReviewedTranslationTermsTest(unittest.TestCase):
                     ('PJ::Scene3DDockWidget', 'Camera model', camera),
                     ('TimelineWidget', 'Current time', time),
                     ('TimelineWidget', 'Playback position', position),
-                    ('QObject', 'Close tab', translated('QObject', 'Close Tab')),
+                    ('PJ::TabbedPlotWidget', 'Close tab', translated('QObject', 'Close Tab')),
                     ('PJ::Search', 'Filter', translated('PJ::Search', 'Filter...').rstrip('…'))):
                 with self.subTest(locale=locale, context=context, source=source):
                     self.assertEqual(translated(context, source), expected)

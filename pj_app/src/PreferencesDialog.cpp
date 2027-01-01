@@ -9,13 +9,12 @@
 #include <QComboBox>
 #include <QDesktopServices>
 #include <QDir>
+#include <QEvent>
 #include <QFile>
-#include <QFormLayout>
 #include <QIcon>
 #include <QImage>
 #include <QLineEdit>
 #include <QListWidget>
-#include <QLocale>
 #include <QNetworkAccessManager>
 #include <QNetworkInformation>
 #include <QNetworkReply>
@@ -29,12 +28,16 @@
 #include <QStackedWidget>
 #include <QStyle>
 #include <QSvgRenderer>
+#include <QTimer>
 #include <QToolButton>
 #include <QUrl>
 #include <QVBoxLayout>
 #include <algorithm>
 
 #include "AppLanguage.h"
+#ifdef PJ_TARGET_WASM
+#include "BrowserPersistence.h"
+#endif
 #include "DebugMode.h"
 #include "MainWindow.h"
 #include "PreferencesNavRow.h"
@@ -66,6 +69,33 @@ using namespace Qt::StringLiterals;
 namespace PJ {
 
 namespace {
+
+// Keep the Appearance selectors wide enough for their current labels.
+class SelectorWidthGuard final : public QObject {
+ public:
+  explicit SelectorWidthGuard(QWidget* selector, int extra_width = 0)
+      : QObject(selector), selector_(selector), extra_width_(extra_width) {
+    selector_->ensurePolished();
+    updateMinimumWidth();
+    selector_->installEventFilter(this);
+  }
+
+ protected:
+  bool eventFilter(QObject*, QEvent* event) override {
+    if (event->type() == QEvent::FontChange || event->type() == QEvent::StyleChange) {
+      // Wait until the widget processes the event and invalidates its cached sizeHint().
+      QTimer::singleShot(0, this, [this]() { updateMinimumWidth(); });
+    }
+    return false;
+  }
+
+ private:
+  void updateMinimumWidth() {
+    selector_->setMinimumWidth(selector_->sizeHint().expandedTo(selector_->minimumSizeHint()).width() + extra_width_);
+  }
+  QWidget* selector_;
+  const int extra_width_;
+};
 
 // Must equal MainWindow.cpp's k*Default constants (kept by hand): Reset matches a first launch.
 constexpr int kDefaultIconSize = 24;
@@ -110,19 +140,6 @@ PreferencesDialog::PreferencesDialog(Theme& theme, QWidget* parent)
   // The Dialog content area has its own layout, hence a body widget rather than setupUi(this).
   auto* body = new QWidget;
   ui_->setupUi(body);
-  // Translated labels and the restart notice must remain reachable at the
-  // supported minimum size. Wrap wide form rows instead of squeezing fields,
-  // and scroll the Appearance page when its natural height exceeds the window.
-  ui_->appearanceLayout->setRowWrapPolicy(QFormLayout::WrapLongRows);
-  ui_->appearanceLayout->setSizeConstraint(QLayout::SetMinimumSize);
-  ui_->languageCombo->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-  auto* appearance_scroll = new QScrollArea(ui_->pagesStack);
-  appearance_scroll->setObjectName(u"appearanceScrollArea"_s);
-  appearance_scroll->setFrameShape(QFrame::NoFrame);
-  appearance_scroll->setWidgetResizable(true);
-  ui_->pagesStack->removeWidget(ui_->pageAppearance);
-  appearance_scroll->setWidget(ui_->pageAppearance);
-  ui_->pagesStack->insertWidget(kAppearancePage, appearance_scroll);
   contentLayout()->addWidget(body);
   // SetDefaultConstraint would raise the minimum to the layout's on every activation, which the Appearance
   // page's fixed-height scrubber rows make too tall to shrink (or to restore a smaller size). The explicit
@@ -181,17 +198,8 @@ PreferencesDialog::PreferencesDialog(Theme& theme, QWidget* parent)
     ui_->pagesStack->setCurrentIndex(kAppearancePage);
   }
 
-  // The chrome-metric scrubbers show only under --debug-mode. Hide the whole form row: hiding the widget
-  // alone leaves its gap.
-  if (auto* appearance_form = qobject_cast<QFormLayout*>(ui_->pageAppearance->layout())) {
-    int row = -1;
-    QFormLayout::ItemRole role{};
-    appearance_form->getWidgetPosition(ui_->debugChromeWidget, &row, &role);
-    if (row >= 0) {
-      appearance_form->setRowVisible(row, isDebugMode());
-    }
-  }
-  // It resets only those scrubbers.
+  // Reset applies only to the debug chrome metrics.
+  ui_->debugChromeWidget->setVisible(isDebugMode());
   ui_->buttonResetDefaults->setVisible(isDebugMode());
 
 #if !defined(PJ_WITH_SCENE3D) || defined(PJ_TARGET_WASM)
@@ -229,18 +237,17 @@ PreferencesDialog::PreferencesDialog(Theme& theme, QWidget* parent)
   ui_->scrubberFloatPrecision->setSingleStep(1);
   ui_->curveColorMode->setOptions(tr("global"), tr("per plot"));
   ui_->splashMode->setOptions(tr("memes"), tr("serious"));
-  // Endonyms stay recognizable in either interface language. The selection is
-  // the next launch's preference, even when --language overrides this session.
+  new SelectorWidthGuard(ui_->splashMode);
+  // Endonyms stay recognizable in every interface language. The selection is the next launch's preference, even
+  // when --language overrides this session.
   for (const auto& language : AppLanguage::supportedLanguages()) {
     ui_->languageCombo->addItem(language.native_name, language.code);
   }
-  connect(ui_->languageCombo, &QComboBox::activated, this, [this](int) { language_choice_activated_ = true; });
-  // Qt may cache the empty-model minimum hint while the page is assembled.
-  // Respect both hints so the form cannot squeeze below either size contract.
-  ui_->languageCombo->setMinimumWidth(
-      ui_->languageCombo->sizeHint().expandedTo(ui_->languageCombo->minimumSizeHint()).width());
-  // Derived markers (Plotting): the batch engine's mode and its automatic reload
-  // rate; MainWindow applies both at startup and on OK (derivedBatchSettingsChanged).
+  // Qt 6.12 can cache the empty model's size. Leave room for the popup's wider item padding after polish, too.
+  new SelectorWidthGuard(ui_->languageCombo, theme::space(theme::Space::Comfortable));
+#ifdef PJ_TARGET_WASM
+  ui_->labelLanguageRestart->setText(tr("Language changes take effect after reloading the page."));
+#endif
   ui_->derivedBatchMode->setOptions(tr("Automatic"), tr("Manual"));
   ui_->clockTimeZone->setOptions(tr("local"), tr("UTC"));
   ui_->scrubberDerivedReloadHz->setRange(BatchEngine::kMinReloadHz, BatchEngine::kMaxReloadHz);
@@ -305,10 +312,12 @@ PreferencesDialog::PreferencesDialog(Theme& theme, QWidget* parent)
     ui_->labelSplashscreen->hide();
     ui_->splashMode->hide();
     // A page cannot listen on a socket.
-    ui_->mcpServerRow->hide();
+    ui_->labelMcpServer->hide();
+    ui_->mcpServerToggle->hide();
 #endif
   }
 
+  connect(ui_->languageCombo, &QComboBox::activated, this, [this](int) { language_choice_activated_ = true; });
   if (main_window != nullptr) {
     connect(ui_->iconSizeScrubber, &IntScrubber::valueChanged, main_window, &MainWindow::setIconSize);
     connect(ui_->iconPaddingScrubber, &IntScrubber::valueChanged, main_window, &MainWindow::setIconPadding);
@@ -576,11 +585,15 @@ PreferencesDialog::PreferencesDialog(Theme& theme, QWidget* parent)
       }
     }
     QSettings settings;
-    // Preserve a newer version's unrecognized locale when an unrelated OK leaves the English fallback selected.
-    // An explicit activation can still choose English itself, even when the fallback is already displayed.
+    // An unrelated OK preserves an unsupported language, but the user can explicitly reselect English.
     const QString language = ui_->languageCombo->currentData().toString();
     if (language_choice_activated_ || language != AppLanguage::preferredLanguage(settings)) {
       settings.setValue(AppLanguage::kPreferenceKey, language);
+#ifdef PJ_TARGET_WASM
+      if (auto* persistence = BrowserPersistence::instance()) {
+        persistence->syncPreferences();
+      }
+#endif
     }
     const bool precision_changed = ui_->scrubberFloatPrecision->value() != valuePrecision();
     setValuePrecision(ui_->scrubberFloatPrecision->value());
@@ -632,14 +645,6 @@ PreferencesDialog::~PreferencesDialog() {
   QSettings settings;
   settings.setValue(u"Preferences::dialog_geometry"_s, saveGeometry());
   delete ui_;
-}
-
-void PreferencesDialog::showEvent(QShowEvent* event) {
-  Dialog::showEvent(event);
-  // QFormLayout can measure rich text at a wider width than the label receives.
-  for (auto* label : {ui_->labelTelemetry, ui_->labelUsageStats}) {
-    label->setMinimumHeight(label->sizeHint().height());
-  }
 }
 
 void PreferencesDialog::showPage(int index) {
