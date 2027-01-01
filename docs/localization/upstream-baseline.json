@@ -10,7 +10,7 @@
   "port_strategy": "Module-level port, preserving English source strings and independent plugin licensing; no merge of PJ3 history.",
   "stable_branch": "zh-CN-4.x",
   "development_branch": "zh-CN-4.x-dev",
-  "status": "prerelease",
+  "status": "release",
   "ardupilot_plugin": {
     "upstream_repository": "https://github.com/ArduPilot/plotjuggler-apbin-plugins",
     "upstream_branch": "main",
@@ -34,7 +34,8 @@
     "tag_object": "adbbc22b7fabb984e2fb45745ccbbef8997a17c7",
     "commit": "f4532d08bfacf78af5490265890ca76c5f8f5b11",
     "url": "https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3",
-    "body_sha256_lf": "fb9ee092530092eff7acc63fd8eb3970628bbaf39180ef06e1406234b44556a1"
+    "body_sha256_lf": "fb9ee092530092eff7acc63fd8eb3970628bbaf39180ef06e1406234b44556a1",
+    "relationship": "Exact official 4.2.3 source baseline for the localized stable release."
   },
   "csv_path_fix": {
     "repository": "https://github.com/PlotJuggler/pj-official-plugins.git",
@@ -113,16 +114,6 @@
   "upstream_tag": "4.2.3",
   "upstream_tag_object": "adbbc22b7fabb984e2fb45745ccbbef8997a17c7",
   "previous_localization_candidate": {
-    "version": "4.2.3-zh.1.rc.1",
-    "tag": "v4.2.3-zh.1.rc.1",
-    "development_base": "1068a8ce87d6cf21fc259643c6a86be276fb4453",
-    "previous_upstream_tag": "4.2.2",
-    "previous_upstream_commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
-    "previous_localized_release": "v4.2.2+zh.1",
-    "deb": "4.2.3~zh.1~rc.1-1",
-    "ifw": "4.2.3.1.0.1"
-  },
-  "localization_candidate": {
     "version": "4.2.3-zh.1.rc.2",
     "tag": "v4.2.3-zh.1.rc.2",
     "development_base": "779a34c098967d9703b1694663220921384bbb59",
@@ -133,5 +124,17 @@
     "ifw": "4.2.3.1.0.2",
     "distribution": "internal",
     "tag_created": false
+  },
+  "localization_candidate": {
+    "version": "4.2.3+zh.1",
+    "tag": "v4.2.3+zh.1",
+    "previous_upstream_tag": "4.2.2",
+    "previous_upstream_commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
+    "previous_localized_release": "v4.2.3-zh.1.rc.1",
+    "deb": "4.2.3+zh.1-1",
+    "ifw": "4.2.3.1.1.0",
+    "prerelease_version": "4.2.3-zh.1.rc.2",
+    "development_base": "dbd8b2c53b9ec4a1e833cdde7fe799eaef73dcbe",
+    "prerelease_commit": "dbd8b2c53b9ec4a1e833cdde7fe799eaef73dcbe"
   }
 }

@@ -4,7 +4,8 @@
 
 | 上游标签 | 汉化标签 | 版本状态 | 使用与发布说明 |
 | --- | --- | --- | --- |
-| [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) | `v4.2.3-zh.1.rc.2` | 内部修复候选 | [README](README-4.2.3-zh.1.rc.2.md) · [安装指南](docs/localization/INSTALL-4.2.3-zh.1.rc.2.md) · [发布说明](docs/localization/RELEASE-4.2.3-zh.1.rc.2.md) |
+| [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) | [`v4.2.3+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3%2Bzh.1) | 中文正式版 | [README](README-4.2.3+zh.1.md) · [安装指南](docs/localization/INSTALL-4.2.3+zh.1.md) · [发布说明](docs/localization/RELEASE-4.2.3+zh.1.md) |
+| [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) | `4.2.3-zh.1.rc.2`（未建公开标签） | 内部修复候选 | [README](README-4.2.3-zh.1.rc.2.md) · [安装指南](docs/localization/INSTALL-4.2.3-zh.1.rc.2.md) · [发布说明](docs/localization/RELEASE-4.2.3-zh.1.rc.2.md) |
 | [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) | [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1) | 历史预发布版 | [README](README-4.2.3-zh.1.rc.1.md) · [安装指南](docs/localization/INSTALL-4.2.3-zh.1.rc.1.md) · [发布说明](docs/localization/RELEASE-4.2.3-zh.1.rc.1.md) |
 | [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) | [`v4.2.2+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1) | 中文正式版 | [README](README-4.2.2+zh.1.md) · [安装指南](docs/localization/INSTALL-4.2.2+zh.1.md) · [发布说明](docs/localization/RELEASE-4.2.2+zh.1.md) |
 | [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) | [`v4.2.1+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1%2Bzh.1) | 中文正式版 | [README](README-4.2.1+zh.1.md) · [安装指南](docs/localization/INSTALL-4.2.1+zh.1.md) · [发布说明](docs/localization/RELEASE-4.2.1+zh.1.md) |
@@ -13,13 +14,13 @@
 
 [当前安装指南](docs/localization/INSTALL.zh-CN.md) · [中文正式版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1) · [全部版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
 
-`4.2.3-zh.1.rc.2` 为内部修复候选。`v4.2.3-zh.1.rc.2` 仅表示标签命名格式，不创建 Git 标签或公开下载。本轮只验证本地构建，不制作四种发行包。请按完整提交号识别源码和测试记录。
+本次正式版 `4.2.3+zh.1` 对应上游 `4.2.3`（`f4532d08bfacf78af5490265890ca76c5f8f5b11`）。`+zh.1` 为汉化构建标识。DEB 包内版本为 `4.2.3+zh.1-1`，Windows 离线安装器的构建目标为 Qt Installer Framework（IFW）`4.11.1`，组件版本为 `4.2.3.1.1.0`。
 
-候选应用版本 `4.2.3-zh.1.rc.2`，对应上游 `4.2.3`（`f4532d08bfacf78af5490265890ca76c5f8f5b11`）。DEB 版本映射为 `4.2.3~zh.1~rc.2-1`。文件名示例按命名规则把 `~` 映射为 `.`。Windows 安装器工具链固定为 Qt Installer Framework（IFW）`4.11.1`，组件版本为 `4.2.3.1.0.2`。候选映射为 `prerelease=true`，不改变 Latest。内部候选不公开下载。日常使用请选择已发布的正式版。
+正式版以内部修复候选 `4.2.3-zh.1.rc.2`（提交 `dbd8b2c53b9ec4a1e833cdde7fe799eaef73dcbe`）为基础。原预发布版为 [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1)，对应提交 [`779a34c09896`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/commit/779a34c098967d9703b1694663220921384bbb59)。正式版源码以正式标签为准。旧标签及原包保持不变。草稿不设 Latest。验收通过后公开正式版，设置 `prerelease=false` 并设为 Latest。下载链接在发布后生效。
 
-四包验收仅针对后续正式版。本次修复以 `v4.2.3-zh.1.rc.1` 为基础，只调整首选项“外观”页的“无边框窗口”和“启动时检查更新”两行布局，并补充三语回归检查。应用 API、命令行、配置和文件格式及插件 ABI 保持兼容。复验时需分别记录 Ubuntu 和 Windows 的实际窗口尺寸，在简中、繁中和英文界面分别检查“无边框窗口”和“启动时检查更新”两行的文字边界、相邻控件与开关操作，并逐张审阅截图。应区分默认尺寸、系统最小尺寸与放大窗口，注明原问题中各尺寸的复测情况。
+与原预发布版相比，正式版只调整首选项“外观”页的“无边框窗口”和“启动时检查更新”两行布局，并补充三语回归检查。应用 API、命令行、配置和文件格式及插件 ABI 保持兼容。
 
-Linux 本地验收面向 Ubuntu 24.04 x86_64，不涉及 Ubuntu 22.04。
+本版中文 Linux 包面向 Ubuntu 24.04 x86_64，不支持 Ubuntu 22.04。
 
 仓库首页 `README.md` 在开头列出本仓库说明、版本和下载入口。每版的 `README-<版本>.md` 在开头概述该版汉化与插件。两者均以水平线分隔，之后完整保留对应上游提交的 README 原文。版本 README 与项目首页同放在根目录，以沿用上游图片和文档的相对路径。
 
