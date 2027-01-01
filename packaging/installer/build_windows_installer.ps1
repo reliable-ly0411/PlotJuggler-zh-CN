@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Build the PlotJuggler 4 Windows installer (Qt Installer Framework, offline).
+  Build the PlotJuggler 4 Windows installer (Qt Installer Framework, offline or hybrid).
 
 .DESCRIPTION
   Stages the already-built pj_app.exe plus its runtime dependencies into a
@@ -21,8 +21,8 @@
     6. load every whitelisted plugin through the staged app and require an exact
        id/version match with no loader errors
     7. render config.xml / package.xml from templates into the stage tree
-    8. binarycreator --offline-only -> PlotJuggler-<Version>-Windows-x64.exe
-       (or, without -CleanReleaseName, PlotJuggler-<Version>-Windows-x64.<short-commit>.exe)
+    8. binarycreator embeds translations and payload in both modes. Use -UpdateUrl
+       for --hybrid or omit it for --offline-only. The default suffix is -zh-CN.
 
   This does NOT build the app or any plugins. Run it AFTER a Windows build of
   the app, e.g.
@@ -40,9 +40,9 @@
   If empty, windeployqt is taken from PATH.
 
 .PARAMETER IfwDir
-  Directory containing binarycreator.exe and installerbase.exe (IFW >=4.10).
+  Directory containing the pinned Qt Installer Framework tools.
   Explicit paths never fall back. If empty, reuse pinned tools or discover PATH /
-  Qt tools; if missing or too old, fetch the official hash-verified 4.10 tools.
+  Qt tools. If missing or mismatched, fetch the verified official archive.
 
 .PARAMETER SkipPlugins
   Skip downloading/bundling plugins for a fast core-only installer.
@@ -105,8 +105,8 @@
 .NOTES
   Host requirements:
     - Qt 6.12.0 msvc2022_64 (windeployqt.exe) -- auto-found in .qt when present
-    - Qt Installer Framework tools (binarycreator.exe) -- install via the Qt
-      Maintenance Tool, or:  aqt install-tool --outputdir .qt windows desktop tools_ifw
+    - Qt Installer Framework tools (binarycreator.exe), version PJ_QT_IFW_VERSION
+      of versions.env -- see README.md, "Prerequisites on the Windows build host"
     - A populated Conan cache from the PJ4 build (FFmpeg + CPython DLLs)
     - Network access to the plugin registry and its published artifacts (unless
       -SkipPlugins or -PluginRegistryUrl points to a local registry mirror)
@@ -209,22 +209,24 @@ $windeployqt = Resolve-Exe "windeployqt.exe" $qtBinDir
 if (-not $windeployqt) { Die "windeployqt.exe not found. Pass -QtDir <kit> (e.g. .qt\6.12.0\msvc2022_64 or C:\Qt\6.12.0\msvc2022_64) or add it to PATH." }
 Info "windeployqt : $windeployqt"
 
-# binarycreator and repogen ship in the same IFW bin directory, so one search
-# serves both.
+# versions.env selects the upstream series. The localized catalogs and release
+# tools must also match the reviewed patch release and Windows binaries.
+$series = @(Select-String -LiteralPath (Join-Path $repoRoot "versions.env") -Pattern '^PJ_QT_IFW_VERSION=(\d+\.\d+)$')
+$pins = Get-Content -LiteralPath (Join-Path $repoRoot ".github/windows-native-kit/tool-pins.json") -Raw | ConvertFrom-Json
+$ifwPins = @($pins.artifacts | Where-Object { $_.name -eq "ifw" })
+if ($series.Count -ne 1 -or $ifwPins.Count -ne 1) { Die "Expected one IFW series and one Windows tool pin." }
+$pjIfwVersion = $series[0].Matches[0].Groups[1].Value
+$ifwPin = $ifwPins[0]
+if (([version]$ifwPin.version).ToString(2) -ne $pjIfwVersion) { Die "IFW series and tool pin disagree." }
+
 function Resolve-IfwTool([string]$name) {
-  # An explicit tool directory is a boundary, not a discovery hint.
   if ($IfwDir) {
     $explicit = Join-Path $IfwDir $name
-    if (Test-Path $explicit) { return $explicit }
+    if (Test-Path -LiteralPath $explicit -PathType Leaf) { return $explicit }
     return $null
   }
-  $pinned = Join-Path $repoRoot ".qt/Tools/QtInstallerFramework/4.10.0-pinned/bin/$name"
-  if (Test-Path $pinned) { return $pinned }
-  $found = Resolve-Exe $name ""
-  if ($found) { return $found }
-  # Search the usual IFW-tool locations. aqt lays them under <aqt-base>\Tools\
-  # QtInstallerFramework, where <aqt-base> is two levels above the kit dir
-  # (e.g. .qt\6.12.0\msvc2022_64 -> .qt); the Qt online installer uses C:\Qt\Tools.
+  $pinned = Join-Path $repoRoot ".qt/Tools/QtInstallerFramework/$($ifwPin.version)-pinned/bin/$name"
+  if (Test-Path -LiteralPath $pinned -PathType Leaf) { return $pinned }
   $ifwRoots = @()
   if ($QtDir) {
     $aqtBase = Split-Path -Parent (Split-Path -Parent $QtDir)
@@ -232,12 +234,11 @@ function Resolve-IfwTool([string]$name) {
   }
   $ifwRoots += "C:\Qt\Tools\QtInstallerFramework"
   foreach ($root in $ifwRoots) {
-    if (-not (Test-Path $root)) { continue }
-    $cand = Get-ChildItem $root -Recurse -Filter $name -ErrorAction SilentlyContinue |
-            Sort-Object FullName -Descending | Select-Object -First 1
-    if ($cand) { return $cand.FullName }
+    $pinned = Join-Path $root "$pjIfwVersion\bin\$name"
+    if (Test-Path -LiteralPath $pinned -PathType Leaf) { return $pinned }
   }
-  return $null
+  $found = Resolve-Exe $name ""
+  return $found
 }
 
 # binarycreator has no --version option. installerbase handles this CLI option
@@ -245,7 +246,12 @@ function Resolve-IfwTool([string]$name) {
 function Get-IfwVersion([string]$creator) {
   if (-not $creator) { return $null }
   $installerbase = Join-Path (Split-Path $creator -Parent) "installerbase.exe"
-  if (-not (Test-Path $installerbase)) { return $null }
+  foreach ($toolName in @('binarycreator.exe', 'installerbase.exe', 'repogen.exe')) {
+    $toolPath = Join-Path (Split-Path $creator -Parent) $toolName
+    $expected = $ifwPin.executables.$toolName
+    if ($expected -notmatch '^[0-9a-f]{64}$' -or -not (Test-Path -LiteralPath $toolPath -PathType Leaf) -or
+        (Get-FileHash -LiteralPath $toolPath -Algorithm SHA256).Hash -ne $expected) { return $null }
+  }
   try {
     $output = (& $installerbase --version 2>&1 | Out-String)
     if ($LASTEXITCODE -ne 0) { return $null }
@@ -260,22 +266,19 @@ function Get-IfwVersion([string]$creator) {
 
 $binarycreator = Resolve-IfwTool "binarycreator.exe"
 $ifwVersion = Get-IfwVersion $binarycreator
-if (-not $ifwVersion -or $ifwVersion -lt [version]'4.10.0') {
+if ($ifwVersion -ne [version]$ifwPin.version) {
   if ($IfwDir) {
-    Die "Explicit -IfwDir requires Qt Installer Framework 4.10.0 or newer with a working installerbase.exe. It will not be replaced or bypassed: $IfwDir"
+    Die "Explicit -IfwDir requires Qt Installer Framework 4.11.1 with the pinned Windows binaries. It will not be replaced or bypassed: $IfwDir"
   }
-  Info "No compatible default IFW found; fetching verified official IFW 4.10.0 tools."
+  Info "Fetching verified official IFW $($ifwPin.version) tools."
   try {
     $IfwDir = & (Join-Path $installerRoot "install_ifw.ps1")
   } catch {
-    Die "Official IFW setup failed; no fallback will be used. Install IFW 4.10 or newer manually and pass -IfwDir <bin>: $_"
+    Die "Official IFW setup failed. Pass the verified bin directory with -IfwDir. $_"
   }
   $binarycreator = Resolve-IfwTool "binarycreator.exe"
   $ifwVersion = Get-IfwVersion $binarycreator
-  if (-not $ifwVersion -or $ifwVersion -lt [version]'4.10.0') { Die "Verified IFW setup did not yield a compatible runtime." }
-}
-if ($ExperimentalTraditionalChinese -and $ifwVersion -ne [version]'4.10.0') {
-  Die "Traditional Chinese IFW QA requires the catalog-matching pinned Qt Installer Framework 4.10.0."
+  if ($ifwVersion -ne [version]$ifwPin.version) { Die "Verified IFW setup did not yield the pinned runtime." }
 }
 # Keep repogen and binarycreator from the same validated tool installation.
 $IfwDir = Split-Path $binarycreator -Parent
@@ -672,7 +675,7 @@ $closing
 }
 
 # Non-templated meta files (script, UI, licenses) go verbatim.
-foreach ($f in Get-ChildItem (Join-Path $pkgSrc "meta") -File | Where-Object { $_.Name -ne "package.xml" }) {
+foreach ($f in Get-ChildItem (Join-Path $pkgSrc "meta") -File | Where-Object { $_.Name -ne "package.xml" -and $_.Name -ne "zh_TW.ts" }) {
   Copy-Item $f.FullName $stageMeta -Force
 }
 
@@ -683,7 +686,7 @@ if (-not $lrelease) { Die "lrelease.exe not found. Install Qt Linguist tools in 
 # Explicit resources are required: IFW's SDK wildcard omits zh_CN catalogs.
 $translationStage = Join-Path $StageDir "translations"
 New-Item -ItemType Directory -Force -Path $translationStage | Out-Null
-# IFW 4.10 component catalogs follow the OS locale, not --lang. Merge the
+# IFW component catalogs follow the OS locale, not --lang. Merge the
 # custom context into the catalog selected by the SDK --lang path instead.
 & $lrelease (Join-Path $installerRoot "translations/ifw_zh_CN.ts") (Join-Path $stageMeta "zh_CN.ts") -qm (Join-Path $translationStage "ifw_zh_CN.qm")
 if ($LASTEXITCODE -ne 0) { Die "IFW standard-page translation compilation failed." }
@@ -702,7 +705,9 @@ if ($ExperimentalTraditionalChinese) {
 }
 $ifwLicenseDir = Join-Path $stageData "share/licenses/QtInstallerFramework"
 New-Item -ItemType Directory -Force -Path $ifwLicenseDir | Out-Null
-Copy-Item (Join-Path $installerRoot "translations/LICENSE.GPL3-EXCEPT") $ifwLicenseDir
+foreach ($notice in @("LICENSE.GPL3-EXCEPT", "GPL-3.0-only.txt", "Qt-GPL-exception-1.0.txt")) {
+  Copy-Item -LiteralPath (Join-Path $installerRoot "translations/$notice") -Destination $ifwLicenseDir
+}
 Copy-Item (Join-Path $installerRoot "translations/README.md") $ifwLicenseDir
 
 # Preserve the upstream historical installer notice byte-for-byte in both
@@ -740,8 +745,12 @@ if ($CleanReleaseName) {
   $shortHash = "$shortHash".Trim()
   $outExe = Join-Path (Resolve-Path $OutDir) "PlotJuggler-$Version-Windows-x64.$shortHash$NameSuffix.exe"
 }
-Info "running binarycreator -> $outExe"
-& $binarycreator --offline-only -r $translationQrc -c (Join-Path $StageDir "config.xml") -p $stagePackages $outExe
+# From IFW 4.10 on, --offline-only strips <RemoteRepositories> from the installer, and the installed
+# maintenance tool then has nowhere to look for updates. --hybrid keeps them: the installer still installs
+# its embedded payload without the network. It refuses a config.xml that names no repository.
+$installerKind = if ($UpdateUrl) { "--hybrid" } else { "--offline-only" }
+Info "running binarycreator $installerKind -> $outExe"
+& $binarycreator $installerKind -r $translationQrc -c (Join-Path $StageDir "config.xml") -p $stagePackages $outExe
 if ($LASTEXITCODE -ne 0) { Die "binarycreator failed (exit $LASTEXITCODE)." }
 
 # --- update repository (optional) ------------------------------------------

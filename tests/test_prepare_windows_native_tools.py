@@ -101,7 +101,7 @@ class NativeToolTests(unittest.TestCase):
             with self.assertRaisesRegex(tools.ToolError, 'requires Windows'):
                 tools.prepare(self.root, ROOT / '.github/windows-native-kit/tool-pins.json')
 
-    def prepare_fixture(self, *, missing_notice=None):
+    def prepare_fixture(self, *, missing_notice=None, runtime='4.11.1', wrong_hash=False, wrong_source=False):
         """Exercise extraction and notice checks without executing Windows binaries."""
         def zip_bytes(entries):
             buffer = io.BytesIO()
@@ -132,10 +132,14 @@ class NativeToolTests(unittest.TestCase):
         for name, filename in [('cmake', 'cmake.zip'), ('python', 'python.zip'),
                                ('7zr-bootstrap', '7zr.exe'), ('7z-extra', 'extra.7z'), ('ifw', 'ifw.7z')]:
             data = payloads[filename]
-            artifacts.append({'name': name, 'version': '1', 'file': filename,
+            artifacts.append({'name': name, 'version': '4.11.1' if name == 'ifw' else '1', 'file': filename,
                               'url': 'https://example.invalid/' + filename,
                               'source': 'https://example.invalid/checksums',
                               'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)})
+        artifacts[-1]['executables'] = {tool: hashlib.sha256(b'ifw fixture').hexdigest()
+                                         for tool in ('binarycreator.exe', 'installerbase.exe', 'repogen.exe')}
+        if wrong_hash:
+            artifacts[-1]['executables']['repogen.exe'] = '0' * 64
         pins = self.root / 'pins.json'
         pins.write_text(json.dumps({'schema': 1, 'artifacts': artifacts}), encoding='utf-8')
         ci_root = self.root / 'ci'; ci_root.mkdir()
@@ -158,7 +162,8 @@ class NativeToolTests(unittest.TestCase):
                         target.write_bytes(b'ifw fixture')
                 return ''
             if executable == 'installerbase.exe':
-                return 'IFW Version: 4.10.0, built with Qt fixture'
+                source = '0' * 40 if wrong_source else '00d280b12fc91b7f8f6bf5526d36c570aad4c66e'
+                return f'IFW Version: {runtime}, built with Qt fixture\nInstaller Framework SHA1: {source}\n'
             if executable == 'ctest.exe':
                 return 'ctest version 3.31.10'
             if executable == 'python.exe':
@@ -181,6 +186,18 @@ class NativeToolTests(unittest.TestCase):
                                             'missing required pinned tool file: ' + Path(missing_notice).name):
                     tools.prepare(ci_root, pins)
                 self.assertFalse((ci_root / 't/tool-provenance.json').exists())
+
+    def test_rejects_mismatched_ifw_binary(self):
+        with self.assertRaisesRegex(tools.ToolError, 'IFW hash mismatch: repogen.exe'):
+            self.prepare_fixture(wrong_hash=True)
+
+    def test_rejects_mismatched_ifw_source(self):
+        with self.assertRaisesRegex(tools.ToolError, 'unexpected IFW runtime version'):
+            self.prepare_fixture(wrong_source=True)
+
+    def test_rejects_stale_ifw_runtime(self):
+        with self.assertRaisesRegex(tools.ToolError, 'unexpected IFW runtime version'):
+            self.prepare_fixture(runtime='4.10.0')
 
     def test_preparation_preserves_windows_cmake_archive_notice(self):
         self.prepare_fixture()

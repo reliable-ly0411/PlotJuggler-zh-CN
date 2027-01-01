@@ -400,7 +400,19 @@ cd "${SCRIPT_DIR}"
 if [[ "${PJ_SANITIZE}" == asan ]]; then
   export NO_STRIP=1
 fi
-"./${LD}" \
+# Keep both linuxdeploy passes. A second pass can resolve a library to
+# AppDir itself, while the first one identifies the actual source package.
+if [[ -n "${EXTRA_PREFIX}" ]]; then
+  : > "${BUILD}/linuxdeploy-sources.log"
+fi
+run_linuxdeploy() {
+  if [[ -n "${EXTRA_PREFIX}" ]]; then
+    "./${LD}" "$@" 2>&1 | tee -a "${BUILD}/linuxdeploy-sources.log"
+  else
+    "./${LD}" "$@"
+  fi
+}
+run_linuxdeploy \
   --appdir "${APPDIR}" \
   --executable "${BUILD}/pj_app/plotjuggler4" \
   --desktop-file "${SCRIPT_DIR}/plotjuggler4.desktop" \
@@ -438,7 +450,7 @@ wayland_src="${QT_DIR}/plugins/wayland-graphics-integration-client"
 wayland_dst="${APPDIR}/usr/plugins/wayland-graphics-integration-client"
 mkdir -p "${wayland_dst}"
 install -m 755 "${wayland_src}"/*.so "${wayland_dst}/"
-"./${LD}" --appdir "${APPDIR}" --deploy-deps-only "${wayland_dst}"
+run_linuxdeploy --appdir "${APPDIR}" --deploy-deps-only "${wayland_dst}"
 # Qt only warns when a shell or EGL integration fails to load, so a missing one
 # could still pass the render check: require them here.
 for wayland_plugin in platforms/libqwayland.so wayland-shell-integration/libxdg-shell.so \
@@ -497,7 +509,7 @@ install -Dm644 "${ROOT}/resources/svg/plotjuggler.svg" \
 DOC_DIR="${APPDIR}/usr/share/doc/plotjuggler4"
 install -Dm644 "${ROOT}/LICENSE" "${DOC_DIR}/LICENSE"
 install -Dm644 "${BUILD}/pj_app/THIRD_PARTY_NOTICES.txt" "${DOC_DIR}/THIRD_PARTY_NOTICES.txt"
-if command -v dpkg-query >/dev/null; then
+if [[ -z "${EXTRA_PREFIX}" ]] && command -v dpkg-query >/dev/null; then
   for lib in "${APPDIR}"/usr/lib/*.so*; do
     [[ -L "${lib}" ]] && continue
     pkg="$(dpkg -S "*/$(basename "${lib}")" 2>/dev/null | head -n1 | cut -d: -f1)" || true
@@ -622,6 +634,13 @@ if [[ -n "${EXTRA_PREFIX}" ]]; then
   python3 "${ROOT}/packaging/localization/replace_localized_plugins.py" \
     --extra-prefix "${EXTRA_PREFIX}" --destination "${APPDIR}/usr"
   cp -a "${EXTRA_PREFIX}/." "${APPDIR}/usr/"
+fi
+
+# Seal localized distribution notices after all payload overlays.
+if [[ -n "${EXTRA_PREFIX}" ]]; then
+  python3 "${ROOT}/packaging/localization/linux_notices.py" \
+    --prefix "${APPDIR}/usr" --log "${BUILD}/linuxdeploy-sources.log" \
+    --qt "${QT_DIR}" --graph "${BUILD}/conan-graph.json"
 fi
 
 ARCH="${ARCH}" "./${AT}" "${APPDIR}" "${OUTPUT}"

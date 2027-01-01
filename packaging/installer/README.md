@@ -70,9 +70,11 @@ modules there too.
   ```
 - **The `msvc2022_64` Qt kit of `PJ_QT_VERSION`** (`versions.env`) — for `windeployqt.exe`. Auto-detected under `.qt`
   (the `scripts/windows/install_qt6.ps1` / aqt layout); otherwise pass `-QtDir`.
-- **Qt Installer Framework tools** — for `binarycreator.exe`. Install via the Qt
-  Maintenance Tool, or `aqt install-tool --outputdir .qt windows desktop tools_ifw`.
-  Auto-detected next to `-QtDir` (aqt `.qt\Tools`) and under `C:\Qt\Tools`.
+- **Qt Installer Framework 4.11.1** for the 4.11 series selected by `versions.env`.
+  Use `install_ifw.ps1` with 7-Zip, or pass the verified `bin` directory via `-IfwDir`.
+  The builder checks the three executable hashes in `.github/windows-native-kit/tool-pins.json`
+  before querying `installerbase.exe --version`. Explicit tool paths never fall back.
+  See [the pinned archive and discovery order](README.zh-CN.md).
 - **Network access to the plugin registry and the selected release artifacts.**
   Plugins are downloaded from `pj-plugin-registry` and their registry SHA-256 is
   mandatory. Use `-SkipPlugins` for an app-only installer, or point
@@ -124,7 +126,9 @@ The script:
    and absence of non-whitelisted plugins. Any failure stops before packaging.
 7. Renders `config.xml` / `package.xml` into the stage tree (version +
    release-date tokens substituted).
-8. Runs `binarycreator --offline-only` against the stage.
+8. Runs `binarycreator` against the stage: `--hybrid` with `-UpdateUrl`, `--offline-only` without. Both installers
+   carry their payload; from IFW 4.10 on, `--offline-only` strips `<RemoteRepositories>`, so only the hybrid one
+   leaves a maintenance tool that can update.
 
 Options: `-SkipPlugins` (fast core-only installer), `-PluginIds a,b,c` (override
 the curated registry ids), `-PluginRegistryUrl <url-or-json-path>` (registry
@@ -167,12 +171,12 @@ artifacts; version-tag builds attach both to the GitHub Release.
 
 ## Install-time behaviour
 
-- **Install directory** — the wizard offers `Program Files\PlotJuggler4`
-  (`@ApplicationsDirX64@` in `config.xml`), which needs elevation; the installer
-  asks for it when it writes there. The user can pick another directory.
+- **Install directory** — the localized wizard offers `%LOCALAPPDATA%\PlotJuggler4-zh-CN`.
+  Users can select another directory.
 - **Existing install** — if the target directory already contains a PJ4 install,
-  the wizard refuses it and tells the user to uninstall first (Settings > Apps,
-  or `maintenancetool.exe`, "Remove all components"). It does not run
+  the wizard refuses it and tells the user to uninstall first (`maintenancetool.exe`,
+  "Remove all components", or Settings > Apps; older upstream builds may still use an IFW 4.7
+  maintenance tool, which Settings cannot start on some Windows 11 machines). It does not run
   `maintenancetool purge` itself: started from the unelevated installer, the purge
   aborts under Program Files yet exits 0, and installing over the old tree left its
   files and a second Add/Remove Programs entry (IFW 4.7, Windows 11 with UAC).
@@ -252,12 +256,12 @@ the same rule for the same reason.)
 - **The URL is compiled in at install time.** Only machines that installed a
   build already carrying `-UpdateUrl` can ever check for updates — turning
   this on does nothing for anyone who installed an earlier release.
-- **An installer installs the newest published version.** With
-  `<RemoteRepositories>` set, IFW consults the update repository while
-  installing, so running an older installer after a newer release is published
-  installs the newer release (downloaded from the repository, checksummed).
-  The rehearsal's `update-check` pins the fetch with `--set-temp-repository`
-  to reproduce a machine that installed earlier.
+- **What an older installer installs.** Built with IFW 4.7 and `--offline-only`, an installer carrying
+  `<RemoteRepositories>` consulted the update repository while installing, so running it after a newer release was
+  published installed the newer release. The `--hybrid` installers IFW 4.11 builds are documented as offline
+  installers whose installation can be updated afterwards, so they should install their own payload; that has not
+  been observed. The rehearsal's `update-check` pins the install to the older run's repository with
+  `--set-temp-repository`, which reproduces a machine that installed earlier either way.
 - **No delta updates.** The app is a single component of several hundred MB,
   so an update re-downloads the whole payload. The `.deb` behaves the same
   way; do not expect Chrome-style patching.
@@ -279,6 +283,8 @@ the same rule for the same reason.)
 ## Chinese component pages
 
 Custom directory, manual removal guidance and shortcut text use `qsTranslate`
-with the `PlotJugglerInstaller` context. The build compiles `meta/zh_CN.ts` using
-the pinned Qt `lrelease`; `package.xml` loads that catalog for Chinese locales.
-IFW standard pages use its bundled translations. License originals are unchanged.
+with the `PlotJugglerInstaller` context. The pinned Qt kit compiles both Simplified
+Chinese catalogs. In both packaging modes `binarycreator -r` embeds them alongside
+the Qt Base translations. The installer supports English and Simplified Chinese.
+Traditional Chinese is an isolated offline QA option. See the
+[catalog sources and notices](translations/README.md).

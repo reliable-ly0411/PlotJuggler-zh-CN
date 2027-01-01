@@ -1481,8 +1481,20 @@ MainWindow::MainWindow(QString extensions_dir, QWidget* parent)
   auto* clear_streaming_shortcut = new QShortcut(QKeySequence(LeftPanel::kClearStreamingShortcut), this);
   clear_streaming_shortcut->setContext(Qt::WindowShortcut);
   connect(clear_streaming_shortcut, &QShortcut::activated, this, &MainWindow::onClearStreamingDataRequested);
-  // Connected after the manager's slot, so it audits the state the toggle left.
+  // Connected after the manager's slot: the resume follows the live edge the merge left, and the audit checks the
+  // state the toggle left. A streaming pause freezes the views on the retained window, so playback that follows live
+  // pauses with it and the slider scrubs that window; following live would hold the cursor at the frozen tip. The
+  // button stays enabled with no stream running: a file's playback is left alone.
   connect(ui_->leftPanel, &LeftPanel::streamingPauseToggled, this, [this](bool paused) {
+    PlaybackEngine& engine = session_->playbackEngine();
+    if (paused) {
+      resume_playback_after_stream_pause_ = session_->followsLiveStream();
+      if (resume_playback_after_stream_pause_) {
+        engine.pause();
+      }
+    } else if (std::exchange(resume_playback_after_stream_pause_, false) && session_->activeStreamingDataset() != 0) {
+      engine.play();
+    }
     auditInvariants(paused ? u"pause"_s : u"resume"_s);
   });
 
@@ -1529,7 +1541,11 @@ MainWindow::MainWindow(QString extensions_dir, QWidget* parent)
     streaming_playback_seeded_ = false;
     auto& engine = session_->playbackEngine();
     engine.setCurrentTime(engine.rangeMax());
-    engine.play();
+    if (streaming_manager_->isPaused()) {
+      resume_playback_after_stream_pause_ = true;  // its rows wait in the pause buffer: the resume follows live
+    } else {
+      engine.play();
+    }
     ui_->leftPanel->setStreamingActive(true);
     refreshStreamingSeekLock();
   });
@@ -3644,6 +3660,9 @@ void MainWindow::onShowPreferencesDialog() {
 }
 
 void MainWindow::bindRecordingPreferences(PreferencesDialog& dialog) {
+  connect(&dialog, &PreferencesDialog::streamingMemoryChanged, streaming_manager_.get(), [this](int mib) {
+    streaming_manager_->setObjectMemoryBudget(static_cast<size_t>(mib) << 20);
+  });
   connect(&dialog, &PreferencesDialog::recordingSettingsChanged, this, [this]() {
     recording_service_->setSettings(RecordingService::loadSettings());
 #ifndef __EMSCRIPTEN__
@@ -8784,6 +8803,32 @@ QStringList MainWindow::recentLayouts() const {
 
 bool MainWindow::eventFilter(QObject* watched, QEvent* event) {
   const QEvent::Type type = event->type();
+#ifdef PJ_TARGET_WASM
+  // Qt 6.12 for WebAssembly keeps a modal window above its transient parent only, so a modal opened while another one
+  // is on screen (a load warning over the welcome dialog) could open beneath it while holding the input. Show arrives
+  // before the window registers as modal: activeModalWidget() is still the one on screen. Only the stacking link
+  // changes; the QObject parent still owns the window. A modal that hides hands the windows linked to it down to its
+  // own transient parent: a window-modal dialog left with none blocks nothing and drops behind the main window.
+  if ((type == QEvent::Show || type == QEvent::Hide) && watched->isWidgetType()) {
+    auto* widget = static_cast<QWidget*>(watched);
+    QWindow* handle = widget->windowHandle();
+    if (widget->isWindow() && widget->isModal() && handle != nullptr) {
+      if (type == QEvent::Show) {
+        // Not under a modal it already stacks below: the transient cycle would recurse in Qt's ancestor walks.
+        if (QWidget* modal = QApplication::activeModalWidget();
+            modal != nullptr && !handle->isAncestorOf(modal->windowHandle(), QWindow::IncludeTransients)) {
+          handle->setTransientParent(modal->windowHandle());
+        }
+      } else {
+        for (QWindow* other : QGuiApplication::topLevelWindows()) {
+          if (other->transientParent() == handle) {
+            other->setTransientParent(handle->transientParent());
+          }
+        }
+      }
+    }
+  }
+#endif
   // A hidden embedded scene view skips the per-tick cursor moves (tickEmbeddedViews);
   // revealed, it catches up to the playhead, which may since have stopped moving.
   if (type == QEvent::Show && !embedded_scene_views_.isEmpty()) {

@@ -310,6 +310,39 @@ class AppLanguageTest : public QObject {
         u"Cannot read \"%1\""_s.arg(path));
   }
 
+  void traditionalActionLabelsMatchTheirControlsAndDiagnostics() {
+    const PJ::AppLanguage traditional(*QCoreApplication::instance(), u"zh_TW"_s);
+    QVERIFY(traditional.catalogLoaded());
+    const auto text = [](const char* context, const char* source) {
+      return QCoreApplication::translate(context, source);
+    };
+    const QString pause = text("LeftPanel", "Pause streaming");
+    QCOMPARE(pause, u"暫停即時顯示（仍會接收資料）"_s);
+    QCOMPARE(text("PJ::LeftPanel", "Pause streaming"), pause);
+    QCOMPARE(text("PJ::LeftPanel", "Resume streaming"), u"恢復即時顯示"_s);
+
+    const QString refresh = text("PJ::CurveListPanel", "Refresh derived");
+    QCOMPARE(refresh, u"重新整理衍生標記"_s);
+    const QString hint = text(
+        "PreferencesContent",
+        "Automatic re-runs a changed marker rule on its own, at the reload rate below. Manual only flags it as "
+        "needing a refresh, reachable from the dataset's \"Refresh derived\" action.");
+    QVERIFY(hint.contains(u"「%1」"_s.arg(refresh)));
+    QCOMPARE(text("PJ::MainWindow", "Show point in plot"), u"顯示游標所在資料點的數值"_s);
+    QCOMPARE(text("PJ::MainWindow", "Show data point markers on curves"), u"顯示曲線上的資料點標記"_s);
+    QCOMPARE(text("PJ::Scene3DConfigPanel", "Grid"), u"網格"_s);
+    QCOMPARE(text("PJ::Scene3DConfigPanel", "Meshes opacity"), u"模型網格不透明度"_s);
+    QCOMPARE(text("PJ::Scene3DConfigPanel", "Show/hide visual meshes"), u"顯示或隱藏模型外觀網格"_s);
+
+    QCOMPARE(text("PJ::SourcePromotionHost", "promoted"), u"已轉為檔案資料來源"_s);
+    QCOMPARE(text("PJ::MainWindow", "Failed to publish the source-promotion service for '%1': %2")
+                 .arg(u"CSV"_s, u"busy"_s),
+             u"無法為「CSV」發佈資料來源轉換服務：busy"_s);
+    QCOMPARE(text("DatasetMergeActions", "canonical %1").arg(u"Image"_s), u"Image（標準格式）"_s);
+    QCOMPARE(text("PJ::ExtensionManager", "Not available for this platform (%1)").arg(u"linux-x86_64"_s),
+             u"此擴充功能不支援目前平台（linux-x86_64）"_s);
+  }
+
   void reviewedTranslationBackport() {
     {
       const PJ::AppLanguage language(*QCoreApplication::instance(), u"zh_CN"_s);
@@ -401,7 +434,8 @@ class AppLanguageTest : public QObject {
           u"数据源“%1”是本机文件，网络托管的布局无法打开。"_s);
       QCOMPARE(QCoreApplication::translate("LeftPanel", "Stream", nullptr, -1), u"数据流"_s);
       QCOMPARE(QCoreApplication::translate("LeftPanel", "Start streaming", nullptr, -1), u"开始接收数据流"_s);
-      QCOMPARE(QCoreApplication::translate("LeftPanel", "Pause streaming", nullptr, -1), u"暂停接收数据流"_s);
+      QCOMPARE(QCoreApplication::translate("LeftPanel", "Pause streaming", nullptr, -1),
+               u"暂停实时显示（继续接收数据）"_s);
       QCOMPARE(
           QCoreApplication::translate("LeftPanel", "Streaming buffer length (seconds)", nullptr, -1),
           u"数据流缓冲时长（秒）"_s);
@@ -428,8 +462,10 @@ class AppLanguageTest : public QObject {
               "the stream is already rectified.",
               nullptr, -1),
           u"使用匹配的 CameraInfo 对图像进行畸变校正。关闭此选项可显示原始图像，\n例如当数据流已经过校正时。"_s);
-      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Resume streaming", nullptr, -1), u"恢复接收数据流"_s);
-      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Pause streaming", nullptr, -1), u"暂停接收数据流"_s);
+      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Resume streaming", nullptr, -1),
+               u"恢复实时显示"_s);
+      QCOMPARE(QCoreApplication::translate("PJ::LeftPanel", "Pause streaming", nullptr, -1),
+               u"暂停实时显示（继续接收数据）"_s);
       QCOMPARE(QCoreApplication::translate("PJ::MainWindow", "Start Streaming", nullptr, -1), u"开始接收数据流"_s);
       QCOMPARE(QCoreApplication::translate("PJ::MainWindow", "Streaming", nullptr, -1), u"数据流"_s);
       QCOMPARE(

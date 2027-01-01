@@ -99,7 +99,7 @@
       "comment": "",
       "numerus": false,
       "translations": [
-        "暂停接收数据流"
+        "暂停实时显示（继续接收数据）"
       ]
     },
     {
@@ -306,7 +306,7 @@
       "comment": "",
       "numerus": false,
       "translations": [
-        "暂停接收数据流"
+        "暂停实时显示（继续接收数据）"
       ]
     },
     {
@@ -315,7 +315,7 @@
       "comment": "",
       "numerus": false,
       "translations": [
-        "恢复接收数据流"
+        "恢复实时显示"
       ]
     },
     {

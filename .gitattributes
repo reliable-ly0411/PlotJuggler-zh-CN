@@ -17,8 +17,12 @@ packaging/localization/plugin-patches/display_language_test.cpp text eol=lf
 docs/localization/CSV-UTF8-SOURCE-REVIEW-20261026.txt text eol=lf
 docs/localization/CSV-UTF8-INTEGRATION-INDEPENDENT-REVIEW-20261026.txt text eol=lf
 
-# Unmodified, byte-hashed Qt IFW catalog includes intentional source-string spaces.
+# Preserve hashes for the IFW catalogs and the original Qt license files.
 packaging/installer/translations/ifw_zh_CN.ts text eol=lf whitespace=-blank-at-eol
+packaging/installer/translations/ifw_zh_TW.ts text eol=lf
+packaging/installer/translations/GPL-3.0-only.txt text eol=lf
+# The original exception text ends with a blank line.
+packaging/installer/translations/Qt-GPL-exception-1.0.txt text eol=lf whitespace=-blank-at-eof
 # Sample presets deploy byte for byte (layouts pin each data file's content_sha256).
 resources/wasm-presets/** -text
 resources/wasm-presets/*/data.* -diff

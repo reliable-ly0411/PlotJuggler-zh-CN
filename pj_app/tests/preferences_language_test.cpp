@@ -10,6 +10,7 @@
 #include <QLabel>
 #include <QMenu>
 #include <QPixmap>
+#include <QPushButton>
 #include <QScrollArea>
 #include <QSettings>
 #include <QStackedWidget>
@@ -25,6 +26,7 @@
 #include "pj_widgets/ToggleSwitch.h"
 #include "support/gui_test_env.h"
 #include "support/isolated_main_window.h"
+#include "ui/LeftPanel.h"
 
 using namespace Qt::StringLiterals;
 
@@ -101,6 +103,36 @@ TEST(PreferencesLanguageTest, EnglishMainWindowRendersWithSourceMenus) {
 
 TEST(PreferencesLanguageTest, TraditionalMainWindowRendersWithTranslatedMenus) {
   renderMainWindow(u"zh_TW"_s);
+}
+
+void checkStreamingPauseToolTip(const QString& language, const QString& pause, const QString& resume) {
+  const PJ::AppLanguage running(*qApp, language);
+  ASSERT_EQ(running.catalogLoaded(), language != u"en_US"_s);
+  PJ::LeftPanel panel;
+  auto* button = panel.findChild<QPushButton*>(u"buttonStreamingPause"_s);
+  ASSERT_NE(button, nullptr);
+  EXPECT_FALSE(button->isChecked());
+  EXPECT_EQ(button->toolTip(), pause);
+
+  button->click();
+  EXPECT_TRUE(button->isChecked());
+  EXPECT_EQ(button->toolTip(), resume);
+
+  button->click();
+  EXPECT_FALSE(button->isChecked());
+  EXPECT_EQ(button->toolTip(), pause);
+}
+
+TEST(PreferencesLanguageTest, ChineseStreamingPauseToolTip) {
+  checkStreamingPauseToolTip(u"zh_CN"_s, u"暂停实时显示（继续接收数据）"_s, u"恢复实时显示"_s);
+}
+
+TEST(PreferencesLanguageTest, TraditionalStreamingPauseToolTip) {
+  checkStreamingPauseToolTip(u"zh_TW"_s, u"暫停即時顯示（仍會接收資料）"_s, u"恢復即時顯示"_s);
+}
+
+TEST(PreferencesLanguageTest, EnglishStreamingPauseToolTip) {
+  checkStreamingPauseToolTip(u"en_US"_s, u"Pause streaming"_s, u"Resume streaming"_s);
 }
 
 TEST(PreferencesLanguageTest, ChinesePreferencesRendersLanguageControls) {
@@ -308,13 +340,15 @@ TEST(PreferencesLanguageTest, TelemetryLinksFitAtDefaultAndMinimumSizes) {
     auto* scroll = dialog.findChild<QScrollArea*>(u"appearanceScrollArea"_s);
     ASSERT_NE(scroll, nullptr);
     dialog.show();
-    for (const bool minimum : {false, true}) {
-      SCOPED_TRACE(minimum ? "minimum" : "default");
-      if (minimum) {
-        dialog.resize(dialog.minimumSize());
-      }
+    for (const QSize& size : {dialog.size(), dialog.minimumSize(), QSize(760, 600), QSize(980, 740)}) {
+      SCOPED_TRACE(::testing::Message() << size.width() << "x" << size.height());
+      dialog.resize(size);
       QTest::qWait(20);
-      for (const QString& name : {u"labelTelemetry"_s, u"labelUsageStats"_s}) {
+      for (const QString& name :
+           {u"labelCustomTitleBar"_s, u"labelCheckUpdates"_s, u"labelTelemetry"_s, u"labelUsageStats"_s}) {
+        if (name == u"labelCustomTitleBar"_s && !PJ::MainWindow::customFrameSelectable()) {
+          continue;
+        }
         SCOPED_TRACE(name.toStdString());
         auto* label = scroll->findChild<QLabel*>(name);
         ASSERT_NE(label, nullptr);

@@ -211,8 +211,11 @@ def prepare(root, pins_file):
     for name in ('binarycreator.exe', 'installerbase.exe', 'repogen.exe'):
         if not (ifw_check / 'bin' / name).is_file():
             raise ToolError(f'verified IFW archive is missing {name}')
+        if sha256(ifw_check / 'bin' / name) != pins['ifw'].get('executables', {}).get(name):
+            raise ToolError(f'IFW hash mismatch: {name}')
     version = run_checked([ifw_check / 'bin/installerbase.exe', '--version'])
-    if 'IFW Version: 4.10.0, built with Qt ' not in version:
+    if (pins['ifw']['version'] != '4.11.1' or 'IFW Version: 4.11.1, built with Qt ' not in version or
+            'Installer Framework SHA1: 00d280b12fc91b7f8f6bf5526d36c570aad4c66e' not in version.splitlines()):
         raise ToolError('unexpected IFW runtime version')
     notices = sorted(p for p in ifw_check.rglob('*') if p.is_file() and
                      re.search(r'license|licence|notice|copying', p.name, re.I))

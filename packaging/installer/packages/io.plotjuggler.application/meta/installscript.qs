@@ -82,7 +82,7 @@ function updateTargetDirectory()
     var installed = exists && installer.fileExists(dir + "/maintenancetool.exe");
     targetDirectoryPage.complete = !installed;
     if (installed) {
-        targetDirectoryPage.warning.setText(qsTranslate("PlotJugglerInstaller", "<p style=\"color: red\">PlotJuggler 4 is already installed here. Uninstall it first (Settings &gt; Apps &gt; Installed apps, or maintenancetool.exe in this directory, \"Remove all components\"), then run this setup again; or choose another directory.</p>"));
+        targetDirectoryPage.warning.setText(qsTranslate("PlotJugglerInstaller", "<p style=\"color: red\">PlotJuggler 4 is already installed here. Uninstall it first (maintenancetool.exe in this directory, \"Remove all components\", or Settings &gt; Apps &gt; Installed apps), then run this setup again; or choose another directory.</p>"));
     }
     else if (exists) {
         targetDirectoryPage.warning.setText(qsTranslate("PlotJugglerInstaller", "<p style=\"color: red\">Installing into an existing directory. Its contents will be wiped on uninstall.</p>"));
@@ -262,7 +262,7 @@ Component.prototype.languageRestartFailed = function(reason)
     QMessageBox.warning("language.restart", qsTranslate("PlotJugglerInstaller", "Language selection"), message);
 }
 
-// IFW 4.10 xml:lang metadata uses the OS QLocale, independently of --lang.
+// IFW xml:lang metadata uses the OS QLocale, independently of --lang.
 // Use the same SDK-selected translation catalog as the wizard, including in
 // maintenance mode. Only presentation values change, never component identity.
 function retranslateComponentMetadata()
