@@ -113,16 +113,6 @@
   "upstream_tag": "4.2.3",
   "upstream_tag_object": "adbbc22b7fabb984e2fb45745ccbbef8997a17c7",
   "previous_localization_candidate": {
-    "version": "4.2.2-zh.1.rc.3",
-    "tag": "v4.2.2-zh.1.rc.3",
-    "development_base": "4c42836eb1b7c7c4ee789084947a6c8ca4bb8b59",
-    "previous_upstream_tag": "4.2.1",
-    "previous_upstream_commit": "a6889a2ff5c0c56b3cccb286cb1218a66829496d",
-    "previous_localized_release": "v4.2.1-zh.1.rc.2",
-    "deb": "4.2.2~zh.1~rc.3-1",
-    "ifw": "4.2.2.1.0.3"
-  },
-  "localization_candidate": {
     "version": "4.2.3-zh.1.rc.1",
     "tag": "v4.2.3-zh.1.rc.1",
     "development_base": "1068a8ce87d6cf21fc259643c6a86be276fb4453",
@@ -131,5 +121,17 @@
     "previous_localized_release": "v4.2.2+zh.1",
     "deb": "4.2.3~zh.1~rc.1-1",
     "ifw": "4.2.3.1.0.1"
+  },
+  "localization_candidate": {
+    "version": "4.2.3-zh.1.rc.2",
+    "tag": "v4.2.3-zh.1.rc.2",
+    "development_base": "779a34c098967d9703b1694663220921384bbb59",
+    "previous_upstream_tag": "4.2.2",
+    "previous_upstream_commit": "96b58eb16173d92b4a959553870b2a9cfc40b506",
+    "previous_localized_release": "v4.2.3-zh.1.rc.1",
+    "deb": "4.2.3~zh.1~rc.2-1",
+    "ifw": "4.2.3.1.0.2",
+    "distribution": "internal",
+    "tag_created": false
   }
 }

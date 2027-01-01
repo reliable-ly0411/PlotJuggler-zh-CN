@@ -4,11 +4,12 @@
 在真实上游 Git 历史上实现中文界面及独立的 ArduPilot DataFlash BIN 加载器。
 安装入口见[项目首页](../../README.md#下载与安装中文版)。
 
-## 已发布版本与开发源码
+## 修复候选、已发布版本与开发源码
 
 | 上游标签 | 汉化标签 | 版本状态 | 使用与发布说明 |
 | --- | --- | --- | --- |
-| [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) | [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1) | 中文预发布版 | [README](../../README-4.2.3-zh.1.rc.1.md) · [安装指南](INSTALL-4.2.3-zh.1.rc.1.md) · [发布说明](RELEASE-4.2.3-zh.1.rc.1.md) |
+| [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) | `v4.2.3-zh.1.rc.2` | 内部修复候选 | [README](../../README-4.2.3-zh.1.rc.2.md) · [安装指南](INSTALL-4.2.3-zh.1.rc.2.md) · [发布说明](RELEASE-4.2.3-zh.1.rc.2.md) |
+| [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3) | [`v4.2.3-zh.1.rc.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1) | 历史预发布版 | [README](../../README-4.2.3-zh.1.rc.1.md) · [安装指南](INSTALL-4.2.3-zh.1.rc.1.md) · [发布说明](RELEASE-4.2.3-zh.1.rc.1.md) |
 | [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) | [`v4.2.2+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1) | 中文正式版 | [README](../../README-4.2.2+zh.1.md) · [安装指南](INSTALL-4.2.2+zh.1.md) · [发布说明](RELEASE-4.2.2+zh.1.md) |
 | [`4.2.1`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.1) | [`v4.2.1+zh.1`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.1%2Bzh.1) | 中文正式版 | [README](../../README-4.2.1+zh.1.md) · [安装指南](INSTALL-4.2.1+zh.1.md) · [发布说明](RELEASE-4.2.1+zh.1.md) |
 | [`4.2.2`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.2) | [`v4.2.2-zh.1.rc.3`](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2-zh.1.rc.3) | 历史预发布版 | [README](../../README-4.2.2-zh.1.rc.3.md) · [安装指南](INSTALL-4.2.2-zh.1.rc.3.md) · [发布说明](RELEASE-4.2.2-zh.1.rc.3.md) |
@@ -16,7 +17,7 @@
 
 [当前安装指南](INSTALL.zh-CN.md) · [中文正式版](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/latest) · [历史正式版 4.1.0+zh.1](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.1.0%2Bzh.1) · [全部版本](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases)
 
-下载链接在发布后生效。请以对应发布页列出的系统版本、测试结果和附件为准。
+内部候选不公开下载。日常使用请选择已发布的正式版。
 
 本版使用 Qt `6.12.0`、宿主 SDK `1.2.0`。原生插件沿用 `4.2.2+zh.1` 的版本锁，包括 BIN `1.3.0-pj4.rc.1`、CSV `1.0.7` 和 ULog `1.1.2`。
 
@@ -24,9 +25,11 @@
 
 ## 上游与移植边界
 
-中文预发布版 `4.2.3-zh.1.rc.1` 对应上游正式标签 [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3)。首选项可设置实时流中图像、点云等对象的共享内存上限。暂停实时显示时，播放也会暂停，可拖动时间轴回看。应用会继续接收并缓冲新数据。要停止接收，请停止数据流。多输入脚本可选择时间基准并跳过过期样本。上游还修复了多标签页窗口过宽及部分平台的日志筛选问题。
+在首选项的“外观”页，部分窗口尺寸下有两处文字可能被裁切。在 Ubuntu 24.04 上，已发布的 `4.2.3-zh.1.rc.1` AppImage 和 DEB 均复现了繁中「無邊框視窗（需重新啟動）」的裁字问题，涉及 560×400、760×600 和 980×740 三种尺寸。另在本地试验构建中，英文界面放大至 980×740 时，截图显示 `Check for updates on startup`（启动时检查更新）也有裁字。本版调整这两行的布局并补充三语回归检查，保留原译文、开关行为和配置键。
 
-本版中文 Linux 包面向 Ubuntu 24.04 x86_64，不支持 Ubuntu 22.04。
+内部修复候选 `4.2.3-zh.1.rc.2` 对应上游正式标签 [`4.2.3`](https://github.com/PlotJuggler/PlotJuggler/releases/tag/4.2.3)。首选项可设置实时流中图像、点云等对象的共享内存上限。暂停实时显示时，播放也会暂停，可拖动时间轴回看。应用会继续接收并缓冲新数据。要停止接收，请停止数据流。多输入脚本可选择时间基准并跳过过期样本。上游还修复了多标签页窗口过宽及部分平台的日志筛选问题。
+
+Linux 本地验收面向 Ubuntu 24.04 x86_64，不涉及 Ubuntu 22.04。
 
 多输入脚本使用 `join = "hold"` 时，`clock_input` 从 0 开始编号，用于指定时间基准。`max_age` 的单位为秒，0 或正无穷表示不限。只要有一个沿用的样本超龄，整行就不会写入。
 
@@ -78,7 +81,7 @@ Mosaico 1.3.0 保留官方原包与混合正文剩余英文，不重建其独立
 原生候选包的独立验收入口见下文。rc.2 另外覆盖扩展安装/解压、URDF/网格错误和安装器自定义页。
 发布状态与最终验收范围以对应 Release 和固定提交的 CI 记录为准；旧 rc.1/rc.2 包不变。
 本段原有修复纳入 rc.3；繁中、元数据和 FFT 修复随 4.1.0+zh.1 正式发布。后续维护源码须单独验收成品；最终原包范围见对应 Release 及其精确提交的 CI 记录。
-历史 Release 文档继续描述当时已发布字节，晋级稳定维护分支不改变当前上游快照及预发布属性。
+历史 Release 文档仅描述对应版本的已发布原包。
 Windows GUI 子系统、嵌入图标和重定向 CLI 的新检查针对实际 PE；自动化不能替代 Windows 桌面视觉验收。
 更新检查只查询本仓同一主版本汉化发布列表，包含候选序号比较，不调用未配置的 IFW/APT 上游更新。
 Windows 离线安装器的工具目标为 IFW 4.11.1，安装器提供简体中文和英语，应用提供三种语言。安装器标准页中文和重启式语言切换实现见[安装器中文说明](../../packaging/installer/README.zh-CN.md)，实际安装验收另行记录。
@@ -191,11 +194,14 @@ Python、中文文件名真实 BIN、实际曲线样本与视口及三语截图�
 不等于曲线可见，自动样本断言也不替代最终截图的视觉审阅。详情见
 [包装验收说明](../../packaging/localization/README.md)。
 
-本版定向检查范围包括 Ubuntu 24.04 x86_64 上的 AppImage 解包运行、DEB 模拟安装与解包运行，以及 Windows 10 x64 虚拟机中的便携 ZIP 和 IFW 离线安装器原包。应用需分别检查简体中文、繁體中文（台灣）和 English 启动、插件加载，以及 CSV、ArduPilot BIN、PX4 ULog 导入和曲线显示。
-解包运行与模拟安装不覆盖系统安装。原包验收结果见[对应发布页](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.3-zh.1.rc.1)。
+复验时需分别记录 Ubuntu 和 Windows 的实际窗口尺寸，在简中、繁中和英文界面分别检查“无边框窗口”和“启动时检查更新”两行的文字边界、相邻控件与开关操作，并逐张审阅截图。应区分默认尺寸、系统最小尺寸与放大窗口，注明原问题中各尺寸的复测情况。
+
+修复候选仅做本地验证。只有正式版进入 AppImage、DEB、便携 ZIP 和离线安装器的打包与原包验收阶段。
+
+结果按候选提交和平台分别记录通过、失败、跳过与未运行项。
 
 候选不启用上游 APT/Windows 自动更新发布，不冒充上游正式发布。
 
 rc.4 原包干净环境验收区分插件清单与运行状态：Linux 包含 21 个插件，其中 ROS 2 订阅插件需要外部 ROS 安装及环境设置。无 ROS 的验收环境要求其给出明确的未安装诊断，其余 20 个插件仍须全部加载并匹配版本；不将该边界视为 ROS 功能通过。Windows 包含并验证 19 个插件。
 这些是历史已发布版本的范围，不是当前 Qt 6.12 / SDK 1.2.0 维护源码的完整包验收结果。
-没有 macOS、ARM 或 WebAssembly 中文发布包；正式版的系统与人工视觉验证限制见[4.2.2+zh.1 发布页](https://github.com/reliable-ly0411/PlotJuggler-zh-CN/releases/tag/v4.2.2%2Bzh.1)。
+本版不发布 macOS、ARM 或 WebAssembly 中文包。
