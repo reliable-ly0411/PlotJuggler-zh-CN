@@ -340,13 +340,15 @@ TEST(PreferencesLanguageTest, TelemetryLinksFitAtDefaultAndMinimumSizes) {
     auto* scroll = dialog.findChild<QScrollArea*>(u"appearanceScrollArea"_s);
     ASSERT_NE(scroll, nullptr);
     dialog.show();
-    for (const bool minimum : {false, true}) {
-      SCOPED_TRACE(minimum ? "minimum" : "default");
-      if (minimum) {
-        dialog.resize(dialog.minimumSize());
-      }
+    for (const QSize& size : {dialog.size(), dialog.minimumSize(), QSize(760, 600), QSize(980, 740)}) {
+      SCOPED_TRACE(::testing::Message() << size.width() << "x" << size.height());
+      dialog.resize(size);
       QTest::qWait(20);
-      for (const QString& name : {u"labelTelemetry"_s, u"labelUsageStats"_s}) {
+      for (const QString& name :
+           {u"labelCustomTitleBar"_s, u"labelCheckUpdates"_s, u"labelTelemetry"_s, u"labelUsageStats"_s}) {
+        if (name == u"labelCustomTitleBar"_s && !PJ::MainWindow::customFrameSelectable()) {
+          continue;
+        }
         SCOPED_TRACE(name.toStdString());
         auto* label = scroll->findChild<QLabel*>(name);
         ASSERT_NE(label, nullptr);

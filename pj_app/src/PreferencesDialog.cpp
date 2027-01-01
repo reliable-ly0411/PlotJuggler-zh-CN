@@ -636,8 +636,8 @@ PreferencesDialog::~PreferencesDialog() {
 
 void PreferencesDialog::showEvent(QShowEvent* event) {
   Dialog::showEvent(event);
-  // QFormLayout can measure rich text at a wider width than the label receives.
-  for (auto* label : {ui_->labelTelemetry, ui_->labelUsageStats}) {
+  // QFormLayout can measure wrapped text at a wider width than the label receives.
+  for (auto* label : {ui_->labelCustomTitleBar, ui_->labelCheckUpdates, ui_->labelTelemetry, ui_->labelUsageStats}) {
     label->setMinimumHeight(label->sizeHint().height());
   }
 }
